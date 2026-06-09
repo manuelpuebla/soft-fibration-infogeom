@@ -1,0 +1,4 @@
+# Solo para H7.8 (atención de transformers). Probado con torch 2.12 + transformers 5.10 (py3.14).
+# Los modelos (distilbert/bert/gpt2) se descargan solos en la primera corrida.
+torch>=2.2
+transformers>=4.40

@@ -1,0 +1,8 @@
+# Reference / cross-check deps --- NOT required by the core experiment.
+# Used only in tests/test_crosscheck_*.py (which skip gracefully if absent).
+geomstats          # Fisher-Rao information geometry (oracle + 3rd method)
+                   #   NOTE: geomstats 2.8 pins numpy<2 -> instalar esto baja numpy a 1.26.x.
+                   #   El core funciona en ambos; import name: geomstats.
+pyBregMan          # Bregman divergences & sided centroids (oracle, F. Nielsen).
+                   #   import name = `bregman`; API anidada -> validamos los centroides
+                   #   sided con el oráculo de optimización (la propiedad definitoria).

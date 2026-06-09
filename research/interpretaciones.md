@@ -1,0 +1,96 @@
+# Interpretaciones — el ancla conceptual
+
+> Documento para **volver a leer**. No es cronológico (eso es `bitacora.md`) ni resultados por fase (eso es `resultados-*.md`) ni índice (eso es `REGISTRO.md`). Es la **síntesis conceptual** del proyecto, pensada para retención.
+
+---
+
+## 1. El papel de K (la cantidad de fibras)
+
+**K = número de fibras = número de clases de equivalencia = número de clusters.** *No* es el tamaño de cada fibra (los tamaños varían: una de 7, una de 2, singletons…). K es la **cardinalidad de la partición**.
+
+**Tres regímenes según de dónde viene K:**
+1. **Fibración exacta (grafo limpio):** K lo da la **topología**, determinista — lo computás con el balanced coloring (la partición equitativa más fina). Es un **dato**, no un hiperparámetro.
+2. **Fibración suave (tolerancia ε):** K = K(ε) es una **elección de resolución**. La exacta es la más fina (K máximo); aflojar ε **baja** K. **K y ε son duales.**
+3. **Transformer / atención blanda:** **NO hay K topológico** (no hay isomorfismo discreto de in-trees). K es **emergente y dependiente de la resolución** → hay que *estimarlo o elegirlo*. Es el **régimen difícil** (sin oráculo).
+
+---
+
+## 2. Velarde vs nosotros — settings, ventajas, límites
+
+|  | **Velarde / WL** | **Nosotros (info-geom)** |
+|---|---|---|
+| matching | **discreto, exacto** (iso combinatorio de in-trees, hash de multisets) | **continuo, aproximado** (divergencia a tolerancia ε) |
+| insumo | **solo estructura** (no necesita features) | **features distribucionales** (las distribuciones *son* la señal; el grafo denoisa) |
+| origen de K | topología (exacto) | resolución (suave) |
+| **ventajas** | exacto, combinatorio, sin features, da el **grafo base canónico** (compresión exacta) | maneja **ruido**, features reales (softmax), **aproximación graduada**, aplica a transformers |
+| **límites** | **frágil al ruido de topología**; binario (igual/distinto); necesita grafo discreto | **régimen-dependiente** (la geometría ayuda solo en un nicho); necesita features; **K/ε difícil de elegir** |
+| cuándo usar | grafo limpio, sin features | features ruidosas, grafo incierto, **transformers** |
+
+**Son complementarios:** estructura-discreta (Velarde) vs feature-continua (nosotros). Misma simetría (la fibración), dos instrumentos para insumos distintos.
+
+---
+
+## 3. LLMs / transformers — qué es relevante para nuestra investigación
+
+Un transformer es message-passing sobre un grafo **completo, blando, aprendido** (la atención). Mapeo de lo nuestro:
+
+- **Filas de atención = softmax = símplex** → exactamente nuestro objeto (Fase 2).
+- **Cabezas / tokens redundantes = fibras suaves** → compresión = *head pruning* / reducción de redundancia.
+- **Over-smoothing = representation collapse / anisotropía** de transformers profundos → F5-c (es geometría-agnóstico; el centroide no lo cura).
+- **Profundidad (n.º de capas) = multi-resolución** → cada capa refina; jerarquía K(ε) ≈ profundidad (H7.2).
+- **Temperatura del softmax** (el escalado 1/√dₖ) **= concentración de las distribuciones = ‖T‖** (H6.5): atención plana → centro del símplex (‖T‖ chico, e≈m); atención peaked → borde (‖T‖ grande, tensión fuerte).
+- **NO hay K oráculo** → régimen difícil (H6.6 + datos reales: L2 gana). **La aplicación a LLMs hereda el caveat, no la ventaja.**
+
+*Caveat de dos espacios (no confundir):* las **filas de atención** viven en el símplex (ahí detectamos fibras suaves); la **agregación de values** es un promedio ponderado en espacio euclídeo (ahí vive la tensión del centroide, fijada a "aritmética" por construcción del transformer — nuestro hallazgo sugiere que *otra* agregación separaría distinto).
+
+---
+
+## 4. La interpretación central: K, centroide y ratio son tres caras de UN objeto
+
+> **K mueve el balance interior/exterior por *resolución*; el centroide lo mueve por *geometría*; y el ratio de Bregman codifica los dos.** K está en relación con la tensión interior-exterior *vía el ratio*. No son cosas separadas — son **tres caras del mismo objeto**: la descomposición interior/exterior de la fibración.
+
+- **interior** = `within` = dispersión *intra*-fibra (fidelidad: bajo = fiel a la verdad).
+- **exterior** = `between` = separación *inter*-fibra (separabilidad: alto = fibras distinguibles).
+- El pegamento es la **ANOVA de Bregman**: $D_{\text{total}} = D_{\text{within}} + D_{\text{between}}$, con **$D_{\text{total}}$ fijo**.
+
+---
+
+## 5. El enunciado-candidato (cuatro formulaciones equivalentes)
+
+*La misma afirmación desde cuatro ángulos, para que quede.*
+
+**(F1) Geométrica — superficie de trade-off.**
+La fibración suave = **elegir un punto en una superficie de trade-off sobre `(K, geometría-de-agregación)`**. La ANOVA de Bregman ($within+between=total$, fijo) es la *ecuación* de la superficie; *compresión* y *separabilidad* son sus dos esquinas en tensión.
+
+**(F2) Contabilidad de información — ANOVA.**
+Toda fibración **reparte una "información total" fija entre interior (within) y exterior (between)**. **K reparte por resolución; el centroide reparte por geometría.** El ratio `between/within` es *cuánto exterior compraste por unidad de interior*.
+
+**(F3) Dos palancas, una moneda.**
+**K y el centroide no son hiperparámetros independientes: son las dos coordenadas del mismo objeto** (la descomposición interior/exterior), y el **ratio de Bregman es su altura**. Mover cualquiera de los dos mueve la misma tensión.
+
+**(F4) Objetivos en tensión — operacional.**
+Si querés **comprimir** (el grafo base de Velarde) → K chico + centroide **fiel** (interior preservado). Si querés **discriminar/recuperar** fibras → centroide que **afila** (exterior maximizado). **No podés maximizar ambos** porque $within + between$ es fijo.
+
+**Corolario del sustrato.**
+En un **grafo**, la topología te fija **una** coordenada (K-exacto); te queda elegir la geometría. En un **transformer**, la atención blanda **no fija ninguna** — elegís las dos, en el régimen donde la geometría ayuda menos.
+
+**Letra chica (importante para no engañarse).**
+- El ratio crudo `between/within` es **monótono en K** (0 a K=1, →∞ a K=n) → **no sirve para *elegir* K** (siempre dice "más fibras = mejor"); por eso la selección K/ε es difícil y el CH-de-Bregman falló.
+- El ratio **predice la recuperación *a K fijo*** (H6.3, variando el centroide), **no a través de resoluciones**. Es buen predictor *dentro* de una resolución, no *entre* resoluciones.
+
+---
+
+## 6. La dualidad COMPLETA: la geometría correcta = la del ruido (agregación *y* clustering)
+
+Resultado unificador (Fase 6 + Fase 7/H7.7): **la geometría que gana es la que matchea la geometría del ruido — en las DOS etapas.**
+
+- **Centroide / agregación** (H6.2, dualidad e/m): el centroide insesgado es la **MLE del ruido** (ruido m-flat→aritmético, e-flat→geométrico).
+- **Divergencia / clustering** (H7.7): la divergencia que recupera mejor es la **apareada al ruido** (ruido `additive` euclídeo→**L2**; `logit`/`dirichlet` info-geométrico→**KL**). En *el mismo* grafo real (les_mis K=52), el ganador cambia solo por el modelo de ruido.
+
+**Corrección que esto trae:** muchos de nuestros "negativos" (H2 no transfiere, L2 gana en datos reales, H6.6) estaban **confundidos por usar ruido `additive`** (euclídeo-natural → favorece L2). Con ruido *apareado* (logit/dirichlet), la info-geometría **sí** gana, también en grafos reales. **El eje de la frontera de fase no es K, ni d/K, ni el sesgo de fibras — es: ¿la geometría (centroide + divergencia) matchea la del ruido?**
+
+Para LLMs: el "ruido" de la atención es el de la dinámica de entrenamiento / softmax — su geometría (¿e-flat? ¿euclídea?) determinaría qué geometría conviene. Pregunta abierta, medible.
+
+---
+
+*Conexión con la comunidad:* el `within/between` fijo es la ANOVA de Bregman (Banerjee 2005); el balance K↔geometría toca el **graph coarsening** (resolución) y la teoría de **synchrony subspaces** de Golubitsky–Stewart (K = nivel de sincronía); el competidor **OT/Wasserstein** mueve el mismo balance con otra geometría. Ver `REGISTRO.md` §2 y `plan-fase7.md`.

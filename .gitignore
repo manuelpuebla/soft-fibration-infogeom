@@ -1,0 +1,46 @@
+# entornos (PESADOS - nunca)
+.venv/
+venv/
+env/
+ENV/
+
+# codigo y datos AJENOS (no redistribuir; se obtienen con scripts)
+external/
+data/makse/
+data/*.zip
+data/*.txt
+
+# caches de modelos (se descargan solos via transformers)
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.h5
+*.onnx
+*.gguf
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.npy
+
+# LaTeX (artefactos de compilacion de pandoc)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# NOTA: results/ (CSVs + figuras) SI se versiona -- es la evidencia reproducible.
