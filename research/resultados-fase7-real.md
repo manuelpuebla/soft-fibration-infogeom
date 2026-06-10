@@ -4,12 +4,14 @@
 `run_attn*.py` (transformers vía torch 2.12 + transformers 5.10, distilbert). **Datos:**
 [makselab/fibrationData](https://github.com/makselab/fibrationData) (E. coli, levadura, B. subtilis).
 
+> **Revisión 2026-06-09.** Incorpora la auditoría externa `research/auditoria-externa-2026-06-09.md` (ver matices señalados en línea).
+
 ## Resumen ejecutivo
 - **H7.6a ✅✅** GRN reales tienen fibración **riquísima** (colapso 3–9×, fibras de 150–429 nodos, 74–96% de nodos en fibras).
 - **H7.6c ✅** el **signo** (activación/represión) **afina** la fibración (+30% fibras).
 - **H7.6b ✅** la **dualidad geometría↔ruido transfiere** a topología GRN real (additive→L2, logit/dirichlet→KL).
 - **H7.6d ⚠️** exacto quebradizo / suave inmune (como H7.1) **pero el cruce es más tardío** en GRN reales (fibras grandes → exacto más robusto).
-- **H7.8b ✅✅ (clave)** el **ruido de atención es info-geométrico** (e-flat, β=0.77 vs umbral 0.55) en las 6 capas → KL/Fisher es la geometría apareada para atención.
+- **H7.8b ✅✅ (clave)** el **ruido de atención es multiplicativo** (β=0.77 vs umbral 0.55, muy por encima del null euclídeo real ≈0.00 y del ancla proyectada 0.21) en las 6 capas → KL/Fisher es la geometría apareada para atención. *Caveat:* β=0.77 es sub-lognormal → "e-flat puro" queda por afinar.
 - **H7.8c ⚠️** las cabezas **forman fibras suaves estables** (ARI 0.93) pero **L2 agrupa mejor los perfiles agregados** (la agregación vuelve el ruido additive — dualidad).
 - **H7.8d ✅** **over-smoothing real**: el coseno inter-token sube 0.08→0.59 con la profundidad (F5-c en transformers).
 
@@ -24,7 +26,7 @@
 | levadura (full) | 4562 | 12449 | 1440 | 0.32 | 664 | 429 | 83% |
 | B. subtilis | 1812 | 2921 | 209 | 0.12 | 133 | 338 | 96% |
 
-**✅✅ confirmada con fuerza.** Fibración no-trivial pervasiva (no pendant-twins): colapsa la red 3–9×, fibras grandes, 74–96% de nodos en fibras. Mucho más rica que los grafos sociales (Fase real previa, K/n≈0.7 pendant-twins). Coincide con Makse 2020.
+**✅✅ confirmada con fuerza.** Fibración no-trivial pervasiva (no pendant-twins): colapsa la red 3–9×, fibras grandes, 74–96% de nodos en fibras. Mucho más rica que los grafos sociales (Fase real previa, K/n≈0.7 pendant-twins). *Compatible con Morone–Makse 2020* — el coloreo reproduce nuestros propios números exactamente (verificado por re-implementación independiente: E.coli 879/307/151/74%, levadura 4562/1440/429/83%, B.subtilis 1812/209/338/96%), pero el cotejo contra la Tabla 1/SI del paper PNAS 2020 está pendiente: "coincide" está afirmado, no demostrado.
 
 ### H7.6c — ¿el signo afina? (`run_bio.py`)
 E. coli: K(sin signo)=307 → K(con signo)=**405** (+98). B. subtilis: 209 → **299** (+90). **✅ el signo afina ~30%** — una fibra exige in-vecinos del mismo color *y* mismo signo (activación/represión).
@@ -52,31 +54,31 @@ E. coli: K(sin signo)=307 → K(con signo)=**405** (+98). B. subtilis: 209 → *
 ## H7.8 — transformers (distilbert, 6 capas × 12 cabezas)
 
 ### H7.8b — ¿la geometría del ruido de atención? (`run_attn.py`) — LA CLAVE
-Diagnóstico: pendiente **β** de log(std_k) vs log(media_k) de una fila de atención bajo perturbación del input (ruido en embeddings). **Calibrado:** β(additive)=+0.21, β(logit)=+0.90 (umbral +0.55).
+Diagnóstico: pendiente **β** de log(std_k) vs log(media_k) de una fila de atención bajo perturbación del input (ruido en embeddings). **Calibrado** (`run_attn_beta_null.py`): el null euclídeo *verdadero* (aditivo SIN renormalizar) es β≈0.00; la proyección al símplex (clip+renorm) lo **infla** a β(additive)=+0.21; β(logit)=+0.90 (umbral +0.55).
 
 | capa | 0 | 1 | 2 | 3 | 4 | 5 | **global** |
 |---|---|---|---|---|---|---|---|
 | β | +0.80 | +0.74 | +0.75 | +0.70 | +0.73 | +0.88 | **+0.77** |
 
-**✅✅ el ruido de atención es INFO-GEOMÉTRICO** (e-flat/multiplicativo, β=0.77, cerca de logit=0.90, lejos de additive=0.21), **consistente en las 6 capas**. → por H7.7, **KL/Fisher es la geometría apareada para la atención**. *Responde la pregunta: la geometría del ruido SÍ es caracterizable en casos reales, y es info-geométrica.* Nuestro programa aplica a transformers.
+**✅✅ el ruido de atención es MULTIPLICATIVO** (β=0.77 — por capa 0.70–0.88, ±0.15; distilbert 0.77, bert 0.76, gpt2 0.62 — **muy por encima incluso del ancla proyectada** 0.21, y del null real ≈0.00), **consistente en las 6 capas**. → por H7.7, **KL/Fisher es la geometría apareada para la atención**. *Responde la pregunta: la geometría del ruido SÍ es caracterizable en casos reales, y es info-geométrica.* Nuestro programa aplica a transformers. **CAVEAT:** β=0.77 es **sub-lognormal** (β=2 sería lognormal puro; β=1 Poisson) → "multiplicativo" ≠ "e-flat/lognormal puro"; la identificación fina con "e-flat" queda por afinar.
 
 ### H7.8c — ¿cabezas como fibras suaves? (`run_attn2.py`)
-Cada cabeza → perfil de atención por offset relativo (distribución, soporte ordenado); estabilidad = ARI del agrupamiento entre dos mitades de textos.
+Cada cabeza → perfil de atención por offset relativo (distribución, soporte ordenado); estabilidad = ARI del agrupamiento entre dos mitades de textos (es **ESTABILIDAD de clustering**, no ARI contra fibras-verdad — que aquí no existen).
 | geom | L2 | KL | Fisher | Wasserstein |
 |---|---|---|---|---|
 | estabilidad | **0.932** | 0.797 | 0.763 | 0.756 |
 
-**⚠️ las cabezas SÍ forman fibras suaves estables** (ARI 0.93 — agrupamiento robusto), **pero L2 es la mejor geometría** para los perfiles **agregados**. Consistente con la dualidad: al **promediar** atención sobre muchas posiciones/inputs, el ruido de muestreo se vuelve **additive** (CLT) → L2 apareado. (β de H7.8b era del ruido de la fila *cruda*, e-flat → KL.) La geometría apareada **depende del objeto y su agregación.**
+**⚠️ las cabezas SÍ forman fibras suaves estables** (ARI 0.93 — agrupamiento robusto), **pero L2 es la mejor geometría** para los perfiles **agregados**. Consistente con la dualidad: al **promediar** atención sobre muchas posiciones/inputs, el ruido de muestreo se vuelve **additive** (CLT) → L2 apareado. (β de H7.8b era del ruido de la fila *cruda*, multiplicativo → rama de solapamiento Bhattacharyya/Hellinger; KL patológico ahí.) La geometría apareada **depende del objeto y su agregación.**
 
 ### H7.8d — over-smoothing real (`run_attn2.py`)
-Coseno medio inter-token por capa: 0→**0.08**, 1→0.31, 3→0.45, 5→**0.59**, 6→0.49. **✅ representation collapse con la profundidad** (sube ~7×; el dip final es la capa de salida) — **F5-c en transformers reales**.
+Coseno medio inter-token por capa: 0→**0.08**, 1→0.31, 3→0.45, 5→**0.59**, 6→0.49. **✅ representation collapse con la profundidad** (sube ~7×; el dip final es la capa de salida) — **F5-c en transformers reales**. *Matiz:* es la **anisotropía/representation collapse conocida** (Ethayarajh 2019; *rank collapse*, Dong et al. 2021), **reencuadrada** como colapso hacia una fibra gruesa — no evidencia nueva de estructura de fibración.
 
 ---
 
 ## El hilo unificador
-La **dualidad completa** (geometría = ruido) gobierna también el sustrato real, en biología *y* en transformers: additive→L2, logit/dirichlet→KL en GRN; **ruido de atención cruda e-flat→KL**, pero **perfiles agregados additive→L2**. La fibración es **rica y real** (GRN: 74–96% de nodos en fibras; transformers: cabezas en grupos estables ARI 0.93), con sus regímenes (fibras grandes resisten ruido de topología; over-smoothing real).
+La **dualidad completa** (geometría = ruido) gobierna también el sustrato real, en biología *y* en transformers: additive→L2, logit/dirichlet→KL en GRN; **ruido de atención cruda multiplicativo → Bhattacharyya/Hellinger** (KL patológico en soportes picudos), pero **perfiles agregados additive→L2**. La fibración es **rica y real** (GRN: 74–96% de nodos en fibras; transformers: cabezas en grupos estables ARI 0.93), con sus regímenes (fibras grandes resisten ruido de topología; over-smoothing real).
 
-**Para LLMs:** la geometría apareada **depende del objeto** — atención cruda (info-geom/KL) vs señales agregadas (euclídeo/L2). El programa info-geométrico aplica donde el ruido es e-flat (la atención cruda lo es).
+**Para LLMs:** la geometría apareada **depende del objeto** — atención cruda (info-geom: rama de solapamiento Bhattacharyya/Hellinger, no KL) vs señales agregadas (euclídeo/L2). El programa info-geométrico aplica donde el ruido es multiplicativo (la atención cruda lo es; la identificación fina con "e-flat" queda por afinar, β=0.77 sub-lognormal).
 
 ## H7.8 profundizado + re-verificación de H6.6
 
@@ -89,17 +91,18 @@ La **dualidad completa** (geometría = ruido) gobierna también el sustrato real
 
 **Head-pruning vía fibras (aplicación: ¿fibras = redundancia comprimible?)** (`run_attn_prune.py`)
 Agrupamos las 72 cabezas en 18 fibras (L2), conservamos una por fibra (ablación por *value* — `head_mask` se ignora en transformers 5.x), y medimos KL(MLM_full ‖ MLM_podado):
-- **fibras: KL=3.25** vs **azar: KL=3.70 ± 2.24**; fibras preserva mejor en **10/15 textos**.
-- ✅ modesto pero positivo: **las fibras capturan redundancia de cabezas** — podar por fibra preserva la salida mejor que al azar.
+Re-corrido con más poder (30 textos, 20 sorteos):
+- **fibras: KL=3.36** vs **azar: KL=3.82 ± 1.84**; fibras preserva mejor en **19/30 textos** (binomial p=0.10).
+- ⚠️ **direccional, NO significativo** (p=0.10): las fibras *sugieren* redundancia de cabezas — podar por fibra preserva la salida algo mejor que al azar, pero el efecto no alcanza significancia.
 
 **KL en atención CRUDA en una tarea downstream — ¿gana la info-geometría?** (`run_attn_down.py`)
 Predicción afilada de la dualidad: H7.8c (perfiles *agregados*) → L2; H7.8b (atención *cruda* e-flat) → info-geom. kNN sobre el perfil de offset relativo **crudo** de cada token (por cabeza), KL/L2/Fisher/Hellinger:
-| tarea | L2 | KL | **Fisher-Rao** | Hellinger | baseline |
+| tarea | L2 | KL | Fisher-Rao | **Hellinger** | baseline |
 |---|---|---|---|---|---|
-| cabeza-de-origen (72 clases) | 0.053 | **0.014** (=azar) | **0.245** | 0.245 | 0.014 |
+| cabeza-de-origen (72 clases) | 0.053 | **0.014** (=azar) | 0.245 | **0.245** | 0.014 |
 | contenido vs función | 0.744 | 0.725 | 0.745 | — | 0.728 |
 
-**Hallazgo (refuta lo ingenuo, da algo mejor):** **KL es patológico en filas crudas** — las atenciones son *picudas* (soportes casi disjuntos) y KL explota por el mismatch de soporte → señal nula (azar). Pero **Fisher-Rao/Hellinger (la info-geometría RIEMANNIANA, sqrt/Bhattacharyya, acotada) gana 5× a L2** en cabeza-de-origen. → la "info-geometría gana en crudo" se cumple, pero es la **rama Fisher-Rao, no KL**. **Reconcilia con H7.8c:** perfiles agregados (suaves) → L2; filas crudas (picudas) → **Fisher-Rao**. La geometría apareada depende de la *peakedness*/agregación. (Caveat: un KL *suavizado* aliviaría la patología, pero el crudo falla; Fisher-Rao es robusto sin band-aid.) Tarea 2 casi nula (atención single-head apenas predice contenido/función), mismo orden Fisher≥L2>KL.
+**Hallazgo (refuta lo ingenuo, da algo mejor):** **KL es patológico en filas crudas** — las atenciones son *picudas* (soportes casi disjuntos) y KL explota por el mismatch de soporte → señal nula (azar). Pero **Bhattacharyya/Hellinger (≡ Fisher-Rao para ranking) gana 5× a L2** en cabeza-de-origen. Fisher-Rao=2·arccos(Σ√(p·q)) y Hellinger=√(1−Σ√(p·q)) son **monótonas del mismo coeficiente de Bhattacharyya** → kNN IDÉNTICO (por eso 0.245=0.245, forzado, no coincidencia); Fisher-Rao (arccos caro) **no aporta nada** sobre el Hellinger barato en ranking. → la "info-geometría gana en crudo" se cumple, pero es la **rama de solapamiento (Bhattacharyya/Hellinger), no KL**. **Reconcilia con H7.8c:** perfiles agregados (suaves) → L2; filas crudas (picudas) → **Bhattacharyya/Hellinger**. La geometría apareada depende de la *peakedness*/agregación. (Caveat: un KL *suavizado* aliviaría la patología, pero el crudo falla; Bhattacharyya/Hellinger es robusto sin band-aid.) **Acotación:** el "5×" es de una *tarea diagnóstica* (predecir cabeza-de-origen, 72 clases); en la tarea downstream REAL (contenido-vs-función por cabeza) todas las geometrías **empatan cerca del baseline** (L2=0.744, KL=0.725, Fisher=0.745, baseline=0.728).
 
 **Re-verificación de H6.6 (¿el "L2 más ε-robusto sin oráculo" era artefacto additive?)** (`run_eps_noise.py`)
 | ruido | L2 ventana | KL ventana | gana |
@@ -116,9 +119,11 @@ Predicción afilada de la dualidad: H7.8c (perfiles *agregados*) → L2; H7.8b (
 python src/run_bio.py     # H7.6a/c  (fibración + signo)
 python src/run_bio2.py    # H7.6b/d  (dualidad + ruido de topología)
 python src/run_attn.py    # H7.8b    (geometría del ruido de atención, calibrado)
+python src/run_attn_beta_null.py  # H7.8b  (calibración honesta de β: null euclídeo real ≈0)
 python src/run_attn2.py   # H7.8c/d  (cabezas-fibras + over-smoothing)
 python src/run_attn3.py   # H7.8b    (β en distilbert/bert/gpt2)
-python src/run_attn_prune.py  # H7.8  (head-pruning vía fibras)
+python src/run_attn_prune.py  # H7.8  (head-pruning vía fibras, binomial p)
+python src/run_attn_down.py   # H7.8  (downstream: Bhattacharyya/Hellinger en atención cruda)
 python src/run_eps_noise.py   # H6.6  (re-verificado por modelo de ruido)
 pytest tests/             # 83/83
 ```

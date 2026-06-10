@@ -11,9 +11,13 @@ import numpy as np
 import torch
 from transformers import AutoModelForMaskedLM, AutoTokenizer
 
-from run_attn import TEXTS
+from scipy.stats import binomtest
+
+from run_attn_down import TEXTS          # corpus más grande (30 textos) -> más poder estadístico
 from run_attn2 import head_profiles
 from structural import cluster
+
+N_RANDOM = 20                            # sorteos al azar por texto (antes 10)
 
 
 def _kl(p, q):
@@ -86,14 +90,17 @@ def main():
         kf = _kl(p_full, _mlm_dist(mdl, tok, text, fiber_prune))
         rs = [_kl(p_full, _mlm_dist(mdl, tok, text,
                                     prune_of(rng.choice(L * H, nkeep, replace=False))))
-              for _ in range(10)]
+              for _ in range(N_RANDOM)]
         kl_fib.append(kf)
         kl_rand.extend(rs)
         wins += kf < np.mean(rs)
+    n = len(TEXTS)
+    pval = binomtest(wins, n, 0.5, alternative="greater").pvalue
+    sig = "SIGNIFICATIVO" if pval < 0.05 else "direccional (no significativo)"
     print(f"  KL(full || podado)  —  FIBRAS: {np.mean(kl_fib):.3f}   "
-          f"AZAR: {np.mean(kl_rand):.3f} ± {np.std(kl_rand):.3f}")
-    print(f"  fibras gana al azar en {wins}/{len(TEXTS)} textos  ->  "
-          f"{'fibras = redundancia (preserva mejor)' if np.mean(kl_fib) < np.mean(kl_rand) else 'sin ventaja'}")
+          f"AZAR: {np.mean(kl_rand):.3f} ± {np.std(kl_rand):.3f}  ({N_RANDOM} sorteos/texto)")
+    print(f"  fibras gana al azar en {wins}/{n} textos  ->  binomial p={pval:.3f}  [{sig}]")
+    print(f"  {'fibras = redundancia (preserva mejor)' if np.mean(kl_fib) < np.mean(kl_rand) else 'sin ventaja'}")
 
 
 if __name__ == "__main__":

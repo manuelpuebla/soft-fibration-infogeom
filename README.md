@@ -4,19 +4,26 @@ Programa experimental que extiende las **simetrías de fibración en Geometric D
 (Velarde, Parra, Boldi, Makse — [arXiv:2408.15894](https://arxiv.org/abs/2408.15894)) con una
 **lente de geometría de la información** (Bregman/KL, Fisher–Rao, familia α sobre el símplex).
 
+> **Revisión 2026-06-09:** incorpora la auditoría externa
+> ([`research/auditoria-externa-2026-06-09.md`](research/auditoria-externa-2026-06-09.md)).
+> Cambios materiales en la tesis, la tabla de hipótesis (H7.7/H7.8) y los comandos de reproducción.
+
 > **Tesis.** Una fibración suave es la elección de un punto en una **superficie de trade-off**:
 > su estructura es la tensión **fidelidad↔separabilidad** (ANOVA de Bregman, `within+between=total`),
 > con dos palancas — **resolución K** y **geometría**. La geometría correcta es **la que matchea el
-> ruido** (la *dualidad*: additive→L2, logit/dirichlet→KL, picudo→Fisher–Rao); elegir K es un
-> problema variacional abierto. La info-geometría **no es monolítica** (KL/Bregman vs Fisher–Rao).
+> ruido** (la *dualidad*: additive→L2, logit/dirichlet→KL, picudo→Bhattacharyya/Hellinger,
+> ≡ Fisher–Rao para ranking); elegir K es un problema variacional abierto. La info-geometría **no es
+> monolítica** (KL/Bregman vs la rama de solapamiento Bhattacharyya/Hellinger). *(En sintético, la
+> dualidad es en buena parte un diccionario de consistencia — ver la auditoría.)*
 
 **Documento estrella:** [`research/consolidado-investigacion.pdf`](research/consolidado-investigacion.pdf)
 (la nota de investigación completa; fuente en `.md` y `.tex`).
 
 Dos aportes: **(1) a GDL/Velarde** — fibración suave/distribucional, robusta donde la exacta es
 quebradiza, validada en las redes biológicas de Makse; **(2) a LLMs/atención** — el ruido de la
-atención es info-geométrico, las cabezas son fibras suaves podables, y la geometría apareada para
-atención cruda es Fisher–Rao (no KL).
+atención es info-geométrico (multiplicativo, β=0.77), las cabezas son fibras suaves podables (efecto
+direccional), y la geometría apareada para atención cruda es la rama de solapamiento
+**Bhattacharyya/Hellinger** (≡ Fisher–Rao para ranking), **no KL** (patológico en soportes casi disjuntos).
 
 ---
 
@@ -48,7 +55,9 @@ bash reproduce.sh                # tests + experimentos sintéticos -> regenera 
 bash data/download.sh                  # redes de Makse (H7.6)
 pip install -r requirements-llm.txt    # torch + transformers (H7.8); los modelos se bajan solos
 python src/run_bio.py && python src/run_bio2.py
+python src/run_real_multinoise.py      # frontera de fase = el ruido, les_mis multi-σ (H7.7)
 python src/run_attn.py && python src/run_attn2.py && python src/run_attn3.py
+python src/run_attn_beta_null.py       # calibración honesta de β (null euclídeo ≈0)
 ```
 
 **Cross-checks opcionales** (validar nuestras implementaciones contra repos/oráculos de referencia):
@@ -73,9 +82,9 @@ Cada afirmación es re-corrible. Tabla maestra completa (números + figuras) en
 | **H7.4** ¿confound del algoritmo? | `src/run_algo.py` | `results/algo.csv` | ❌ refutado |
 | **H7.5** mirada dinámica / sincronización | `src/run_sync.py` | `results/sync.csv`, `fig_sync.png` | ✓ denoisa |
 | **H7.6** fibración + dualidad en GRN reales | `src/run_bio.py`, `run_bio2.py` | stdout | ✓ |
-| **H7.7** la frontera de fase es **el ruido** | `src/run_phase.py` | `results/phase.csv`, `fig_phase.png` | ✓ |
-| **H7.8** geometría del ruido de atención | `src/run_attn*.py` | stdout | ✓ β=0.77; Fisher–Rao en crudo |
-| **H6.6 / Real-transfer** (correcciones) | `src/run_eps_noise.py` | `results/eps.csv` | ⚠️ eran artefactos del ruido additive |
+| **H7.7** la frontera de fase es **el ruido** | `src/run_phase.py`, `run_real_multinoise.py` | `results/phase.csv`, `real_multinoise.csv`, `fig_phase.png` | ✓ flip robusto a σ (σ explícito por columna) |
+| **H7.8** geometría del ruido de atención | `src/run_attn*.py`, `run_attn_beta_null.py` | stdout, `results/...` | ✓ β=0.77 (sub-lognormal; null euclídeo ≈0); crudo→Bhattacharyya/Hellinger (≡ Fisher–Rao), no KL; poda direccional (19/30, p=0.10) |
+| **H6.6 / Real-transfer** (correcciones) | `src/run_eps_noise.py`, `run_real_multinoise.py` | `results/eps.csv`, `real_multinoise.csv` | ⚠️ eran artefactos del ruido additive (ahora reproducible) |
 
 ## Terceros, licencia y cita
 

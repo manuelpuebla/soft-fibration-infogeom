@@ -2,10 +2,14 @@
 
 **Fecha:** 2026-06-08 (⚠️ **CORREGIDO 2026-06-09**, ver caja abajo). Topología **real** + fibración exacta (ground truth) + features plantadas (per-fibra + ruido).
 
+> **Revisión 2026-06-09.** Sincronizado con la auditoría externa (`research/auditoria-externa-2026-06-09.md`).
+
 > ## ⚠️ CORRECCIÓN (Fase 7, H7.7) — la conclusión de abajo estaba CONFUNDIDA por el modelo de ruido
-> El veredicto original ("H2 NO transfiere — L2 gana") usó ruido **`additive`**. **El ganador depende del MODELO de ruido, no de K ni del sesgo de fibras.** En *les_miserables* (K=52, el mismo grafo): `additive`→L2 (0.39 vs 0.24), pero **`logit`→KL gana 1.000 vs 0.94** y **`dirichlet`→KL 0.47 vs 0.15**. → **H2 SÍ transfiere** a grafos reales con ruido *apareado* (logit/dirichlet); el "L2 gana" era un **artefacto del ruido additive** (que es euclídeo-natural → favorece L2). El eje real de la frontera de fase es **¿la divergencia de clustering matchea la geometría del ruido?** — la *dualidad del lado clustering*, análoga a la del centroide (H6.2). Ver `bitacora.md` (2026-06-09) y `interpretaciones.md`.
+> El veredicto original ("H2 NO transfiere — L2 gana") usó ruido **`additive`**. **El ganador depende del MODELO de ruido, no de K ni del sesgo de fibras.** En *les_miserables* (K=52, el mismo grafo) con **σ EXPLÍCITO por columna** (cada familia de ruido vive en otro sistema de coordenadas → σ distinto): `additive` σ=0.05 →L2 (L2 0.40 / KL 0.23), pero **`logit` σ=0.3 →KL gana** (L2 0.94 / KL 1.00) y **`dirichlet` σ=0.3 →KL** (L2 0.14 / KL 0.46). El *flip cualitativo* (additive→L2, logit/dirichlet→KL) es **robusto a σ** (verificado a 2 σ por modelo, en *les_miserables* y *karate*). → **H2 SÍ transfiere** a grafos reales con ruido *apareado* (logit/dirichlet); el "L2 gana" era un **artefacto del ruido additive** (que es euclídeo-natural → favorece L2). El eje real de la frontera de fase es **¿la divergencia de clustering matchea la geometría del ruido?** — la *dualidad del lado clustering*, análoga a la del centroide (H6.2). *(Antes esta tabla solo existía como corrida ad-hoc — `run_real.py` hardcodea `additive`; ahora es **reproducible**: `src/run_real_multinoise.py` → `results/real_multinoise.csv`.)* Ver `bitacora.md` (2026-06-09) y `interpretaciones.md`.
 
 **Veredicto ORIGINAL (parcialmente incorrecto, ver corrección):** "H2 no transfiere — L2 gana, regime-específico". Cierto solo bajo ruido additive.
+
+> **Caveat de circularidad (dualidad).** En lo *sintético* la dualidad es en gran parte un **diccionario de consistencia, no un descubrimiento**: el ruido `logit` se inyecta en coordenadas log (e-flat) y luego gana KL, que es la divergencia de *esa misma* estructura → recuperás mejor en la geometría en que inyectaste el ruido (Gauss/MLE re-enunciado). Lo **no-circular** es la fila `dirichlet` (que gana KL por efecto de *borde/picudez*, no por matchear la familia — dirichlet es m-flat en masa) y la **medición de la geometría del ruido en datos reales**.
 
 ---
 

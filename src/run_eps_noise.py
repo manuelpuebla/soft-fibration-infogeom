@@ -14,7 +14,7 @@ from features import make_random_instance
 from structural import _pairwise_sym
 
 DIVS = ["l2", "kl", "fisher_rao"]
-NOISE = {"additive": 0.06, "logit": 0.40, "dirichlet": 0.40}
+NOISE = {"additive": 0.06, "logit": 0.40, "dirichlet": 0.15}
 
 
 def _cluster_eps(D, eps):

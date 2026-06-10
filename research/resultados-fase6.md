@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-06-08. **Estado:** Fase 6 **cerrada** (H6.1, H6.2, H6.3, H6.5, H6.6 + ε-selección). Pendiente menor: H6.4 (cubierto parcialmente con T=4), H6.7 (downstream).
 
+> **Revisión 2026-06-09.** Sincronizado con la auditoría externa (`research/auditoria-externa-2026-06-09.md`).
+
 ## Resumen ejecutivo (Fase 6 cerrada)
 Caracterizamos la tensión fidelidad↔separabilidad de la geometría de agregación con la **α-familia** (un knob continuo e↔m). Veredictos:
 
@@ -38,6 +40,7 @@ El sesgo es **plano** (~0.025) para todo $a$ — bajo ruido e-flat sharpening **
 ## Lectura
 - **H6.1 ✅:** la frontera de Pareto fidelidad↔separabilidad existe; recuperación y compresión piden $a$ distintos.
 - **H6.2 ✅ + matiz:** el $a$ **de fidelidad** sigue al ruido (additive/m-flat → ~0.75≈m; logit/e-flat → plano/≈e) — coherente con la dualidad MLE. El $a$ **de recuperación** vive en la zona de **afilado** ($a<0$), pasando la e-proyección, y es **interior** (no extremo).
+  - *Caveat de circularidad:* en lo sintético esta dualidad es en gran parte un **diccionario de consistencia, no un descubrimiento** — el ruido `logit` se inyecta en coordenadas log (e-flat) y el centroide insesgado resulta el e-centroide (= MLE de *esa misma* estructura): recuperás en la geometría que inyectaste (Gauss/MLE re-enunciado). Lo no-circular es el caso de **frontera** (dirichlet, picudez) y la medición en datos reales.
 - **Hallazgo nuevo (dependencia esquiva):** la **forma** de la frontera depende de la geometría del ruido — *trade-off real* con m-flat, *afilado gratis* con e-flat. Práctica: con ruido e-flat conviene afilar sin más; con m-flat hay que elegir punto en la frontera según el objetivo.
 - La e-proyección ($a=0$) **no** es el óptimo de recuperación: conviene ir más afilado (pero no al extremo).
 
@@ -46,6 +49,8 @@ Para cada $a$ medimos el ratio **between/within** de información de Bregman (To
 
 - **Spearman(ratio, ARI) = +0.976** (p≈1.5e-6) en **ambos** modelos de ruido.
 - En la figura, additive y logit **colapsan en una sola curva** ARI↔ratio → el ratio es un predictor **universal**, absorbe la dependencia del modelo de ruido.
+
+**Caveat (vínculo mecanístico, no hallazgo independiente):** el ratio between/within es la **generalización de Bregman del índice de Caliński–Harabasz (1974)**; se evalúa sobre las **fibras-verdad** y el ARI sobre el clustering de *esos mismos* embeddings, con **n=10** (la grilla de $a$) → co-mueven casi por construcción. Su valor es **interpretativo** (el ratio *es* la altura de la frontera), no una predicción independiente-sorpresa.
 
 **Mecanismo cerrado:** afilar (bajar $a$) ayuda a recuperar **porque sube el ratio between/within** (separa fibras relativo a la dispersión intra-fibra); el ARI está gobernado casi por completo por ese ratio. El **óptimo interior** de recuperación se explica: en additive, afilar de más (armónico $a=-1$) **colapsa** el ratio (la media armónica se vuelve inestable bajo ruido → sube el within) → el ratio (y el ARI) pican en $a\approx-0.25$, donde se balancean separación y estabilidad. La tensión fidelidad↔separabilidad se reduce a: *el centroide mueve el ratio between/within del embedding, y ese ratio decide la recuperación*.
 
@@ -62,7 +67,9 @@ Clustering por umbral ε (sin K), ε normalizado por la distancia mediana de cad
 
 **Mecanismo:** ε-clustering necesita un *gap uniforme* between/within para que un único umbral separe. L2 es homoscedástica (escala uniforme) → gap limpio y ancho → perdonadora a ε. KL/Fisher-Rao son heteroscedásticas (la escala varía con la posición en el símplex, sobre todo cerca del borde) → gap menos uniforme → ventana angosta. La sensibilidad info-geométrica que *ayuda* con K conocido (mejor separación) *daña* cuando hay que adivinar ε.
 
-**Caveat crucial:** **H2 es contingente a tener K oráculo.** En la práctica (sin saber K), el modo ε **revierte** la ventaja — L2 recupera mejor y es más robusto al umbral. Importante de cara a datos reales. (Un régimen; falta confirmar en otros ruidos / con denoising estructural.)
+**Caveat crucial:** **H2 es contingente a tener K oráculo.** En la práctica (sin saber K), el modo ε **revierte** la ventaja — L2 recupera mejor y es más robusto al umbral *bajo ruido additive*. Importante de cara a datos reales.
+
+**Actualización 2026-06-09 (ruido apareado, σ alineado):** re-corrido con `run_eps_noise.py` ahora usando **dirichlet σ=0.15** (antes σ=0.40, que daba ventanas degeneradas) — el flip por ruido del modo-ε se confirma: **dirichlet → KL 9.6× vs L2 8.3×**; **logit → KL 7.1× vs L2 4.5×**; additive → L2 8.3× / KL 6.1× (la tabla de arriba). El "L2 más robusto" era un **artefacto del ruido additive**, no del modo-ε: con ruido info-geométrico (logit/dirichlet) la ventana de KL también es la más ancha.
 
 ## H6.5 — ¿el cúbico $\|T\|$ es el motor? ⚠️ lo modula, pero no es el único
 Variamos la concentración de las señales de fibra (centro $1/d$ → $\|T\|$ chico; borde → $\|T\|$ grande). Proxy de $\|T\|$ = gap e–m del centroide; medimos la ganancia al afilar (ARI$_{sharp}$ − ARI$_m$). Ver `fig_cubic.png`.

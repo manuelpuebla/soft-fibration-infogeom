@@ -2,6 +2,8 @@
 
 > Documento para **volver a leer**. No es cronológico (eso es `bitacora.md`) ni resultados por fase (eso es `resultados-*.md`) ni índice (eso es `REGISTRO.md`). Es la **síntesis conceptual** del proyecto, pensada para retención.
 
+> **Revisión 2026-06-09:** incorpora la auditoría externa (`research/auditoria-externa-2026-06-09.md`); ver caveats en §3, §5 y §6.
+
 ---
 
 ## 1. El papel de K (la cantidad de fibras)
@@ -40,6 +42,7 @@ Un transformer es message-passing sobre un grafo **completo, blando, aprendido**
 - **Profundidad (n.º de capas) = multi-resolución** → cada capa refina; jerarquía K(ε) ≈ profundidad (H7.2).
 - **Temperatura del softmax** (el escalado 1/√dₖ) **= concentración de las distribuciones = ‖T‖** (H6.5): atención plana → centro del símplex (‖T‖ chico, e≈m); atención peaked → borde (‖T‖ grande, tensión fuerte).
 - **NO hay K oráculo** → régimen difícil (H6.6 + datos reales: L2 gana). **La aplicación a LLMs hereda el caveat, no la ventaja.**
+- **Geometría apareada según crudo vs agregado.** Perfiles *agregados* (suaves) → **L2**; filas *crudas* (picudas) → la **rama de solapamiento: Bhattacharyya/Hellinger (≡ Fisher–Rao para ranking)**, no KL (que explota en soportes casi disjuntos). *Atención:* la ventaja "5×" sobre kNN crudo (acc 0.245 vs L2 0.053) es de una **tarea diagnóstica** (predecir cabeza-de-origen, 72 clases); Fisher–Rao y Hellinger son monótonas del mismo coeficiente $\sum\sqrt{p_iq_i}$ → kNN **idéntico** (0.245=0.245, forzado), el `arccos` caro de Fisher–Rao no aporta nada sobre Hellinger. En *downstream real* (contenido-vs-función por cabeza) todas las geometrías **empatan cerca del baseline** (L2 0.744, KL 0.725, Fisher 0.745, baseline 0.728).
 
 *Caveat de dos espacios (no confundir):* las **filas de atención** viven en el símplex (ahí detectamos fibras suaves); la **agregación de values** es un promedio ponderado en espacio euclídeo (ahí vive la tensión del centroide, fijada a "aritmética" por construcción del transformer — nuestro hallazgo sugiere que *otra* agregación separaría distinto).
 
@@ -77,6 +80,7 @@ En un **grafo**, la topología te fija **una** coordenada (K-exacto); te queda e
 **Letra chica (importante para no engañarse).**
 - El ratio crudo `between/within` es **monótono en K** (0 a K=1, →∞ a K=n) → **no sirve para *elegir* K** (siempre dice "más fibras = mejor"); por eso la selección K/ε es difícil y el CH-de-Bregman falló.
 - El ratio **predice la recuperación *a K fijo*** (H6.3, variando el centroide), **no a través de resoluciones**. Es buen predictor *dentro* de una resolución, no *entre* resoluciones.
+- *Letra chica del +0.976 (revisión):* ese ratio es la **generalización de Bregman del índice de Caliński–Harabasz (1974)**, y el Spearman +0.976 es un **vínculo mecanístico**, no un hallazgo independiente: el ratio se evalúa sobre las **fibras-verdad** y la ARI sobre el clustering de *esos mismos* embeddings (n=10, grilla de α). Su valor es interpretativo (el ratio *es* la altura de la superficie), no predictivo-sorpresa. El enunciado-candidato correspondiente es T1 en `consolidado-investigacion.md` §8.
 
 ---
 
@@ -85,7 +89,9 @@ En un **grafo**, la topología te fija **una** coordenada (K-exacto); te queda e
 Resultado unificador (Fase 6 + Fase 7/H7.7): **la geometría que gana es la que matchea la geometría del ruido — en las DOS etapas.**
 
 - **Centroide / agregación** (H6.2, dualidad e/m): el centroide insesgado es la **MLE del ruido** (ruido m-flat→aritmético, e-flat→geométrico).
-- **Divergencia / clustering** (H7.7): la divergencia que recupera mejor es la **apareada al ruido** (ruido `additive` euclídeo→**L2**; `logit`/`dirichlet` info-geométrico→**KL**). En *el mismo* grafo real (les_mis K=52), el ganador cambia solo por el modelo de ruido.
+- **Divergencia / clustering** (H7.7): la divergencia que recupera mejor es la **apareada al ruido** (ruido `additive` euclídeo→**L2**; `logit`/`dirichlet` info-geométrico→**KL**). En *el mismo* grafo real (les_mis K=52), el ganador cambia con el modelo de ruido — pero **σ también cambia por columna** (additive σ=0.05; logit σ=0.3; dirichlet σ=0.3): cada familia de ruido vive en otro sistema de coordenadas. El *flip cualitativo* es **robusto a σ** y ahora **reproducible** (`src/run_real_multinoise.py` → `results/real_multinoise.csv`).
+
+> **Caveat de circularidad (revisión).** En sintético la dualidad es en gran parte un **diccionario de consistencia, no un descubrimiento**: el ruido `logit` se inyecta sumando un Gaussiano en las coordenadas log (e-flat) y luego gana **KL**, que es la divergencia de *esa misma* estructura → recuperás en la geometría que inyectaste (Gauss/MLE re-enunciado). Lo **no-circular** e informativo: la fila **`dirichlet`** (que es m-flat en masa pero, por sus muestras picudas/de borde, gana KL por **efecto de frontera/picudez**, no por matchear la familia generadora) y la **medición de la geometría del ruido en datos reales** (atención β=0.77, GRN), donde "qué geometría tiene el ruido" es empírico.
 
 **Corrección que esto trae:** muchos de nuestros "negativos" (H2 no transfiere, L2 gana en datos reales, H6.6) estaban **confundidos por usar ruido `additive`** (euclídeo-natural → favorece L2). Con ruido *apareado* (logit/dirichlet), la info-geometría **sí** gana, también en grafos reales. **El eje de la frontera de fase no es K, ni d/K, ni el sesgo de fibras — es: ¿la geometría (centroide + divergencia) matchea la del ruido?**
 

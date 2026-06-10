@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-06-08. **Estado:** Fase 4 cerrada (toy puro) + dualidad e/m del centroide confirmada. Detalle cronológico en `bitacora.md`.
 
+> **Revisión 2026-06-09:** caveats de auditoría externa incorporados in situ (dualidad e/m = diccionario de consistencia; Fisher-Rao ≡ Hellinger en ranking). Ver `research/auditoria-externa-2026-06-09.md`.
+
 **Veredicto en una línea:** **H1 ✅** (consistencia), **H2 ✅** (la divergencia info-geométrica recupera mejor — H2₀ rechazada), **H3 → dualidad e/m** (el centroide óptimo *es* la MLE del ruido; resuelto, no negativo).
 
 ## Pregunta y setup
@@ -27,6 +29,8 @@ Las divergencias info-geométricas (**KL, Fisher-Rao**) superan a $L_2$, la vent
 
 Los CI excluyen 0 para $\sigma\ge 0.3$ en ambos modelos → **significativo**. (Nota: a `n_rounds=0`, `kl_m = kl_e` exactamente —sin agregación el centroide no interviene—, así que lo que mueve H2 es la **divergencia de clustering**, aislada.)
 
+> **Nota (auditoría 2026-06-09).** En contexto de **ranking/kNN**, Fisher-Rao ≡ Bhattacharyya/Hellinger (las tres son monótonas en el coeficiente de Bhattacharyya $\Sigma\sqrt{p_iq_i}$), así que **producen el mismo orden** y "Fisher-Rao" no aporta sobre la Hellinger barata; acreditar Hellinger/Bhattacharyya en lo que sea ranking.
+
 ## H3 — Geometría del centroide (compresión): el centroide óptimo depende del ruido
 Error de reconstrucción de la fibra (menor = conserva más). Ver `fig_compression.png`. A $\sigma=0.3$:
 
@@ -46,6 +50,8 @@ Test aislado (sin grafo): para una $p$ verdadera, generar $n$ muestras ruidosas,
 | **dirichlet** (η / m-flat) | **arithmetic (m)** → 0.0016, baja recta | geometric (e) → 0.143 (**piso**) |
 
 Ratio error(m)/error(e) a $n=256$: logit **3.1** (gana e), dirichlet **0.011** (gana m). El "empate" de H3 era artefacto de fibras chicas; con fibras grandes la dualidad es cristalina. **Interpretación:** el centroide insesgado es la **MLE del modelo de ruido**; la asimetría de KL (datos↔modelo / alternativa↔nula) elige el lado (m = MLE/proyección derecha, e = proyección dual izquierda). Por eso H3 "depende del ruido": *debe* hacerlo, según la teoría.
+
+> **Caveat (auditoría 2026-06-09).** En sintético esto es un **diccionario de consistencia**, no un descubrimiento: el ruido se inyecta en una coordenada (p.ej. `logit` = Gaussiano en log-espacio e-flat) y el centroide "apareado" es justamente la media en *esa* coordenada — i.e. el estimador insesgado = MLE en la coordenada donde se inyectó el ruido es el resultado clásico de **Gauss/MLE** (centroide derecho de Bregman = media; Banerjee–Merugu–Dhillon–Ghosh 2005, Nielsen). El contenido **no-circular** es el caso `dirichlet` (KL gana por **efecto de borde**, no por matchear la familia generadora) y la medición de la geometría del ruido en datos reales.
 
 ## Lectura
 - **Dos geometrías, dos roles.** La geometría de la **divergencia** (clustering) decide la recuperación → **H2 sólido** (info-geometría > $L_2$). La geometría del **centroide** (agregación) decide la conservación → **dualidad e/m**: el centroide insesgado es la **MLE del ruido** (m-flat→aritmético, e-flat→geométrico).

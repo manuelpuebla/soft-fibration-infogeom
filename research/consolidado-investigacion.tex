@@ -170,9 +170,9 @@ por la ANOVA de Bregman (\(within+between=total\), constante) --- y dos
 que matchea el ruido} --- la \textbf{dualidad}); la otra es un
 \textbf{problema variacional abierto} (elegir \(K\)). Y la ``geometría
 de la información'' \textbf{no es monolítica}: Bregman/KL para ruido
-\(e\)-flat sobre distribuciones suaves; Fisher--Rao/Riemanniana para
-distribuciones \emph{picudas}; L2 para ruido additive o señales
-agregadas.
+\(e\)-flat sobre distribuciones suaves; la rama de solapamiento
+(Fisher--Rao/Hellinger) para distribuciones \emph{picudas}; L2 para
+ruido additive o señales agregadas.
 \end{quote}
 
 Dos aportes concretos se desprenden:
@@ -186,11 +186,60 @@ Dos aportes concretos se desprenden:
   validamos en \textbf{las mismas redes biológicas} de Makse.
 \item
   \textbf{Al contexto de LLMs / atención} (§5): el \textbf{ruido de la
-  atención es info-geométrico} (medible, consistente entre
-  arquitecturas), las \textbf{cabezas son fibras suaves podables}, el
-  over-smoothing es un colapso real, y la geometría apareada para
-  atención cruda es \textbf{Fisher--Rao} (no KL).
+  atención es multiplicativo} (medible: pendiente \(\beta\approx0.77\),
+  consistente entre arquitecturas), las \textbf{cabezas son fibras
+  suaves con redundancia podable} (efecto direccional, no concluyente),
+  el over-smoothing es un colapso real, y la geometría apareada para
+  atención cruda es la \textbf{rama de solapamiento}
+  (Bhattacharyya/Hellinger \(\equiv\) Fisher--Rao para ranking),
+  \textbf{no KL} (que es patológico en soportes casi disjuntos).
 \end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{0.1 Qué es nuestro y qué viene de la
+literatura}\label{quuxe9-es-nuestro-y-quuxe9-viene-de-la-literatura}
+
+\textbf{Ningún ingrediente del marco es una propuesta nuestra; todos son
+de la literatura.} La ANOVA de Bregman (\(within+between=total\)) es la
+\emph{Bregman information} de Banerjee et al.~(2005); el cociente
+\(between/within\) como predictor de recuperación es la generalización
+del índice de \textbf{Caliński--Harabasz} (1974); la dualidad \(e/m\)
+del centroide \(=\) MLE es geometría de la información clásica (Amari;
+Nielsen); ``\(K\) emerge por transiciones de fase al bajar la
+temperatura'' es el \emph{deterministic annealing} de \textbf{Rose}
+(1990/1998); Fisher--Rao vs KL sobre el símplex ya está estudiado
+(Nielsen--Sun, 2018); la redundancia/podabilidad de cabezas (Michel
+2019; Voita 2019) y el \emph{rank collapse} de transformers (Dong 2021)
+son resultados establecidos.
+
+\textbf{Nuestra contribución es empírica y combinatoria, no de
+ingredientes:} descubrir \emph{cuáles} de estas piezas, y \emph{en qué
+combinación y contexto}, clarifican el panorama de las
+\textbf{fibraciones suaves} --- en particular (i) montar la relajación
+de la fibración de Velarde sobre una \textbf{divergencia informacional a
+tolerancia \(\varepsilon\)} (eje distinto del de las
+\emph{quasifibraciones} de Makse et al., 2021, que relajan el error
+\emph{combinatorio} de aristas, no una divergencia); (ii) mostrar que
+bajo incertidumbre topológica conviene confiar en features; y (iii)
+medir la geometría del ruido en sustratos reales (GRN, atención). Las
+referencias completas, con el estatus \emph{conocido / extensión / en
+tensión} de cada claim, están en el §10.C.
+
+\begin{quote}
+\textbf{Nota de revisión (2026-06-09).} Esta versión incorpora una
+auditoría externa (\texttt{research/auditoria-externa-2026-06-09.md}).
+Cambios materiales: (a) la ``dualidad'' se reencuadra como
+\textbf{diccionario de consistencia} (en sintético, recuperás en la
+geometría en que inyectaste el ruido --- §1.3); (b) ``Fisher--Rao gana
+en crudo'' se corrige a \textbf{Bhattacharyya/Hellinger} (idénticos a
+Fisher--Rao para kNN), y la ventaja \(5\times\) se acota a una tarea
+diagnóstica (§5); (c) el null euclídeo de \(\beta\) se reporta
+correctamente (\(\approx0\), no \(0.21\)); (d) la poda se reporta con su
+test binomial (direccional, \(p=0.10\)); (e) la tabla ``decisiva'' de la
+frontera de fase ahora es \textbf{reproducible}
+(\texttt{src/run\_real\_multinoise.py}).
+\end{quote}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -225,15 +274,21 @@ entre dos términos, pegados por la \textbf{ANOVA de Bregman}:
 Como la suma es constante, \textbf{comprimir y separar tiran en
 direcciones opuestas}: no se pueden maximizar ambos. El cociente
 \(D_{\text{between}}/D_{\text{within}}\) es la \textbf{``altura''} de la
-superficie, y a resolución fija \textbf{predice la recuperación} (ARI)
-con correlación de Spearman \(+0.976\), universal entre modelos de ruido
-(H6.3). La amplitud de la tensión está modulada por el tensor cúbico de
-Amari--Chentsov \(\|T\|\) (atención plana \(\to\) centro del símplex,
-\(\|T\|\) chico, \(e\approx m\); atención picuda \(\to\) borde,
-\(\|T\|\) grande, tensión fuerte). \textbf{Esta tensión es el objeto
-fundamental} --- todo lo demás es \emph{cómo te movés sobre ella}.
-(Observado de forma contra-intuitiva en F5-b: un centroide \emph{menos
-sesgado} puede recuperar \emph{peor}.)
+superficie --- la generalización de Bregman del índice de
+Caliński--Harabasz --- y a resolución fija \textbf{predice la
+recuperación} (ARI) con Spearman \(+0.976\) (H6.3). \emph{Caveat:} el
+ratio se evalúa sobre las fibras-verdad y la ARI sobre el clustering de
+\emph{esos mismos} embeddings, así que la correlación (sobre \(n=10\)
+puntos de la grilla de \(\alpha\)) es un \textbf{vínculo mecanístico
+esperable}, no un hallazgo independiente; su valor es interpretativo (el
+ratio \emph{es} la altura), no predictivo-sorpresa. La amplitud de la
+tensión está modulada por el tensor cúbico de Amari--Chentsov \(\|T\|\)
+(atención plana \(\to\) centro del símplex, \(\|T\|\) chico,
+\(e\approx m\); atención picuda \(\to\) borde, \(\|T\|\) grande, tensión
+fuerte). \textbf{Esta tensión es el objeto fundamental} --- todo lo
+demás es \emph{cómo te movés sobre ella}. (Observado de forma
+contra-intuitiva en F5-b: un centroide \emph{menos sesgado} puede
+recuperar \emph{peor}.)
 
 \subsection{\texorpdfstring{1.2 Las dos palancas: resolución \(K\) y
 geometría}{1.2 Las dos palancas: resolución K y geometría}}\label{las-dos-palancas-resoluciuxf3n-k-y-geometruxeda}
@@ -264,7 +319,7 @@ exterior. No podés ambos, porque \(within+between\) es fijo.
 geometría\(=\)ruido (la mitad
 \emph{resuelta})}{1.3 La palanca geometría: la dualidad geometría=ruido (la mitad resuelta)}}\label{la-palanca-geometruxeda-la-dualidad-geometruxedaruido-la-mitad-resuelta}
 
-Esta palanca \textbf{tiene regla de selección limpia}: \emph{elegí la
+Esta palanca \textbf{tiene una regla de selección}: \emph{elegí la
 geometría que matchea el ruido que perturba las features} --- en las
 \textbf{dos} etapas (agregación y clustering). Es la \textbf{dualidad},
 y se resume en un diccionario:
@@ -292,7 +347,8 @@ Divergencia apareada
 \textbf{dirichlet} (frontera del símplex) & aritmético & \textbf{KL} \\
 \textbf{transporte} (corrimiento de masa) & baricentro de Wasserstein &
 \textbf{Fisher--Rao} (\(\approx\) OT) \\
-\textbf{picuda / cruda} & --- & \textbf{Fisher--Rao} (KL falla) \\
+\textbf{picuda / cruda} & --- & \textbf{Bhattacharyya/Hellinger}
+(\(\equiv\) Fisher--Rao; KL falla) \\
 \textbf{agregada / suave} & aritmético & \textbf{L2} \\
 \end{longtable}
 }
@@ -300,10 +356,30 @@ Divergencia apareada
 La info-geometría \textbf{no es monolítica}: la rama \textbf{dualmente
 plana (KL/Bregman)} captura el ruido \(e\)-flat pero \textbf{explota en
 soportes casi disjuntos} (distribuciones picudas, por \(\log(p/q)\)); la
-rama \textbf{Riemanniana (Fisher--Rao)}, vía el solapamiento
-\(\sum\sqrt{p_iq_i}\), es \textbf{acotada y robusta} ahí. Esta
-distinción será decisiva en la atención (§5). \textbf{Esta es la mitad
-resuelta del cuadro.}
+rama de \textbf{solapamiento} (\(\sum\sqrt{p_iq_i}\), el coeficiente de
+Bhattacharyya --- del que \textbf{Hellinger y Fisher--Rao son funciones
+monótonas, por lo que dan el mismo ranking/kNN}) es \textbf{acotada y
+robusta} ahí. Esta distinción será decisiva en la atención (§5).
+\textbf{Esta es la mitad resuelta del cuadro.}
+
+\begin{quote}
+\textbf{Caveat de circularidad (importante).} En los experimentos
+\emph{sintéticos}, la dualidad es en gran parte \textbf{un diccionario
+de consistencia, no un descubrimiento}: el ruido \texttt{logit} se
+genera sumando un Gaussiano en las coordenadas \(\log p\) (\(e\)-flat) y
+luego gana KL, que es la divergencia de \emph{esa misma} estructura ---
+recuperás mejor en la geometría en que inyectaste el ruido (esto es
+Gauss/MLE re-enunciado). La fila \textbf{\texttt{dirichlet}} es la
+excepción \textbf{no-circular} e informativa: dirichlet es \(m\)-flat en
+masa (su MLE es el centroide aritmético), pero como sus muestras son
+\textbf{picudas/cerca del borde}, gana \textbf{KL} por un efecto de
+\emph{frontera/picudez}, no por matchear la familia generadora. La
+evidencia que \emph{sí} escapa a la circularidad es la \textbf{medición
+de la geometría del ruido en datos reales} (atención:
+\(\beta\approx0.77\), §5; GRN, §4) --- ahí ``qué geometría tiene el
+ruido'' es una pregunta empírica, no una consecuencia de cómo lo
+parametrizamos.
+\end{quote}
 
 \subsection{\texorpdfstring{1.4 La palanca resolución: \(K\) como
 \(K(\varepsilon)\) y problema variacional (la mitad
@@ -336,7 +412,7 @@ poco confiable. \textbf{Status honesto:} el marco variacional
 (rate--distortion / IB / annealing) está \emph{planteado}; su
 \textbf{implementación} (annealing real, \(K\) emergiendo por transición
 de fase) \textbf{no se desarrolló experimentalmente} --- es el principal
-pendiente teórico-experimental (§8).
+pendiente teórico-experimental (§9).
 
 \subsection{1.5 El diagrama de fases: el mapa de la
 superficie}\label{el-diagrama-de-fases-el-mapa-de-la-superficie}
@@ -425,7 +501,8 @@ mecanismo}\label{a.-la-estructura-la-tensiuxf3n-y-su-mecanismo}
   índice de separabilidad.
 \item
   \textbf{H6.3:} ese cociente \textbf{predice la recuperación} (ARI),
-  Spearman \(+0.976\), universal entre modelos de ruido.
+  Spearman \(+0.976\) (generaliza Caliński--Harabasz; es un vínculo
+  \emph{mecanístico}, no una predicción independiente --- §1.1).
 \item
   \textbf{Tensión fidelidad\(\leftrightarrow\)separabilidad (F5-b):} un
   centroide \emph{menos sesgado} puede recuperar \emph{peor}; comprimir
@@ -464,16 +541,28 @@ número de fibras, el apiñamiento, el algoritmo\ldots{} o el ruido?
   la \textbf{MLE del ruido} (\(m\)-flat \(\to\) aritmético; \(e\)-flat
   \(\to\) geométrico).
 \item
-  \textbf{H7.7 (decisivo):} sobre \emph{el mismo} grafo real (\emph{les
-  misérables}, \(K=52\)), el ganador depende \textbf{solo del ruido}:
-  additive \(\to\) L2 (\(0.39\) vs \(0.24\)); \textbf{logit \(\to\) KL}
-  (\(1.00\) vs \(0.94\)); dirichlet \(\to\) KL (\(0.47\) vs \(0.15\)).
-  Ni \(K\), ni \(d/K\), ni el sesgo colapsan la frontera.
+  \textbf{H7.7 (el ganador lo fija el ruido):} sobre \emph{el mismo}
+  grafo real (\emph{les misérables}, \(K=52\), \(K\) oráculo), el
+  ganador depende del \textbf{modelo de ruido}: additive \(\to\) L2
+  (\(0.40\) vs \(0.23\), \(\sigma=0.05\)); \textbf{logit \(\to\) KL}
+  (\(1.00\) vs \(0.94\), \(\sigma=0.3\)); dirichlet \(\to\) KL (\(0.46\)
+  vs \(0.14\), \(\sigma=0.3\)). \textbf{Cada columna usa su propio
+  \(\sigma\)} (cada familia de ruido vive en otro sistema de
+  coordenadas); el \emph{flip cualitativo} es \textbf{robusto a
+  \(\sigma\)} (verificado a dos \(\sigma\) por modelo, en \emph{les
+  misérables} y \emph{karate}). Ni \(K\), ni \(d/K\), ni el sesgo
+  colapsan la frontera. \emph{(Reproducible:
+  \texttt{src/run\_real\_multinoise.py} \(\to\)
+  \texttt{results/real\_multinoise.csv}; aplica el caveat de
+  circularidad de §1.3.)}
 \item
   \textbf{H7.3:} Optimal Transport gana solo bajo transporte y
-  \textbf{marginalmente sobre Fisher--Rao}; en señales intercambiables
-  es el \emph{peor}. \textbf{OT no aporta} sobre la info-geometría
-  barata.
+  \textbf{marginalmente sobre Fisher--Rao} (que para ranking \(\equiv\)
+  Bhattacharyya/Hellinger); en señales intercambiables es el
+  \emph{peor}. \textbf{OT no aporta} sobre la info-geometría barata
+  \emph{en nuestros regímenes de ruido} --- pero hay una línea activa
+  (Wasserstein-WL, OT-GNN, WHNN 2025) que reporta ganancias de OT en
+  otros; la comparación cabeza-a-cabeza queda pendiente (§9).
 \end{itemize}
 
 \subsection{\texorpdfstring{3c. La palanca resolución ---
@@ -493,7 +582,7 @@ problema variacional?
   \textbf{Pero la selección no supervisada es poco confiable:} el ratio
   es monótono en \(K\) (no auto-selecciona); persistencia y
   CH-de-Bregman fallan. La palanca \textbf{resolución} queda como
-  problema abierto (§1.4, §8).
+  problema abierto (§1.4, §9).
 \end{itemize}
 
 \begin{figure}
@@ -611,57 +700,82 @@ bert-base, gpt2):
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{La geometría del ``ruido'' de la atención es info-geométrica
+  \textbf{El ``ruido'' de la atención es multiplicativo, no euclídeo
   (H7.8b) --- el hallazgo clave.} La variabilidad de una fila bajo
   perturbación del input se mide con la pendiente \(\beta\) de
-  \(\log(\text{std})\) vs \(\log(\text{media})\) (calibrada:
-  \(\beta_{\text{additive}}=0.21\), \(\beta_{\text{logit}}=0.90\)). En
-  la atención real \(\beta=0.77\), \textbf{consistente en las 6 capas} e
-  \textbf{independiente de la arquitectura} (distilbert \(0.77\),
-  bert-base \(0.76\), gpt2 \(0.62\)). El ruido es \textbf{\(e\)-flat, no
-  euclídeo} \(\Rightarrow\) la geometría apareada es info-geométrica.
-  \emph{La geometría del ruido es caracterizable en casos reales.}
+  \(\log(\text{std})\) vs \(\log(\text{media})\). \textbf{Calibración
+  honesta} (\texttt{src/run\_attn\_beta\_null.py}): el null euclídeo
+  \emph{verdadero} (ruido aditivo sin renormalizar) es
+  \(\beta\approx0.00\); proyectarlo al símplex (clip\(+\)renormalizar)
+  \textbf{infla} el ancla additive a \(\beta=0.21\); el ruido \(e\)-flat
+  da \(\beta=0.90\). En la atención real \(\beta=0.77\) (por capa
+  \(0.70\)--\(0.88\), \(\pm0.15\); distilbert \(0.77\), bert-base
+  \(0.76\), gpt2 \(0.62\)) --- \textbf{muy por encima incluso del ancla
+  proyectada conservadora} \(\Rightarrow\) el ruido es
+  \textbf{multiplicativo}, la geometría apareada es info-geométrica.
+  \emph{Caveat:} \(\beta\approx0.77\) es \textbf{sub-lognormal}
+  (\(\beta{=}2\) sería lognormal puro; \(\beta{=}1\) Poisson), así que
+  ``multiplicativo'' \(\neq\) ``lognormal puro''; la identificación fina
+  con ``\(e\)-flat'' queda por afinar (§9). \emph{Lo robusto: la
+  geometría del ruido es medible en casos reales y no es euclídea.}
 \item
-  \textbf{Las cabezas son fibras suaves \emph{podables} (H7.8c +
-  pruning).} Se agrupan establemente (ARI \(0.93\)); y conservar una
-  cabeza por fibra (18 de 72) preserva la salida del modelo (MLM)
-  \textbf{mejor que podar al azar} (KL \(3.25\) vs \(3.70\), gana en
-  \(10/15\) textos). Las fibras capturan \textbf{redundancia
-  comprimible} (conexión con head-pruning).
+  \textbf{Las cabezas tienen redundancia agrupable y podable (H7.8c +
+  pruning) --- efecto direccional.} El clustering de cabezas por su
+  perfil de offset es \textbf{estable} entre mitades de textos (ARI
+  \(0.93\) con L2 --- es \emph{estabilidad de clustering}, no ARI contra
+  fibras-verdad, que aquí no existen). Conservar una cabeza por grupo
+  (18 de 72) preserva la salida MLM \textbf{mejor que podar al azar la
+  misma cantidad}, pero el efecto es \textbf{modesto y no
+  significativo}: KL \(3.36\) vs \(3.82\pm1.84\), gana en \(19/30\)
+  textos (binomial \(p=0.10\); \texttt{src/run\_attn\_prune.py}).
+  Sugiere redundancia comprimible (conexión con head-pruning: Michel
+  2019; Voita 2019), sin establecerla con fuerza.
 \item
   \textbf{El over-smoothing es un colapso real (H7.8d).} La similitud
   coseno media entre tokens crece con la profundidad: \(0.08 \to 0.59\)
-  (capas \(0\to5\)). Es nuestro F5-c en un transformer real.
+  (capas \(0\to5\)). Es el \emph{representation collapse / anisotropía}
+  conocido de transformers profundos (Ethayarajh 2019; \emph{rank
+  collapse}, Dong et al.~2021), reencuadrado como colapso hacia una
+  fibra gruesa --- nuestro F5-c en un transformer real.
 \item
-  \textbf{La geometría apareada depende de crudo vs agregado --- y KL no
-  siempre gana (downstream).} Perfiles \emph{agregados} (suaves) \(\to\)
-  \textbf{L2} (H7.8c); filas \emph{crudas} (picudas) \(\to\)
-  info-geometría. kNN sobre filas crudas (cabeza-de-origen, 72 clases):
+  \textbf{La geometría apareada depende de crudo vs agregado --- y KL es
+  patológico en crudo.} Perfiles \emph{agregados} (suaves) \(\to\)
+  \textbf{L2} (H7.8c); filas \emph{crudas} (picudas) \(\to\) la rama de
+  solapamiento. kNN sobre filas crudas, \textbf{tarea diagnóstica}
+  (predecir cabeza-de-origen, 72 clases):
 
   {\def\LTcaptype{none} % do not increment counter
   \begin{longtable}[]{@{}lllll@{}}
   \toprule\noalign{}
-  geometría & L2 & KL & \textbf{Fisher--Rao} & Hellinger \\
+  geometría & L2 & KL & Fisher--Rao & Hellinger \\
   \midrule\noalign{}
   \endhead
   \bottomrule\noalign{}
   \endlastfoot
-  accuracy & 0.053 & 0.014 (=azar) & \textbf{0.245} & 0.245 \\
+  accuracy & 0.053 & 0.014 (=azar) & \textbf{0.245} & \textbf{0.245} \\
   \end{longtable}
   }
 
-  \textbf{KL es \emph{patológico} en crudo} (soportes disjuntos \(\to\)
-  explota): cae a nivel de azar. \textbf{Fisher--Rao gana 5\(\times\) a
-  L2.} \(\Rightarrow\) la info-geometría que sirve para atención cruda
-  es la rama \textbf{Riemanniana (Fisher--Rao)}, no la Bregman (KL). El
-  matiz más importante para la aplicabilidad: \emph{``info-geometría''
-  no es una sola cosa} (§1.3).
+  Dos lecturas honestas: \textbf{(a)} \textbf{KL es patológico en crudo}
+  (soportes casi disjuntos \(\Rightarrow \log(p/q)\) explota): cae a
+  nivel de azar (\(1/72\)) --- real y bien diagnosticado. \textbf{(b)}
+  El ``\textbf{\(5\times\)}'' es de \textbf{Bhattacharyya/Hellinger}, no
+  de Fisher--Rao: ambas son funciones monótonas del coeficiente
+  \(\sum\sqrt{p_iq_i}\), así que dan \textbf{kNN idéntico}
+  (\(0.245=0.245\) es forzado, no coincidencia); Fisher--Rao (con su
+  \texttt{arccos} caro) \textbf{no aporta nada} sobre el Hellinger
+  barato aquí. \textbf{Acotación:} esta ventaja es de una \emph{tarea
+  artificial}; en una tarea \emph{downstream real} (contenido-vs-función
+  por cabeza) todas las geometrías \textbf{empatan cerca del baseline}
+  (L2 \(0.744\), KL \(0.725\), Fisher \(0.745\), baseline \(0.728\)).
+  Falta una tarea donde la geometría \emph{cambie el número} (§9).
 \end{enumerate}
 
 \textbf{En una línea:} la atención \emph{es} un campo de distribuciones
 con estructura de fibración; la geometría correcta para operar sobre
-ella es Fisher--Rao en crudo y L2 en agregado --- la palanca geometría,
-otra vez, fijada por la estructura del dato.
+ella es la \textbf{rama de solapamiento (Bhattacharyya/Hellinger)} en
+crudo y L2 en agregado --- la palanca geometría, otra vez, fijada por la
+estructura del dato.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -695,6 +809,43 @@ conclusiones} cuando los parámetros las cambiaban:
 Estas correcciones \textbf{refuerzan} la tesis: todas se explican por la
 misma palanca (la geometría correcta es la del ruido) y eliminan los
 contraejemplos aparentes.
+
+\textbf{Correcciones de la revisión 2026-06-09 (auditoría externa).} Una
+segunda capa de higiene, hacia \emph{abajo} (atenuar lo sobre-vendido):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La dualidad sintética es un diccionario de consistencia, no un
+  descubrimiento} (§1.3): en \texttt{logit} recuperás en la geometría en
+  que inyectaste el ruido. Lo no-circular es la fila \texttt{dirichlet}
+  (efecto de borde) y la medición en datos reales.
+\item
+  \textbf{``Fisher--Rao gana \(5\times\) en crudo'' \(\to\)
+  Bhattacharyya/Hellinger} (§5.4): Fisher--Rao y Hellinger son monótonas
+  del mismo coeficiente \(\Rightarrow\) kNN idéntico; y el \(5\times\)
+  es de una tarea diagnóstica (en downstream real las geometrías
+  empatan).
+\item
+  \textbf{El null de \(\beta\) estaba contaminado} (§5.1): el null
+  euclídeo verdadero es \(\beta\approx0\), no \(0.21\) (la proyección al
+  símplex lo infla). La conclusión ``multiplicativo'' se sostiene;
+  ``lognormal/\(e\)-flat puro'' no (\(\beta\approx0.77\) es
+  sub-lognormal).
+\item
+  \textbf{La poda es direccional, no significativa} (§5.2): \(19/30\),
+  binomial \(p=0.10\).
+\item
+  \textbf{La frontera de fase ``decisiva'' ahora es reproducible} (§3b):
+  \texttt{src/run\_real\_multinoise.py} genera la tabla les\_mis
+  multi-ruido (antes solo estaba en la bitácora), con \(\sigma\)
+  explícito por columna y el flip verificado robusto a \(\sigma\).
+\item
+  \textbf{``Coincide con Morone--Makse PNAS 2020''} (§4) está
+  \emph{afirmado, no demostrado}: el coloreo reproduce nuestros propios
+  números exactamente, pero falta cotejar contra la Tabla 1 / SI del
+  paper.
+\end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -733,7 +884,9 @@ La riqueza del programa está en cómo se afinaron las preguntas:
   sí (H7.6, H7.8).
 \item
   \emph{¿Qué geometría tiene el ruido de la atención?} \(\to\)
-  info-geométrica; Fisher--Rao en crudo (H7.8b, downstream).
+  multiplicativa (\(\beta\approx0.77\)); en crudo la rama de
+  solapamiento (Bhattacharyya/Hellinger), KL patológico (H7.8b,
+  downstream).
 \end{enumerate}
 
 Tabla maestra completa (18 hipótesis) en \texttt{REGISTRO.md} (Apéndice
@@ -741,7 +894,193 @@ A).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\section{8. Preguntas abiertas}\label{preguntas-abiertas}
+\section{8. Teoremas que la evidencia
+sugiere}\label{teoremas-que-la-evidencia-sugiere}
+
+La fenomenología de §3--§5 sugiere seis enunciados demostrables. Los
+clasifico por \textbf{madurez}: \texttt{{[}CITAR+COROLARIO{]}} = el
+núcleo ya es teorema y lo nuestro es un corolario;
+\texttt{{[}NUEVO-ALCANZABLE{]}} = enunciado nuevo con demostración
+plausible; \texttt{{[}NUEVO-AMBICIOSO{]}} = el blanco fuerte/publicable.
+Para cada uno: enunciado, lemas probables y fuentes a estudiar. El
+\textbf{grafo de dependencias lógicas} está al final (§8.7).
+
+\subsection{\texorpdfstring{8.1 T1 \texttt{{[}CITAR+COROLARIO{]}} ---
+ANOVA de Bregman y no-seleccionabilidad de
+\(K\)}{8.1 T1 {[}CITAR+COROLARIO{]} --- ANOVA de Bregman y no-seleccionabilidad de K}}\label{t1-citarcorolario-anova-de-bregman-y-no-seleccionabilidad-de-k}
+
+\textbf{Enunciado.} Para \(\{x_i\}\subset\Delta^{d-1}\) particionado en
+fibras con centroides aritméticos \(\mu_f\) y global \(\bar x\), y
+cualquier divergencia de Bregman \(D_\varphi\):
+\[\tfrac1n\textstyle\sum_i D_\varphi(x_i,\bar x)=\tfrac1n\sum_f\sum_{i\in F_f}D_\varphi(x_i,\mu_f)+\tfrac1n\sum_f n_f\,D_\varphi(\mu_f,\bar x)\quad\text{(exacto).}\]
+\textbf{Corolario (la parte nuestra):} \(R(K)=\) between/within es
+\textbf{estrictamente monótono creciente bajo refinamiento} (\(R\to0\)
+en \(K{=}1\), \(\to\infty\) en \(K{=}n\)); luego \textbf{ningún criterio
+que maximice \(R\) selecciona \(K\)} sin supervisión (formaliza H7.2).
+\textbf{Lemas.} (L1) centroide derecho de Bregman \(=\) media
+aritmética. (L2) identidad de tres puntos / Pitágoras generalizado. (L3)
+monotonía por refinamiento (descomposición telescópica).
+\textbf{Fuentes.} Banerjee--Merugu--Dhillon--Ghosh, \emph{Clustering
+with Bregman Divergences}, JMLR 2005 (la descomposición y L1);
+Amari--Nagaoka, \emph{Methods of Information Geometry}, 2000 (Pitágoras
+generalizado); Caliński--Harabasz 1974 (caso L2 + monotonía).
+
+\subsection{\texorpdfstring{8.2 T2 \texttt{{[}NUEVO-AMBICIOSO{]}} ---
+Garantía de recuperación de la fibración
+suave}{8.2 T2 {[}NUEVO-AMBICIOSO{]} --- Garantía de recuperación de la fibración suave}}\label{t2-nuevo-ambicioso-garantuxeda-de-recuperaciuxf3n-de-la-fibraciuxf3n-suave}
+
+\textbf{Enunciado.} Modelo plantado
+\(x_i=\Pi(\theta_{f(i)}+\varepsilon_i)\), \(\varepsilon_i\)
+sub-Gaussiano de escala \(\sigma\) en la coordenada natural de una
+familia exponencial de cumulante \(\varphi\). Si la separación apareada
+cumple
+\(\min_{f\neq g}D_{\varphi^*}(\theta_f,\theta_g)\ge C\,\sigma^2\log(n/\delta)\),
+entonces el clustering aglomerativo bajo \(D_{\varphi^*}\) recupera las
+fibras con \(\mathrm{ARI}=1\) con prob.~\(\ge1-\delta\); y el umbral es
+\textbf{menor para la divergencia apareada \(D_{\varphi^*}\)} que para
+cualquier otra (la dualidad como gap de la constante \(C\)). Convierte
+el \(+0.976\) de H6.3 en un teorema de umbral. \textbf{Lemas.} (L1)
+concentración de \(x_i\) alrededor de \(\mu_f\) en \(D_{\varphi^*}\).
+(L2) condición de margen \(\Rightarrow\) single-linkage correcto. (L3)
+cota inferior (converse) por Fano/Le Cam, con factor de ineficiencia de
+la divergencia mismatched. (L4) traducción
+Bregman\(\leftrightarrow\)exp-family. \textbf{Fuentes.} Vershynin,
+\emph{High-Dimensional Probability}, 2018; Abbe, \emph{Community
+Detection and SBMs}, FnT 2018 (umbrales, técnica Fano); Pollard 1981
+(\emph{consistency of \(k\)-means}); Banerjee 2005; von Luxburg
+(tutorial spectral clustering) + Davis--Kahan si vas por vía espectral.
+
+\subsection{\texorpdfstring{8.3 T3 \texttt{{[}NUEVO-ALCANZABLE{]}} ---
+Optimalidad de la dualidad y la cota cúbica del
+mismatch}{8.3 T3 {[}NUEVO-ALCANZABLE{]} --- Optimalidad de la dualidad y la cota cúbica del mismatch}}\label{t3-nuevo-alcanzable-optimalidad-de-la-dualidad-y-la-cota-cuxfabica-del-mismatch}
+
+\textbf{Enunciado.} Bajo el modelo \(e\)-flat de T2: (a) el estimador
+insesgado del centro de fibra es el \(e\)-centroide (\(=\) MLE), error
+\(O(1/n_f)\); (b) \(D_{\varphi^*}\) es localmente Fisher-eficiente para
+discriminar fibras; (c) usar la divergencia \emph{mismatched} incurre
+una \textbf{pérdida de eficiencia asintótica de primer orden gobernada
+por el tensor cúbico de Amari--Chentsov} \(T_{ijk}=\partial^3\varphi\):
+el gap \(e/m\) se anula sii \(T\equiv0\). Formaliza H6.2 + H6.5
+(Spearman \(+0.771\) del cúbico) como eficiencia. \textbf{Lemas.} (L1)
+biyección Bregman\(\leftrightarrow\)familia exponencial regular. (L2)
+métrica de Fisher \(=\) Hessiana de \(\varphi\); \(T\) como tercera
+derivada. (L3) Cramér--Rao / LAN. (L4) expansión de Taylor de la
+divergencia mismatched (\(\propto T\)). \textbf{Fuentes.} Amari,
+\emph{Information Geometry and Its Applications}, 2016 (cap. 2--4,
+tensor cúbico); Amari--Nagaoka 2000; Barndorff-Nielsen,
+\emph{Information and Exponential Families}, 1978; Brown,
+\emph{Fundamentals of Statistical Exponential Families}, 1986;
+Nielsen--Sun, arXiv:1704.00454 (KL cerca del borde --- el caso picudo).
+
+\subsection{\texorpdfstring{8.4 T4 \texttt{{[}NUEVO-AMBICIOSO{]}} ---
+Sincronía robusta sobre coloreos
+\(\varepsilon\)-balanceados}{8.4 T4 {[}NUEVO-AMBICIOSO{]} --- Sincronía robusta sobre coloreos \textbackslash varepsilon-balanceados}}\label{t4-nuevo-ambicioso-sincronuxeda-robusta-sobre-coloreos-varepsilon-balanceados}
+
+\textbf{Enunciado.} Definí un \textbf{coloreo
+\(\varepsilon\)-balanceado} (partición donde, por celda, las
+distribuciones de color de in-vecinos distan \(\le\varepsilon\) en
+\(D\)). Entonces para todo campo admisible de coupled-cell con
+acoplamientos \(L\)-Lipschitz, el \textbf{subespacio de
+\(\varepsilon\)-sincronía es aproximadamente invariante}: una
+trayectoria \(\delta\)-sincronizada permanece
+\(O(\varepsilon+\delta e^{Lt})\)-sincronizada (y
+\(O(\varepsilon/\kappa)\) en régimen estacionario bajo contracción
+\(\kappa\)). En \(\varepsilon\to0\) recupera la sincronía exacta de
+Golubitsky--Stewart. Es la versión-teorema de H7.1 (robustez topológica)
++ H7.5 (la dinámica denoisa). \textbf{Lemas.} (L1) exacto: coloreo
+balanceado \(\Leftrightarrow\) subespacio de sincronía invariante
+(Golubitsky--Stewart--Pivato; punto de partida). (L2) perturbación de
+subespacios invariantes: desbalance \(O(\varepsilon)\) mueve el
+subespacio \(O(\varepsilon/\text{gap})\) (Davis--Kahan / Stewart--Sun).
+(L3) Grönwall para propagar el error bajo el flujo Lipschitz. (L4)
+versión discreta: el operador de agregación suave es contracción en
+\(D\) bajo mezcla. \textbf{Fuentes.} Golubitsky--Stewart--Pivato, SIAM
+J. Appl. Dyn. Syst. 2 (2003); Golubitsky--Stewart, Bull. AMS 43 (2006);
+Stewart, \emph{Groupoids, Fibrations, and Balanced Colorings}, IJBC 34
+(2024); Stewart--Sun, \emph{Matrix Perturbation Theory}, 1990;
+Boldi--Vigna, \emph{Fibrations of graphs}, Discrete Math. 243 (2002);
+quasifibraciones, Makse et al., arXiv:2111.06999 (el marco de
+perturbación combinatorio a contrastar).
+
+\subsection{\texorpdfstring{8.5 T5 \texttt{{[}NUEVO-ALCANZABLE{]}} ---
+Ubicación en la jerarquía de
+expresividad}{8.5 T5 {[}NUEVO-ALCANZABLE{]} --- Ubicación en la jerarquía de expresividad}}\label{t5-nuevo-alcanzable-ubicaciuxf3n-en-la-jerarquuxeda-de-expresividad}
+
+\textbf{Enunciado.} El test \(\varepsilon\)-fibración con features
+distribucionales (i) es \(\le\) 1-WL sobre inputs solo-estructura
+(recupera Velarde en el límite exacto), pero (ii) \textbf{separa pares
+1-WL-equivalentes} cuando las features llevan señal con margen
+\(>\varepsilon\) --- un punto \emph{tunable} incomparable con 1-WL al
+añadir features. \textbf{Lemas.} (L1) color-refinement \(=\) 1-WL \(=\)
+partición equitativa más fina. (L2) restricción a in-vecinos (Velarde) y
+su orden. (L3) testigo explícito de un par 1-WL-equivalente separado por
+features. (L4) estabilidad: el test \(\varepsilon\) no colapsa fibras
+separadas por \(>\varepsilon\). \textbf{Fuentes.}
+Velarde--Parra--Boldi--Makse, arXiv:2408.15894 (Thms 1--2);
+Xu--Hu--Leskovec--Jegelka (GIN), ICLR 2019; Morris et al.~(\emph{WL go
+ML} survey); Müller--Morris, arXiv:2406.03148.
+
+\subsection{\texorpdfstring{8.6 T6 \texttt{{[}CITAR+COROLARIO{]}} ---
+\(K(\varepsilon)\) como rate--distortion y transiciones de
+fase}{8.6 T6 {[}CITAR+COROLARIO{]} --- K(\textbackslash varepsilon) como rate--distortion y transiciones de fase}}\label{t6-citarcorolario-kvarepsilon-como-ratedistortion-y-transiciones-de-fase}
+
+\textbf{Enunciado.} \(K(\varepsilon)\) traza la curva rate--distortion
+con distorsión \(=D_{\text{within}}\) de Bregman; bajo deterministic
+annealing del free energy \(F_\beta=D_{\text{within}}-\beta^{-1}H\),
+\(K\) crece por \textbf{transiciones de fase} en \(\beta_c\) computables
+del Hessiano de la distorsión. Las mesetas de \(K(\varepsilon)\) (H7.2)
+son los códigos estables. \textbf{Lemas.} (L1) temperatura crítica de
+Rose (autovalor de la covarianza de cluster cruza \(1/\beta\)). (L2)
+convexidad rate--distortion (Blahut--Arimoto). (L3) IB como
+rate--distortion con distorsión KL. \textbf{Fuentes.} Rose, Proc. IEEE
+86 (1998); Rose--Gurewitz--Fox, PRL 65 (1990); Tishby--Pereira--Bialek,
+arXiv:physics/0004057; Cover--Thomas, \emph{Elements of Information
+Theory}.
+
+\subsection{8.7 Dependencias lógicas (qué demostrar antes de
+qué)}\label{dependencias-luxf3gicas-quuxe9-demostrar-antes-de-quuxe9}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{T1 es el cimiento:} su descomposición y la monotonía de
+  \(R(K)\) son insumo de \textbf{T2} (la separación que controla la
+  recuperación se mide con los mismos within/between) y de \textbf{T6}
+  (la distorsión \(=D_{\text{within}}\)). Demostrar/citar T1 primero.
+\item
+  \textbf{T3 alimenta a T2:} la biyección
+  Bregman\(\leftrightarrow\)exp-family y la cota cúbica del mismatch
+  (T3) son lo que le da a T2 su parte fuerte (\emph{por qué} la
+  divergencia apareada tiene el umbral menor). T3 antes que el ``half''
+  de optimalidad de T2.
+\item
+  \textbf{T4 es independiente} (vive en sistemas dinámicos /
+  perturbación de subespacios), pero comparte con T2 la lógica
+  ``\(\varepsilon\) chico \(\Rightarrow\) casi-invariancia'': el lema de
+  Davis--Kahan reaparece en ambos. Conviene desarrollar el aparato de
+  perturbación una vez.
+\item
+  \textbf{T5 es ortogonal} (expresividad combinatoria), no depende de
+  los demás; es el puente más directo al SOTA de GDL.
+\item
+  \textbf{T6 depende de T1} y es, en gran parte, \emph{instanciar} a
+  Rose; el contenido nuevo es atar \(\varepsilon\) (tolerancia de
+  fibración) al eje de distorsión/temperatura.
+\item
+  \textbf{Greenfield (haces):} una vez probado T4 (sincronía robusta),
+  el haz celular añade los mapas de restricción que la fibración olvida
+  --- un ``Sheaf-WL'' sería el T4 con estructura adicional
+  (Hansen--Ghrist 2019; Bodnar et al.~2022).
+\end{itemize}
+
+\textbf{Orden sugerido de estudio/ataque:} T1 (citar) \(\to\) T3
+(geometría info) \(\to\) T2 (recuperación) en paralelo con T4 (dinámica)
+\(\to\) T5/T6 como satélites. Detalle extendido en
+\texttt{research/auditoria-externa-2026-06-09.md} §5.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{9. Preguntas abiertas}\label{preguntas-abiertas}
 
 \begin{itemize}
 \tightlist
@@ -763,13 +1102,46 @@ A).
   (medible).
 \item
   \textbf{Escala en LLMs:} modelos más grandes/profundos; head-pruning
-  vía fibras como compresión competitiva; Fisher--Rao en atención cruda
-  en una tarea downstream con métrica.
+  vía fibras como compresión competitiva; la rama de solapamiento en
+  atención cruda en una tarea downstream \textbf{donde la geometría
+  cambie el número} (hoy en downstream real empatan, §5.4).
+\end{itemize}
+
+\textbf{Conectando con el SOTA de GDL (de la auditoría):}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Jerarquía de expresividad:} ¿el test \(\varepsilon\)-fibración
+  separa pares 1-WL-indistinguibles cuando las features llevan señal?
+  Falsable construyendo testigos (T5; Müller--Morris 2406.03148).
+\item
+  \textbf{Compresión vs SOTA:} ¿el coarsening por fibras suaves bate la
+  frontera compresión-precisión del \emph{quasi-stable coloring}
+  (Kayali--Suciu 2023, 2211.11912) en una GNN/transformer real?
+\item
+  \textbf{\(\beta\) sub-Poisson:} reconciliar \(\beta\approx0.77\)
+  (sub-lognormal) con la narrativa ``\(e\)-flat/multiplicativo'' ---
+  ¿qué modelo de ruido da exactamente \(\beta\in(0.6,0.9)\)? (ley de
+  Taylor / fluctuation scaling).
+\item
+  \textbf{Cabeza \(=\) fibra vs scores de importancia:} ¿la
+  membresía-de-fibra predice podabilidad mejor que el score de gradiente
+  (Michel 2019) o las compuertas \(L_0\) (Voita 2019)? ROC head-to-head.
+\item
+  \textbf{OT cabeza-a-cabeza:} benchmark adverso info-geom barata vs
+  Wasserstein-WL / OT-GNN / WHNN en \emph{sus} regímenes, no en el
+  nuestro.
+\item
+  \textbf{Sheaf-WL:} ¿una refinación por haz celular (mapas de
+  restricción sobre los colores de fibra) es estrictamente más expresiva
+  que el coloreo balanceado y hereda la inmunidad al over-smoothing de
+  Neural Sheaf Diffusion (Bodnar et al.~2022)?
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\section{9. Apéndices}\label{apuxe9ndices}
+\section{10. Apéndices}\label{apuxe9ndices}
 
 \subsection{A. Tabla maestra de hipótesis
 (resumen)}\label{a.-tabla-maestra-de-hipuxf3tesis-resumen}
@@ -806,9 +1178,10 @@ H7.3 & OT vs info-geometría & OT no vale \\
 H7.4 & ¿confound del algoritmo? & refutado \\
 H7.5 & mirada dinámica / sincronización & denoisa \\
 H7.6 & fibración + dualidad en GRN reales & sí \\
-H7.7 & eje de la frontera de fase & \textbf{el ruido} \\
-H7.8 & geometría del ruido de atención & info-geom; Fisher--Rao en
-crudo \\
+H7.7 & eje de la frontera de fase & \textbf{el ruido} (reproducible,
+\(\sigma\) por columna) \\
+H7.8 & geometría del ruido de atención & ruido multiplicativo
+(\(\beta{=}0.77\)); Bhattacharyya/Hellinger en crudo, KL patológico \\
 \end{longtable}
 }
 
@@ -823,7 +1196,8 @@ crudo \\
 \CommentTok{\# estructura y palancas}
 \ExtensionTok{python}\NormalTok{ src/run\_alpha.py       }\CommentTok{\# tensión, frontera de Pareto, Bregman{-}ANOVA (H6.1{-}3)}
 \ExtensionTok{python}\NormalTok{ src/run\_main.py        }\CommentTok{\# H2 (palanca geometría)}
-\ExtensionTok{python}\NormalTok{ src/run\_phase.py       }\CommentTok{\# diagrama de fases = el ruido (H7.7)}
+\ExtensionTok{python}\NormalTok{ src/run\_phase.py       }\CommentTok{\# d/K no colapsa la frontera (H7.7, solo logit)}
+\ExtensionTok{python}\NormalTok{ src/run\_real\_multinoise.py  }\CommentTok{\# frontera de fase = el ruido, les\_mis multi{-}sigma (H7.7)}
 \ExtensionTok{python}\NormalTok{ src/run\_kepsilon.py    }\CommentTok{\# K(epsilon), palanca resolución (H7.2)}
 \ExtensionTok{python}\NormalTok{ src/run\_ot.py          }\CommentTok{\# OT vs info{-}geom (H7.3)}
 \CommentTok{\# robustez y dinámica}
@@ -833,11 +1207,12 @@ crudo \\
 \CommentTok{\# sustrato real}
 \ExtensionTok{python}\NormalTok{ src/run\_bio.py         }\CommentTok{\# fibración de GRN reales (H7.6a/c)}
 \ExtensionTok{python}\NormalTok{ src/run\_bio2.py        }\CommentTok{\# dualidad en biología (H7.6b/d)}
-\ExtensionTok{python}\NormalTok{ src/run\_attn.py        }\CommentTok{\# geometría del ruido de atención (H7.8b)}
-\ExtensionTok{python}\NormalTok{ src/run\_attn2.py       }\CommentTok{\# cabezas{-}fibras + over{-}smoothing (H7.8c/d)}
-\ExtensionTok{python}\NormalTok{ src/run\_attn3.py       }\CommentTok{\# beta en distilbert/bert/gpt2}
-\ExtensionTok{python}\NormalTok{ src/run\_attn\_prune.py  }\CommentTok{\# head{-}pruning vía fibras}
-\ExtensionTok{python}\NormalTok{ src/run\_attn\_down.py   }\CommentTok{\# downstream: Fisher{-}Rao en atención cruda}
+\ExtensionTok{python}\NormalTok{ src/run\_attn.py            }\CommentTok{\# geometría del ruido de atención (H7.8b)}
+\ExtensionTok{python}\NormalTok{ src/run\_attn\_beta\_null.py  }\CommentTok{\# calibracion honesta de beta (null euclideo \textasciitilde{}0)}
+\ExtensionTok{python}\NormalTok{ src/run\_attn2.py           }\CommentTok{\# cabezas{-}fibras + over{-}smoothing (H7.8c/d)}
+\ExtensionTok{python}\NormalTok{ src/run\_attn3.py           }\CommentTok{\# beta en distilbert/bert/gpt2}
+\ExtensionTok{python}\NormalTok{ src/run\_attn\_prune.py      }\CommentTok{\# head{-}pruning vía fibras (binomial p)}
+\ExtensionTok{python}\NormalTok{ src/run\_attn\_down.py       }\CommentTok{\# downstream: Bhattacharyya/Hellinger en atención cruda}
 \end{Highlighting}
 \end{Shaded}
 
@@ -845,27 +1220,80 @@ Datos crudos en \texttt{results/*.csv}; figuras en
 \texttt{results/*.png}; cronología en \texttt{research/bitacora.md};
 síntesis conceptual en \texttt{research/interpretaciones.md}.
 
-\subsection{C. Bibliografía mínima}\label{c.-bibliografuxeda-muxednima}
+\subsection{C. Bibliografía y estatus de cada
+claim}\label{c.-bibliografuxeda-y-estatus-de-cada-claim}
 
-\begin{itemize}
-\tightlist
-\item
-  Velarde, Parra, Boldi, Makse. \emph{The Role of Fibration Symmetries
-  in Geometric Deep Learning} (arXiv:2408.15894).
-\item
-  Morone, Leifer, Makse. \emph{Fibration symmetries uncover the building
-  blocks of biological networks} (PNAS 2020; dataset:
-  github.com/makselab/fibrationData).
-\item
-  Amari. \emph{Information Geometry and Its Applications}. Nielsen, Sun.
-  \emph{Clustering in Hilbert simplex geometry}.
-\item
-  Banerjee et al.~\emph{Clustering with Bregman Divergences} (2005).
-  Tishby, Pereira, Bialek. \emph{The Information Bottleneck Method}.
-  Rose. \emph{Deterministic Annealing for Clustering}.
-\item
-  Golubitsky, Stewart. \emph{Coupled cell networks: synchrony and
-  balanced colorings}.
-\end{itemize}
+\textbf{Recordatorio (§0.1):} \emph{ningún ingrediente es nuestro}; lo
+organizamos por su estatus respecto del prior --- \texttt{conocido} (lo
+usamos tal cual), \texttt{extensión} (lo llevamos a un contexto nuevo),
+\texttt{en\ tensión} (un prior activo dice otra cosa, a comparar).
+
+\textbf{Fibraciones, GDL y biología (el punto de partida).} - Velarde,
+Parra, Boldi, Makse. \emph{The Role of Fibration Symmetries in Geometric
+Deep Learning}, arXiv:2408.15894 (2024). \texttt{extensión}: ellos
+exacto, nosotros suave/distribucional. - Morone, Leifer, Makse.
+\emph{Fibration symmetries uncover the building blocks of biological
+networks}, PNAS 117:8306 (2020); dataset:
+github.com/makselab/fibrationData. \texttt{conocido} (validamos contra
+sus redes; cotejo con su Tabla 1/SI pendiente). -
+\textbf{Quasifibraciones:} Makse et al., \emph{Quasifibrations of
+Graphs\ldots{}}, arXiv:2111.06999 (J. Stat. Mech. 2022).
+\texttt{en\ tensión\ /\ a\ distinguir}: ya relajan la fibración, pero
+con error \textbf{combinatorio} de aristas, no una divergencia
+informacional --- ese es nuestro eje distinto. - Boldi, Vigna.
+\emph{Fibrations of graphs}, Discrete Math. 243 (2002). Golubitsky,
+Stewart, Pivato. \emph{Symmetry groupoids and patterns of synchrony},
+SIAM J. Appl. Dyn. Syst. 2 (2003); Stewart, IJBC 34 (2024).
+\texttt{conocido}: sincronía \(\Leftrightarrow\) coloreo balanceado
+(base de T4). - Kayali, Suciu. \emph{Quasi-stable Coloring for Graph
+Compression}, PVLDB 16 (2023), arXiv:2211.11912. \texttt{extensión}:
+coloreo aproximado por umbral de conteos; nosotros por divergencia.
+
+\textbf{Geometría de la información y clustering (los ingredientes del
+marco).} - Banerjee, Merugu, Dhillon, Ghosh. \emph{Clustering with
+Bregman Divergences}, JMLR 6 (2005). \texttt{conocido}: \textbf{la
+``ANOVA de Bregman'' ES su descomposición de Bregman information};
+centroide derecho \(=\) media \(=\) MLE. - Caliński, Harabasz. \emph{A
+dendrite method for cluster analysis} (1974). \texttt{conocido}:
+between/within \(=\) índice CH; ``el ratio predice recuperación'' es su
+generalización. - Amari. \emph{Information Geometry and Its
+Applications} (2016); Amari, Nagaoka. \emph{Methods of Information
+Geometry} (2000). \texttt{conocido}: dualidad \(e/m\), tensor cúbico de
+Amari--Chentsov. - Nielsen, Sun. \emph{Clustering in Hilbert simplex
+geometry}, arXiv:1704.00454 (2018). \texttt{conocido}: Fisher--Rao vs KL
+vs Hilbert en el símplex; KL explota en el borde.
+
+\textbf{Resolución / annealing.} - Rose. \emph{Deterministic Annealing
+for Clustering\ldots{}}, Proc. IEEE 86 (1998); Rose, Gurewitz, Fox, PRL
+65 (1990). \texttt{conocido}: ``\(K\) por transiciones de fase al bajar
+\(T\)'' es suyo, literal. - Tishby, Pereira, Bialek. \emph{The
+Information Bottleneck Method}, arXiv:physics/0004057 (2000).
+\texttt{conocido}: \(K(\varepsilon)\) como rate--distortion/IB.
+
+\textbf{Transporte óptimo en GNN (\texttt{en\ tensión}).} - Togninalli
+et al.~\emph{Wasserstein Weisfeiler-Lehman Graph Kernels}, NeurIPS 2019
+(arXiv:1906.01277); OT-GNN (2006.04804); WHNN (2506.09682, 2025).
+Reportan que OT \emph{sí} ayuda --- nuestro ``OT no aporta'' vale solo
+en nuestros regímenes de ruido.
+
+\textbf{Atención: poda, colapso, geometría.} - Michel, Levy, Neubig.
+\emph{Are Sixteen Heads Really Better than One?}, NeurIPS 2019
+(1905.10650); Voita et al., ACL 2019 (1905.09418). \texttt{conocido}:
+cabezas redundantes/podables. - Dong, Cordonnier, Loukas.
+\emph{Attention is not all you need (rank collapse)}, ICML 2021
+(2103.03404); Ethayarajh 2019 (anisotropía).
+\texttt{conocido\ /\ reinterpretación}: el over-smoothing de atención. -
+Geometría info de softmax/atención (2025--26): arXiv:2602.15293,
+2508.08369, 2509.24728. \texttt{en\ tensión\ /\ solapa}: líneas
+concurrentes a §5, a citar y diferenciar.
+
+\textbf{Haces celulares (dirección futura, \texttt{greenfield}).} -
+Hansen, Ghrist. \emph{Toward a spectral theory of cellular sheaves},
+arXiv:1808.01513 (2019); Bodnar et al.~\emph{Neural Sheaf Diffusion},
+NeurIPS 2022 (2202.04579). No hay ``Sheaf-WL'' --- nuestra dirección
+nueva más defendible.
+
+\emph{(Mapeo claim-por-claim con veredicto en
+\texttt{research/auditoria-externa-2026-06-09.md} §3.)}
 
 \end{document}

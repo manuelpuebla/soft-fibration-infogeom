@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-06-08. **Estado:** Fase 5 consolidada. Plan en `plan-fase5.md`, detalle cronológico en `bitacora.md`.
 
+> **Revisión 2026-06-09:** caveats de auditoría externa incorporados in situ (dualidad e/m = diccionario de consistencia; Fisher-Rao ≡ Hellinger en ranking). Ver `research/auditoria-externa-2026-06-09.md`.
+
 **Veredicto en una línea:** el pooling intra-fibra hace al grafo **esencial** (rescata la recuperación), pero la **dualidad del centroide NO se traduce a recuperación — la anti-traduce**: el centroide menos sesgado (fiel a la verdad, óptimo para *compresión*) recupera *peor*; el que *afila* las distribuciones (e-proyección) separa mejor las fibras y recupera mejor. Hay una **tensión fidelidad (compresión) ↔ separabilidad (recuperación)** en la geometría de la agregación.
 
 ---
@@ -32,6 +34,8 @@ Sesgo del embedding (fidelidad) y ARI (recuperación), por ronda (additive **int
 - **A nivel embedding la dualidad VALE:** el centroide apareado (la MLE del ruido) es el **menos sesgado** (0.058 vs 0.209) — como predice la teoría.
 - **A nivel recuperación se da vuelta:** el apareado (menos sesgado) recupera **peor** (0.027 vs 0.204), y la brecha **crece con las rondas**. El menos fiel recupera mejor.
 
+> **Caveat (auditoría 2026-06-09).** Que el centroide apareado = MLE sea el menos sesgado es, en sintético, un **diccionario de consistencia** (el insesgado = MLE en la coordenada donde se inyectó el ruido — Gauss/MLE clásico; centroide derecho de Bregman = media, Banerjee 2005 / Nielsen), no un descubrimiento. Lo **no obvio** de Fase 5 es la **anti-traducción** a recuperación (tensión fidelidad↔separabilidad), que sí es contenido propio.
+
 **Mecanismo:** el clustering no premia fidelidad a la verdad, premia **separación inter-fibra vs compacidad intra-fibra**. El centroide geométrico (e-proyección) **afila** las distribuciones (menor entropía → fibras más separadas → mejor clustering), aunque se aleje de la verdad; el aritmético es fiel pero **suaviza** (menos separación). De ahí la tensión.
 
 ## La desambiguación del artefacto (por qué confiamos en (b))
@@ -51,6 +55,8 @@ Barrido fino de profundidad ($T$ hasta 12, `run_oversmoothing.py`, `fig_depth.pn
 | geometría | qué decide | resultado |
 |---|---|---|
 | **divergencia** (clustering) | recuperación | info-geométrica (KL/Fisher-Rao) > L2 — **H2** ✅ |
+
+> **Nota (auditoría 2026-06-09).** En ranking/kNN, Fisher-Rao ≡ Bhattacharyya/Hellinger (monótonas en $\Sigma\sqrt{p_iq_i}$ ⇒ mismo orden); acreditar Hellinger/Bhattacharyya en lo que sea ranking, no Fisher-Rao.
 | **centroide** (agregación) | compresión / fidelidad | el apareado = MLE del ruido = menos sesgado — **dualidad** ✅ |
 | **centroide** (agregación) | recuperación | el que **afila** (e) separa mejor; **fidelidad ↔ separabilidad en tensión** — **Fase 5** |
 | **pooling** (grafo) | utilidad del grafo | el pooling intra-fibra denoisa y rescata — geometría-agnóstico |

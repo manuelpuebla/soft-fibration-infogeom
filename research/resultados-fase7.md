@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-06-09. **Estado:** cinco hipótesis testeadas. **Una corrección grande** a Fases 4–6.
 
+> **Revisión 2026-06-09.** Sincronizado con la auditoría externa (`research/auditoria-externa-2026-06-09.md`).
+
 ## Resumen ejecutivo
 - **H7.4 ❌ (confound refutado):** el ranking de geometría es robusto al algoritmo de clustering.
 - **H7.2 ⚠️ (K resolución):** la jerarquía K(ε) existe y KL marca el K topológico, pero elegir K sin oráculo es poco confiable.
@@ -36,21 +38,23 @@
 ### H7.7 — la frontera de fase L2↔info-geom
 - **Corrida 1 (`run_phase.py`, 12 semillas):** barrido K∈{5,…,24} × d∈{3,…,30}, σ=0.3 **logit**, oráculo; gap = ARI(KL) − ARI(L2). **Resultado:** gap **siempre positivo** (KL gana) y **NO colapsa en d/K** (a igual d/K, gap varía).
 - **Corrida 2 (sesgo, inline):** K=16, d=10, σ=0.3 **logit**, variando la fracción de **singletons** (0→58%). **Resultado:** KL gana en *toda* fracción (gap +0.08 a +0.14). → el sesgo **no** flipea.
-- **Corrida 3 (la decisiva, inline):** *les_miserables* (K=52, d=20, el **mismo grafo**), variando el **modelo de ruido**:
+- **Corrida 3 (la decisiva):** *les_miserables* (K=52, d=20, el **mismo grafo**, solo cambia el ruido), con **σ EXPLÍCITO por columna** — cada familia de ruido vive en otro sistema de coordenadas → σ distinto:
 
-  | ruido | ARI_L2 | ARI_KL | gana |
-  |---|---|---|---|
-  | additive σ=0.05 | 0.388 | 0.238 | **L2** |
-  | logit σ=0.3 | 0.936 | **1.000** | **KL** |
-  | dirichlet σ=0.3 | 0.148 | **0.471** | **KL** |
+  | ruido | σ | ARI_L2 | ARI_KL | gana |
+  |---|---|---|---|---|
+  | additive | 0.05 | 0.40 | 0.23 | **L2** |
+  | logit | 0.3 | 0.94 | **1.00** | **KL** |
+  | dirichlet | 0.3 | 0.14 | **0.46** | **KL** |
 
-- **Resultado:** **el ganador depende SOLO del modelo de ruido.** El eje real de la frontera es **¿la divergencia de clustering matchea la geometría del ruido?** (additive es euclídeo-natural → L2; logit/dirichlet son info-geométricos → KL.)
+- **Resultado:** **el ganador depende SOLO del modelo de ruido.** El eje real de la frontera es **¿la divergencia de clustering matchea la geometría del ruido?** (additive es euclídeo-natural → L2; logit/dirichlet son info-geométricos → KL.) El *flip cualitativo* (additive→L2, logit/dirichlet→KL) es **robusto a σ** (verificado a 2 σ por modelo, en *les_miserables* y *karate*), así que no es cherry-picking de σ; pero "el mismo grafo, solo cambia el ruido" **también cambia σ**, y por eso la columna lo explicita.
+- **Reproducibilidad:** antes esta tabla solo existía como corrida ad-hoc (no en script — `run_real.py` hardcodea `additive`); ahora es **reproducible** vía `src/run_real_multinoise.py` → `results/real_multinoise.csv`.
+- *Caveat de circularidad:* en lo sintético este "matcheo" es en buena parte un **diccionario de consistencia** — el ruido logit se inyecta en coordenadas log (e-flat) y gana KL, la divergencia de esa misma estructura. Lo no-circular es la fila `dirichlet` (gana KL por **efecto de borde/picudez**, no por matchear la familia — dirichlet es m-flat en masa) y la medición del ruido en datos reales.
 
 ---
 
 ## Qué resultados ANTERIORES desmentimos (importante)
 
-1. **"H2 NO transfiere a grafos reales / L2 gana"** (`resultados-real.md`, Fase post-6) → **FALSO como estaba.** Era un **artefacto del ruido `additive`** que elegimos en `run_real.py`. Con ruido apareado (logit/dirichlet), **KL gana en el grafo real** (les_mis KL=1.000 con logit). **H2 SÍ transfiere.** Corregido en `resultados-real.md`, `REGISTRO.md` (Real-transfer ✅), `interpretaciones.md` §6.
+1. **"H2 NO transfiere a grafos reales / L2 gana"** (`resultados-real.md`, Fase post-6) → **FALSO como estaba.** Era un **artefacto del ruido `additive`** que elegimos en `run_real.py`. Con ruido apareado (logit/dirichlet), **KL gana en el grafo real** (les_mis KL=1.00 vs L2 0.94 con logit σ=0.3 — ver tabla de Corrida 3). **H2 SÍ transfiere.** Corregido en `resultados-real.md`, `REGISTRO.md` (Real-transfer ✅), `interpretaciones.md` §6.
 2. **El framing "la ventaja info-geométrica es regime-específica (pocas fibras balanceadas, separadas)"** → **impreciso.** No es el régimen de *fibras* (K, d/K, sesgo) lo que decide, es el **modelo de ruido**. Con ruido info-geométrico, KL gana también con muchas fibras / apiñadas / sesgadas.
 3. **A RE-VERIFICAR (probable mismo artefacto):** **H6.6** ("sin K oráculo, L2 más robusto a ε") usó `additive` σ=0.06 → su "L2 gana" es **probablemente también un artefacto del ruido**, no del modo-ε. Falta re-correr H6.6 con logit/dirichlet. (No lo desmentimos aún — lo flaggeamos.)
 
@@ -74,7 +78,7 @@ Esto reescribe el proyecto: **el resultado central (info-geometría > euclídea)
 | exchangeable × logit | **KL/Fisher/Hilbert** (1.0) | OT peor (0.50) |
 | structured × transport (shift grande) | **Wasserstein** | pero **marginal** sobre Fisher-Rao (0.55 vs 0.51 a shift=4; L2 colapsa a 0.37) |
 
-- **Q3.1 (¿importa el soporte?): SÍ pero modestamente.** OT (support-aware) gana bajo transporte **por margen mínimo sobre Fisher-Rao**; el que **colapsa es L2**. Fisher-Rao captura el transporte *indirectamente* vía solapamiento (Bhattacharyya). En señales exchangeable, OT es el **peor** (métrica de base arbitraria).
+- **Q3.1 (¿importa el soporte?): SÍ pero modestamente.** OT (support-aware) gana bajo transporte **por margen mínimo sobre Fisher-Rao**; el que **colapsa es L2**. Fisher-Rao captura el transporte *indirectamente* vía solapamiento (Bhattacharyya). *(Nota: para ranking/kNN "Fisher-Rao" aquí es Bhattacharyya/Hellinger — son funciones **monótonas del mismo coeficiente** $\sum\sqrt{p_i q_i}$, por lo que dan el **mismo ranking**; la `arccos` de Fisher-Rao no aporta nada sobre el Hellinger barato en estas tareas.)* En señales exchangeable, OT es el **peor** (métrica de base arbitraria).
 - **Q3.2 (diccionario geometría↔ruido): confirmado** para additive→L2, logit→info-geom; la entrada **transporte→OT es DÉBIL** — la entrada limpia es transporte→**Fisher-Rao** (info-geom), no OT.
 - **Q3.3 (Hilbert, preview):** sigue a KL en el régimen info-geométrico (1.0 en exchangeable×logit); alternativa, no claramente mejor.
 
