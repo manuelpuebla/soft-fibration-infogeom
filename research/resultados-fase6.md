@@ -11,7 +11,7 @@ Caracterizamos la tensión fidelidad↔separabilidad de la geometría de agregac
 - **H6.2 ✅** El $a$ de fidelidad **sigue al ruido** (m-flat→m, e-flat→e); la **forma** de la frontera depende del ruido (trade-off real con m-flat; *afilado gratis* con e-flat).
 - **H6.3 ✅ (mecanismo cerrado)** El ratio **between/within de Bregman predice el ARI**: Spearman **+0.976**; additive y logit colapsan en una **curva universal**.
 - **H6.5 ⚠️** El cúbico de Amari–Čencov $\|T\|$ **modula** la tensión (Spearman +0.771, dirección correcta) pero **no es el único motor** (la ganancia no se anula en el centro).
-- **H6.6 ❌ (caveat crucial)** Sin K oráculo (modo ε), **L2 es MÁS robusto** — la ventaja info-geométrica de H2 **se invierte**. H2 es contingente a K oráculo.
+- **H6.6 ❌ (caveat crucial)** Sin K oráculo (modo ε), **L2 es MÁS robusto** — la ventaja info-geométrica de H2 **se invierte**. H2 es contingente a K oráculo. **→ Superado:** era artefacto del ruido additive; con ruido logit/dirichlet la ventana de KL es la más ancha (ver *Actualización 2026-06-09* más abajo).
 - **ε-selección con Bregman ❌** No rescata la ventaja (el ratio es buen *predictor* pero mal *selector*).
 
 **Take-away:** la geometría de agregación es una **frontera fidelidad↔separabilidad** gobernada por el **ratio between/within** (mecanismo), modulada por el **cúbico** $\|T\|$; **pero** el resultado central **H2 se cae sin K oráculo**. Mapa más fino —y más cauto— de cuándo la info-geometría ayuda.

@@ -191,3 +191,15 @@ Auditoría externa (`research/auditoria-externa-2026-06-09.md`): **re-ejecución
 - **H6.3 (+0.976) = vínculo mecanístico, no hallazgo independiente.** El ratio between/within de Bregman es la **generalización de Caliński-Harabasz** (1974); "el ratio predice ARI" es folklore de validez de clustering, cuantificado (n=10, los embeddings co-mueven casi por construcción).
 - **Scripts.** Nuevos: `src/run_real_multinoise.py`, `src/run_attn_beta_null.py`. Modificados: `run_attn_prune.py` (30 textos + binomial), `run_eps_noise.py` (dirichlet 0.15).
 - **Consolidado actualizado** + nueva **§8 "Teoremas que la evidencia sugiere"** (T1–T6 + dependencias lógicas) y **§10.C bibliografía reframeada** (ingredientes de la literatura: Banerjee / Caliński-Harabasz / Rose / Amari / Nielsen-Sun / Michel / Voita / Dong; eje **distinto** del de las quasifibraciones de Makse).
+
+---
+
+## 2026-12-07 — Correcciones de texto halladas por la revisión de `puente_gdl_cdl.md`
+
+Sin cambios de código ni de cifras. Errores de lectura en los documentos, detectados por los revisores de la nota puente con CDL/HilbNets:
+
+- **Referencias de β mal calibradas.** `noise_geometry_beta` (`src/attention.py`) ajusta la pendiente de log-**std** contra log-media. En esa escala un ruido de Poisson da β=0.5 y uno lognormal β=1; los valores "β=1 Poisson, β=2 lognormal" son los de la ley de Taylor, que usa la **varianza**. La auditoría del 2026-06-09 aplicó esos valores y concluyó "β≈0.77 es sub-Poisson", y la cifra pasó a `resultados-fase7-real.md` y `consolidado-investigacion.md`. Lo correcto: β≈0.77 es **super-Poisson y sub-lognormal**. La conclusión "multiplicativo ≠ e-flat puro" no cambia. La entrada de arriba que dice "(sub-Poisson, ≠ e-flat puro)" queda como registro histórico.
+- **1-WL es la partición equitativa más gruesa**, no la más fina (la más fina es siempre la trivial). Corregido en `consolidado-investigacion.md` (L1), `teoremas-candidatos.md` (L1), `interpretaciones.md` y la auditoría. Donde "la exacta es la más fina" se refiere a la torre K(ε), era correcto; se aclaró "de la torre".
+- **Síntesis de `REGISTRO.md` desactualizada respecto de H6.6.** Decía "se invierte sin oráculo", contra su propia fila H6.6 re-verificada (artefacto del ruido additive). Corregida la síntesis y la convención "K oráculo vs ε". `resultados-fase6.md` lleva ahora un puntero en el resumen a su propia actualización.
+- La auditoría, por ser un documento fechado, conserva el texto original tachado, con la corrección al lado y un aviso al principio.
+- Regenerados `consolidado-investigacion.{tex,pdf}` y `teoremas-candidatos.{tex,pdf}` con `pandoc -s` (pdflatex y xelatex, respectivamente).

@@ -389,7 +389,7 @@ parametrizamos.
 \textbf{fibración exacta} --- \(K\) lo da la topología (balanced
 coloring), es un \emph{dato}; (ii) \textbf{fibración suave} ---
 \(K=K(\varepsilon)\) es una \emph{elección de resolución} (\(K\) y
-\(\varepsilon\) son duales; la exacta es la más fina); (iii)
+\(\varepsilon\) son duales; la exacta es la más fina de la torre); (iii)
 \textbf{transformer} --- \textbf{no hay \(K\) topológico}, \(K\) es
 emergente y hay que \emph{estimarlo} (el régimen difícil).
 
@@ -713,11 +713,13 @@ bert-base, gpt2):
   \(0.76\), gpt2 \(0.62\)) --- \textbf{muy por encima incluso del ancla
   proyectada conservadora} \(\Rightarrow\) el ruido es
   \textbf{multiplicativo}, la geometría apareada es info-geométrica.
-  \emph{Caveat:} \(\beta\approx0.77\) es \textbf{sub-lognormal}
-  (\(\beta{=}2\) sería lognormal puro; \(\beta{=}1\) Poisson), así que
-  ``multiplicativo'' \(\neq\) ``lognormal puro''; la identificación fina
-  con ``\(e\)-flat'' queda por afinar (§9). \emph{Lo robusto: la
-  geometría del ruido es medible en casos reales y no es euclídea.}
+  \emph{Caveat:} \(\beta\approx0.77\) es \textbf{sub-lognormal}: como
+  \(\beta\) es la pendiente de la std (no de la varianza), un ruido
+  lognormal puro da \(\beta{=}1\) y uno de Poisson \(\beta{=}0.5\), y
+  \(0.77\) queda entre ambos (super-Poisson). Así que ``multiplicativo''
+  \(\neq\) ``lognormal puro''; la identificación fina con ``\(e\)-flat''
+  queda por afinar (§9). \emph{Lo robusto: la geometría del ruido es
+  medible en casos reales y no es euclídea.}
 \item
   \textbf{Las cabezas tienen redundancia agrupable y podable (H7.8c +
   pruning) --- efecto direccional.} El clustering de cabezas por su
@@ -1012,13 +1014,13 @@ distribucionales (i) es \(\le\) 1-WL sobre inputs solo-estructura
 1-WL-equivalentes} cuando las features llevan señal con margen
 \(>\varepsilon\) --- un punto \emph{tunable} incomparable con 1-WL al
 añadir features. \textbf{Lemas.} (L1) color-refinement \(=\) 1-WL \(=\)
-partición equitativa más fina. (L2) restricción a in-vecinos (Velarde) y
-su orden. (L3) testigo explícito de un par 1-WL-equivalente separado por
-features. (L4) estabilidad: el test \(\varepsilon\) no colapsa fibras
-separadas por \(>\varepsilon\). \textbf{Fuentes.}
-Velarde--Parra--Boldi--Makse, arXiv:2408.15894 (Thms 1--2);
-Xu--Hu--Leskovec--Jegelka (GIN), ICLR 2019; Morris et al.~(\emph{WL go
-ML} survey); Müller--Morris, arXiv:2406.03148.
+partición equitativa más gruesa (que refina el coloreo inicial). (L2)
+restricción a in-vecinos (Velarde) y su orden. (L3) testigo explícito de
+un par 1-WL-equivalente separado por features. (L4) estabilidad: el test
+\(\varepsilon\) no colapsa fibras separadas por \(>\varepsilon\).
+\textbf{Fuentes.} Velarde--Parra--Boldi--Makse, arXiv:2408.15894 (Thms
+1--2); Xu--Hu--Leskovec--Jegelka (GIN), ICLR 2019; Morris et
+al.~(\emph{WL go ML} survey); Müller--Morris, arXiv:2406.03148.
 
 \subsection{\texorpdfstring{8.6 T6 \texttt{{[}CITAR+COROLARIO{]}} ---
 \(K(\varepsilon)\) como rate--distortion y transiciones de
@@ -1120,10 +1122,10 @@ qué)}\label{dependencias-luxf3gicas-quuxe9-demostrar-antes-de-quuxe9}
   frontera compresión-precisión del \emph{quasi-stable coloring}
   (Kayali--Suciu 2023, 2211.11912) en una GNN/transformer real?
 \item
-  \textbf{\(\beta\) sub-Poisson:} reconciliar \(\beta\approx0.77\)
-  (sub-lognormal) con la narrativa ``\(e\)-flat/multiplicativo'' ---
-  ¿qué modelo de ruido da exactamente \(\beta\in(0.6,0.9)\)? (ley de
-  Taylor / fluctuation scaling).
+  \textbf{\(\beta\) sub-lognormal:} reconciliar \(\beta\approx0.77\)
+  (entre Poisson, \(0.5\), y lognormal, \(1\)) con la narrativa
+  ``\(e\)-flat/multiplicativo'' --- ¿qué modelo de ruido da exactamente
+  \(\beta\in(0.6,0.9)\)? (ley de Taylor / fluctuation scaling).
 \item
   \textbf{Cabeza \(=\) fibra vs scores de importancia:} ¿la
   membresía-de-fibra predice podabilidad mejor que el score de gradiente

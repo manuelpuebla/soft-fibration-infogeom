@@ -328,7 +328,7 @@ El wedge de T5 es entonces claro y de tamaño medio: ningún paper ubica un test
 
 ## Lemas / teoremas involucrados
 
-- **L1.** Color refinement $=$ 1-WL $=$ partición equitativa más fina (clásico).
+- **L1.** Color refinement $=$ 1-WL $=$ partición equitativa más gruesa que refina el coloreo inicial (clásico; la más fina es siempre la trivial, de nodos sueltos).
 - **L2.** Velarde Thms 1--2: el Fibration test (in-vecino) y su orden de expresividad; coincide con GIN/1-WL no dirigido, más fino dirigido. *(Velarde et al. 2024.)*
 - **L3.** Expresividad aumentada por features: una GNN con readout inyectivo sobre features distingue pares que la estructura sola confunde. *(Xu et al., GIN, 2019.)*
 - **L4 (la analogía de método).** $\varepsilon$-aproximación a un test discreto: Müller--Morris Def. 1 y Thms 2/6 (cómo se prueba "$\sqsupset k$-WL" vía identificación aproximada). *(Müller--Morris 2024.)*

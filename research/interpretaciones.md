@@ -11,8 +11,8 @@
 **K = número de fibras = número de clases de equivalencia = número de clusters.** *No* es el tamaño de cada fibra (los tamaños varían: una de 7, una de 2, singletons…). K es la **cardinalidad de la partición**.
 
 **Tres regímenes según de dónde viene K:**
-1. **Fibración exacta (grafo limpio):** K lo da la **topología**, determinista — lo computás con el balanced coloring (la partición equitativa más fina). Es un **dato**, no un hiperparámetro.
-2. **Fibración suave (tolerancia ε):** K = K(ε) es una **elección de resolución**. La exacta es la más fina (K máximo); aflojar ε **baja** K. **K y ε son duales.**
+1. **Fibración exacta (grafo limpio):** K lo da la **topología**, determinista — lo computás con el balanced coloring (la partición equitativa más gruesa). Es un **dato**, no un hiperparámetro.
+2. **Fibración suave (tolerancia ε):** K = K(ε) es una **elección de resolución**. La exacta es la más fina de la torre K(ε) (K máximo); aflojar ε **baja** K. **K y ε son duales.**
 3. **Transformer / atención blanda:** **NO hay K topológico** (no hay isomorfismo discreto de in-trees). K es **emergente y dependiente de la resolución** → hay que *estimarlo o elegirlo*. Es el **régimen difícil** (sin oráculo).
 
 ---

@@ -1,6 +1,8 @@
 # Auditoría externa — `soft-fibration-infogeom`
 
 **Fecha:** 2026-06-09 · **Auditor:** Claude (Fable 5), por encargo de M. Puebla
+
+> **Correcciones 2026-12-07** (marcadas en el texto, el original tachado): la pendiente β es de log-std, así que 0.77 es sub-lognormal y super-Poisson, no sub-Poisson; y 1-WL es la partición equitativa más **gruesa**, no la más fina. Ver `bitacora.md`.
 **Método:** lectura completa de `src/` + **re-ejecución real** de los experimentos en el `.venv` del proyecto (synthetic, biología y atención) + verificación contra `results/*.csv` + revisión bibliográfica (arXiv/journals). Las cifras "re-run" de este informe se obtuvieron corriendo el código, salvo donde se indique "vs CSV" (recomputado desde los CSV cacheados).
 
 > **Veredicto en una línea.** La *infraestructura es honesta y las cifras son en su mayoría exactamente reproducibles* — la biología es impecable y la atención reproduce al decimal. Pero **dos de los tres claims "estelares" están sobre-vendidos**: la *dualidad ruido↔geometría* es en gran parte **cierta por construcción** (recuperás mejor en la geometría en que inyectaste el ruido), y la *"frontera de fase decisiva"* (les_mis) **no está en ningún script versionado** y sus tres columnas usan **σ distintos**. Ninguno de los problemas es fatal: **matizan**, no refutan. El programa es una buena *fenomenología*; falta el salto a *teoremas* (§5).
@@ -87,7 +89,9 @@
 | OT no aporta sobre info-geom barata | WWL (Togninalli NeurIPS 2019, 1906.01277); OT-GNN; FGW 2022; WHNN 2025 | **TENSIÓN.** Una línea activa reporta que OT **sí** ayuda. El claim sobrevive **solo acotado** a tus regímenes de ruido; benchmark cabeza-a-cabeza necesario. |
 | fibraciones → haces (Sheaf-WL) | Hansen–Ghrist 2019; Bodnar NeurIPS 2022 (2202.04579) | **NOVEL (greenfield).** No hay "Sheaf-WL / compresión por haz vía coloreo". Es tu dirección nueva más defendible. |
 
-**β≈0.77 y "e-flat": ojo.** La ley de Taylor (log-var vs log-media) es diagnóstico estándar; β=1 Poisson, β=2 lognormal/multiplicativo. **β≈0.77 es sub-Poisson**, *por debajo* del régimen multiplicativo — así que la lectura "e-flat/multiplicativo" necesita defenderse, no es automática. (El propio re-run da β capa-a-capa 0.70–0.88.)
+**β≈0.77 y "e-flat": ojo.** La ley de Taylor (log-var vs log-media) es diagnóstico estándar; β=1 Poisson, β=2 lognormal/multiplicativo. ~~**β≈0.77 es sub-Poisson**, *por debajo* del régimen multiplicativo~~ — así que la lectura "e-flat/multiplicativo" necesita defenderse, no es automática. (El propio re-run da β capa-a-capa 0.70–0.88.)
+
+> **Corrección 2026-12-07.** La ley de Taylor usa la pendiente de log-**var**; la β del proyecto (`src/attention.py::noise_geometry_beta`) es la pendiente de log-**std**, donde Poisson da 0.5 y lognormal 1. Entonces β≈0.77 es **super-Poisson y sub-lognormal**, no sub-Poisson. La advertencia de fondo (multiplicativo ≠ e-flat/lognormal puro) se mantiene.
 
 **Dato a cerrar:** los números biológicos reproducen exactamente *el coloreo del proyecto*, pero **nadie comparó contra la Tabla 1 / SI de Morone–Makse PNAS 2020** (10.1073/pnas.1914628117) ni Leifer et al. PLOS Comput Biol 2020 (10.1371/journal.pcbi.1007776). El "coincide con Makse" está **afirmado, no demostrado**. Pull de esas tablas pendiente.
 
@@ -100,7 +104,7 @@
 3. **¿ε mapea a un umbral de gap espectral / energía de Dirichlet para sincronía aproximada?** Conectar coloreos ε-balanceados con subespacios casi-invariantes. (Golubitsky–Stewart; Rusch–Bronstein 2303.10993 → §5, T4.)
 4. **¿"cabeza = fibra suave" predice podabilidad mejor que los scores de Michel (gradiente) o Voita (compuertas L0)?** Falsable: ROC de membresía-de-fibra vs caída post-poda, head-to-head. (1905.10650, 1905.09418.)
 5. **¿La poda-por-fibras es competitiva con structured pruning SOTA a escala (modelos grandes, tarea con métrica)?** El resultado actual (10/15, no signif.) no lo establece.
-6. **¿Coincide "atención e-flat" con la pendiente sub-Poisson medida (β≈0.77)?** Reconciliar o revisar la narrativa multiplicativa. (Eisler–Bartos–Kertész, Adv. Phys. 2008.)
+6. **¿Coincide "atención e-flat" con la pendiente ~~sub-Poisson~~ sub-lognormal medida (β≈0.77)?** *(corr. 2026-12-07)* Reconciliar o revisar la narrativa multiplicativa. (Eisler–Bartos–Kertész, Adv. Phys. 2008.)
 7. **¿El cociente suave conmuta con la equivarianza?** Velarde enmarca la fibración como simetría *local* más allá del grupo global. ¿El cociente ε-fibración respeta GNN E(n)/permutación-equivariantes? (GDL proto-book; EGNN.)
 8. **Sheaf-WL:** ¿una refinación por haz celular (mapas de restricción sobre los colores de fibra) da un coarsening estrictamente más expresivo que el coloreo balanceado, heredando los beneficios de Neural Sheaf Diffusion contra over-smoothing/heterofilia? (Bodnar 2202.04579.)
 9. **Benchmark adverso OT vs info-geom barata** en datasets donde WWL/WHNN reportan ganancia (no en tu nicho de ruido). (1906.01277, 2506.09682.)
@@ -140,7 +144,7 @@ entonces el clustering aglomerativo single-/average-linkage bajo $D_{\varphi^*}$
 
 ### T5 `[NUEVO-ALCANZABLE]` — Ubicación del test de fibración-suave en la jerarquía de expresividad
 **Enunciado.** El test ε-fibración con features distribucionales (i) es $\le$ 1-WL sobre inputs solo-estructura (recupera Velarde en el límite exacto), pero (ii) **separa pares 1-WL-equivalentes** cuando las features llevan señal con margen $>\varepsilon$ — i.e. es un punto *tunable* incomparable con 1-WL al añadir features. Da un teorema de expresividad parametrizado por $\varepsilon$.
-**Lemas necesarios.** (L1) color-refinement = 1-WL = partición equitativa más fina (clásico). (L2) restricción a in-vecinos (Velarde) y su orden de expresividad. (L3) construcción explícita de un par 1-WL-equivalente separado por features (testigo). (L4) estabilidad: el test ε no colapsa fibras separadas por $>\varepsilon$.
+**Lemas necesarios.** (L1) color-refinement = 1-WL = partición equitativa ~~más fina~~ más gruesa (clásico; *corr. 2026-12-07*). (L2) restricción a in-vecinos (Velarde) y su orden de expresividad. (L3) construcción explícita de un par 1-WL-equivalente separado por features (testigo). (L4) estabilidad: el test ε no colapsa fibras separadas por $>\varepsilon$.
 **Fuentes.** Velarde–Parra–Boldi–Makse, arXiv:2408.15894 (Thms 1–2, orden de expresividad); Xu–Hu–Leskovec–Jegelka, *How Powerful are GNNs?* (GIN), ICLR 2019; Morris et al., *WL go Machine Learning* survey; Müller–Morris, *Aligning Transformers with WL*, arXiv:2406.03148.
 
 ### T6 `[CITAR+COROLARIO]` — K(ε) como curva rate–distortion y transiciones de fase por annealing
@@ -157,7 +161,7 @@ entonces el clustering aglomerativo single-/average-linkage bajo $D_{\varphi^*}$
 1. **Versionar el pivote.** Añadir un `run_real_multinoise.py` que produzca la tabla les_mis additive/logit/dirichlet (con σ explícito por columna) y meterlo en `reproduce.sh`. Hoy el claim central no es auditable.
 2. **Reencuadrar la dualidad** como *consistency check* (recuperás en la geometría que inyectaste) + **el caso dirichlet** como el contenido no-circular (efecto de borde). Bajar el tono de "descubrimiento".
 3. **Acreditar Hellinger/Bhattacharyya**, no Fisher-Rao, en todo lo que sea ranking/kNN. Y acotar el "5×" a la tarea sintética (TAREA-1); reportar que en TAREA-2 real empatan.
-4. **β:** reportar el null euclídeo real (≈0) y IC; reconciliar la pendiente sub-Poisson (0.77) con la narrativa "e-flat".
+4. **β:** reportar el null euclídeo real (≈0) y IC; reconciliar la pendiente ~~sub-Poisson~~ sub-lognormal (0.77) con la narrativa "e-flat" *(corr. 2026-12-07)*.
 5. **Pruning:** reportar el binomial (p=0.15, no signif.) o subir n (más draws/textos, modelo grande).
 6. **Citar el prior** explícitamente: Banerjee 2005 (ANOVA), Caliński–Harabasz (ratio), Rose 1998 (annealing), quasifibraciones 2111.06999 (y diferenciarse).
 7. **Apuntar a T2/T3/T4** (§5): ahí está el salto de fenomenología a contribución demostrable.
