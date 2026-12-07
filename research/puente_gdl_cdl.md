@@ -2,7 +2,7 @@
 title: "Puente gdl_info ↔ CDL: la geometría de la información como cociente graduado"
 subtitle: "Contexto, evidencia, puentes con Categorical Deep Learning y HilbNets, teoremas candidatos y usos (incluido entrenamiento de LLMs)"
 author: "Manuel Puebla"
-date: "7 de diciembre de 2026 (v2, revisada)"
+date: "7 de diciembre de 2026 (v2.1)"
 lang: es
 geometry: margin=2.5cm
 fontsize: 11pt
@@ -24,7 +24,7 @@ La pregunta de fondo es **qué puede aportar la geometría de la información a 
 3. **La geometría del cociente la dicta el ruido** (§5): qué divergencia y qué agregador usar depende del modelo de ruido, y los agregadores son álgebras de la mónada de distribuciones.
 4. **La reducción también puede estar en el transporte** (§6): en HilbNets se restringe la clase de transportes del haz, y eso también tiene un costo de proyección.
 
-Para cada punto hay contexto, evidencia empírica, puentes con el formalismo de CDL, teoremas candidatos con su encaje en CDL, y usos posibles. Los usos para entrenamiento de LLMs están en cada sección y resumidos en §8. Las definiciones de geometría de la información están en §2.
+Para cada punto hay contexto, evidencia empírica, puentes con el formalismo de CDL, teoremas candidatos con su encaje en CDL, y usos posibles. Los usos para entrenamiento de LLMs están en cada sección y resumidos en §8. Las definiciones de geometría de la información están en §2. La §10 propone cómo seguir: cómo atacar los candidatos a contenido nuevo, y una quinta línea, los parámetros como distribuciones.
 
 **Qué no es.** No es un paper ni un plan de fase. Ninguno de los dos papers menciona fibraciones de grafos ni cocientes. Lo verificamos sobre el texto completo de ambos: en HilbNets, "fibra" es siempre la fibra de un fibrado. **Todos los puentes son lectura nuestra** y se marcan como tales.
 
@@ -887,16 +887,25 @@ Obstáculos:
 | P4.2 | permutaciones: positividad, masa por nodo | Kleisli de $\mathcal D$ en el cubriente | PROBADO-AQUÍ | §6.5 |
 | P4.3 | costo de restringir transporte | 2-celda de restricción de clase | ESPECIALIZAR + [nuestro] (Frobenius) | Tabla 1 de HilbNets |
 | P4.4 | convergencia en representación $\alpha$ | sin encaje todavía | ESPECIALIZAR / ABIERTO | --- |
+| P5.1 | softmax es Lipschitz en Hellinger | pieza de T4 para atención | PROBADO-AQUÍ | T4 |
+| P5.2 | funtorialidad laxa del costo métrico | funtor laxo con reindexación | PROBADO-AQUÍ | P2.5 |
+| P5.3 | la esfera es el embedding de Hellinger | --- | CITAR | parámetros módulo escala |
+| P5.4 | salida = baricentro $e$ de las neuronas | homomorfismo desde el álgebra libre $\mathcal D(\Theta)$ | PROBADO-AQUÍ | P3.3, H8.3 |
+| P5.5 | Fisher de una mezcla de expertos, dominada | DPI en el Kleisli de $\mathcal D$ | CITAR | MoE |
+| P5.6 | Wasserstein–Fisher–Rao como costo del comonoide | comonoide del Teo. G.10 | ABIERTO | HilbNets (Otto) |
 
 **Lectura del mapa.** Lo **demostrado** es elemental, y su valor es organizar: muestra que las piezas de `gdl_info` son álgebras, homomorfismos y 2-celdas con costo. Lo que tiene **contenido nuevo posible** es esto:
 
 - P1.2 más allá de capas de Markov (es T4);
 - P2.2 como diagnóstico empírico (H8.3 en M2; su análogo en M1);
-- P2.5, la composición de costos de 2-celdas;
+- P2.5, la composición de costos de 2-celdas: la vertical queda resuelta con costos métricos (P5.2), falta la horizontal;
 - P3.2 ↔ H6.1: el experimento escort contra normalizada, barato y con dos resultados interpretables;
 - P3.4: Banerjee contra insesgadez, con dos predicciones falsables (Aitchison con ruido logit, centroide de Banerjee con dirichlet);
 - P3.5, la parte de eficiencia (T3);
-- P4.3 refinado a la divergencia de la fibra, y P4.4.
+- P4.3 refinado a la divergencia de la fibra, y P4.4;
+- la línea de parámetros como medidas (§10.2–10.3), con la conjetura P5.6.
+
+§10 dice cómo atacar cada uno.
 
 ---
 
@@ -936,7 +945,133 @@ Estado: **práctica existente** (ya se hace), **hipótesis** (propuesta sin expe
 
 ---
 
-# 10. Referencias
+# 10. Direcciones futuras
+
+Esta sección dice cómo atacar los candidatos a contenido nuevo de §7, y propone una línea más: tratar los parámetros como distribuciones. Todo es [nuestro] salvo cita. Los enunciados nuevos se numeran P5.x.
+
+## 10.1 Las cinco direcciones, de la más barata a la más cara
+
+**1. Escort contra `centroid_power` (P3.2; unas horas).** Es cambiar una línea en `run_alpha.py` y correr la misma grilla de H6.1.
+
+- Si la ventaja de $a^*\approx-0.25$ sobrevive con $\xi^{\rm esc}_{a^*}$, importa el exponente.
+- Si desaparece, venía de la no linealidad que se acumula entre rondas, porque $\xi^{\rm pot}_{a^*}$ no es un álgebra.
+
+**2. Aitchison con ruido logit (P3.4; unas horas).** Agregar `aitchison` $=\lVert\mathrm{clr}\,x-\mathrm{clr}\,y\rVert^2$ a `DIVERGENCES` y volver a correr `run_main`, `run_eps_noise` y `run_real_multinoise`.
+
+- Predicción: con ruido logit, Aitchison iguala o supera a KL.
+- Con ruido dirichlet, comparar el centroide de Banerjee contra $\xi_m$: debería clasificar mejor y estimar peor.
+
+**3. H8.3, el tensor cúbico como diagnóstico (P2.2; un día).** Calcular $\lVert T_z\rVert$ por cabeza a partir de las filas de atención, que ya están, y perturbar los scores.
+
+- P2.2 predice un error relativo de la aproximación cuadrática $\approx T(\delta,\delta,\delta)/3F(\delta,\delta)$.
+- Correlacionar $\lVert T\rVert$ con el daño de podar cada cabeza (`run_attn_prune.py`).
+- La hipótesis muere si no hay correlación.
+
+**4. T4: sincronía robusta más allá de capas de Markov (P1.2; teoría, semanas).** La observación clave es que una capa de atención es una capa de Markov cuyo núcleo, la fila de atención, depende de los datos. Hay dos piezas: una ya está, la otra falta.
+
+**P5.1 (softmax es Lipschitz en Hellinger).** `[PROBADO-AQUÍ]` Para $z,\delta\in\mathbb R^C$, con $\mathrm{osc}(\delta)=\max_i\delta_i-\min_i\delta_i$:
+
+$$d_H\big(\mathrm{sm}(z),\mathrm{sm}(z+\delta)\big)\le\sqrt{\mathrm{KL}\big(\mathrm{sm}(z)\Vert\mathrm{sm}(z+\delta)\big)}\le\frac{\mathrm{osc}(\delta)}{2\sqrt2}.$$
+
+La cota no depende de $C$.
+
+*Prueba.* Con $p=\mathrm{sm}(z)$, $\mathrm{KL}\big(p\Vert\mathrm{sm}(z+\delta)\big)=\log\mathbb E_pe^{\delta}-\mathbb E_p\delta\le\mathrm{osc}(\delta)^2/8$ por el lema de Hoeffding. Además $d_H^2=2(1-\mathrm{BC})\le-2\log\mathrm{BC}$, que es la divergencia de Rényi de orden $\tfrac12$, y ésta es $\le\mathrm{KL}$ porque las de Rényi crecen con el orden. $\square$ En el Apéndice A la cota se alcanza casi exactamente (cociente máximo 0.999998).
+
+**La pieza que falta es una contracción.** En P1.2 la teleportación contraía porque mezclaba con un $\nu$ fijo. En general hace falta un paso de la capa con coeficiente de procesamiento de datos fuerte (SDPI) para $d_H^2$ menor que 1, $\eta<1$. Ese coeficiente está acotado por el de Dobrushin (Cohen–Kemperman–Zbăganu 1998; Raginsky 2016).
+
+**Conjetura (T4 para atención).** `[ABIERTO]` Supongamos que el mapa de features a scores es $L$-Lipschitz de $d_H$ a $\mathrm{osc}$, y que algún paso por nodo contrae $d_H$ por $\sqrt\eta$. Esbozo de la recursión:
+
+- por P5.1, las filas de atención cambian a lo sumo $c\,L\,e_t$, con $c=1/(2\sqrt2)$ y $e_t$ el desvío máximo en el paso $t$;
+- por DPI sobre la distribución conjunta (nodo de origen, muestra) y la desigualdad triangular, $d_H\big(\sum_u\omega_ux_u,\sum_u\omega'_ux'_u\big)\le d_H(\omega,\omega')+\max_ud_H(x_u,x'_u)$;
+- juntando,
+  $$e_{t+1}\le\sqrt\eta\,\big((1+cL)\,e_t+\varepsilon_H\big)\quad\Longrightarrow\quad\sup_te_t\le\frac{\sqrt\eta\,\varepsilon_H}{1-\sqrt\eta\,(1+cL)}\quad\text{si }\sqrt\eta\,(1+cL)<1.$$
+
+Con $L=0$ y $\sqrt\eta=\sqrt{1-\gamma}$ es exactamente la cota de teleportación de P1.2. Falta probar las dos hipótesis en una arquitectura concreta. Vale para features que son distribuciones; para los estados ocultos de un transformer hace falta otra métrica.
+
+**5. Composición de costos (P2.5).** Con KL sólo hay monotonía (P2.5). Con una métrica hay también una cota superior.
+
+**P5.2 (funtorialidad laxa del costo métrico).** `[PROBADO-AQUÍ]` Sea $d$ una métrica entre distribuciones: Hellinger o Fisher–Rao, y para modelos condicionales $d(\theta_1,\theta_2)=\big(\mathbb E_xd_H^2(p_{\theta_1}(\cdot\mid x),p_{\theta_2}(\cdot\mid x))\big)^{1/2}$. Sea $\mathrm{cost}^d_\theta(r):=\inf_{\theta'}d(p_\theta,p_{r(\theta')})$. Si $\theta'_*$ alcanza el ínfimo para $r$, entonces
+
+$$\mathrm{cost}^d_\theta(r)\le\mathrm{cost}^d_\theta(r\circ s)\le\mathrm{cost}^d_\theta(r)+\mathrm{cost}^{d,(r)}_{\theta'_*}(s),$$
+
+donde $\mathrm{cost}^{(r)}$ es el costo de $s$ para el morfismo reparametrizado $(P',f\circ(r\lhd X))$, medido en $\theta'_*$.
+
+*Prueba.* La desigualdad izquierda sale de $\mathrm{im}(r\circ s)\subseteq\mathrm{im}\,r$. Para la derecha, para todo $\theta''$ vale $d(p_\theta,p_{r(s(\theta''))})\le d(p_\theta,p_{r(\theta'_*)})+d(p_{r(\theta'_*)},p_{r(s(\theta''))})$, y se toma ínfimo en $\theta''$. $\square$ (Apéndice A: modelo softmax lineal, 25 casos.)
+
+*Encaje en CDL.* El costo es un funtor laxo de la composición vertical de 2-celdas a $([0,\infty],\ge,+)$, con **reindexación**: el costo de $s$ se mide en el punto al que proyectó $r$. Es la estructura que P2.5 pedía, del lado vertical. La composición horizontal (capas en serie) queda empírica: medir los términos cruzados contra el supuesto bloque-diagonal de K-FAC.
+
+## 10.2 Los parámetros como distribuciones
+
+¿Se pueden pensar los parámetros como una distribución de probabilidades, módulo multiplicación por un escalar, y reusar la maquinaria de la geometría de la información? Sí, en tres niveles, de menos a más profundo.
+
+**(a) Una neurona módulo escala.** Hay varias fuentes de invariancia por escala:
+
+- con ReLU, $(w_{\rm in},a_{\rm out})\mapsto(\lambda w_{\rm in},a_{\rm out}/\lambda)$ con $\lambda>0$ es una simetría; Path-SGD (Neyshabur–Salakhutdinov–Srebro 2015) es una geometría invariante por esos reescalados;
+- con BatchNorm o LayerNorm detrás, los pesos de la capa anterior son invariantes por escala (p. ej. Arora–Li–Lyu 2019);
+- en SwiGLU, la proyección lineal de entrada y la de salida de cada neurona admiten el mismo reescalado.
+
+Entonces la dirección $w/\lVert w\rVert$ vive en la esfera, y $p=w^2/\lVert w\rVert^2$ la manda al símplex.
+
+**P5.3 (la esfera es el embedding de Hellinger).** `[CITAR]` Con $p=w^2$ y $w$ en la esfera unidad, la Fisher del símplex es 4 veces la métrica redonda: $\sum_iu_i^2/p_i=4\lVert\dot w\rVert^2$ para $u=2w\odot\dot w$. (Apéndice A.)
+
+Se reusa la **geometría**: geodésicas, Hellinger, Bhattacharyya entre neuronas. No se reusa la **estadística**: esa $p$ no es un modelo de nada, y con los signos la esfera es un cubrimiento ramificado del símplex.
+
+**(b) Los logits de salida módulo una constante.** Acá no es una analogía: $z$ módulo $\mathbb R\mathbf 1$ son exactamente las coordenadas $e$ del símplex. La capa de salida es lineal para la estructura de espacio vectorial de Aitchison, con $\mathrm{clr}$ como isomorfismo con $\mathbf 1^\perp\subset\mathbb R^C$. Es la misma geometría de la dirección 2.
+
+**(c) La red entera como medida (campo medio). Es el nivel profundo.** Una capa oculta de ancho $N$ es la medida $\mu=\sum_i\mu_i\delta_{\theta_i}$ sobre el espacio $\Theta$ de neuronas.
+
+- El cociente por permutaciones de neuronas es automático: una medida no tiene orden.
+- Con homogeneidad, $\mu$ vive sobre la esfera con masas. La geometría natural combina transporte para las direcciones y Fisher–Rao para las masas: es la de Wasserstein–Fisher–Rao, también llamada Hellinger–Kantorovich (Liero–Mielke–Savaré 2018; Chizat et al. 2018).
+- En el límite de ancho, el descenso por gradiente sobre las neuronas es un flujo de gradiente de Wasserstein sobre $\mu$ (Mei–Montanari–Nguyen 2018; Chizat–Bach 2018). Con homogeneidad, la geometría conjunta es la de Wasserstein–Fisher–Rao (Chizat 2022). No lo re-verificamos.
+
+La identidad que engancha el nivel (c) con el resto de la nota es ésta.
+
+**P5.4 (la salida es el baricentro $e$ de los expertos-neurona).** `[PROBADO-AQUÍ]` Sea $g_\theta(x)\in\mathbb R^C$ la contribución a los logits de la neurona $\theta$, $\varphi_x(\theta)=\mathrm{sm}(g_\theta(x))$, y $\mu\in\mathcal D(\Theta)$ (normalización de campo medio). Entonces
+
+$$\mathrm{sm}\Big(\sum_i\mu_ig_{\theta_i}(x)\Big)=\xi_e\Big(\sum_i\mu_i\delta_{\varphi_x(\theta_i)}\Big),\qquad\text{es decir,}\qquad f_x=\xi_e\circ\mathcal D(\varphi_x).$$
+
+La salida es el producto de expertos (el baricentro exponencial) de las neuronas. Además, $f_x$ es el único homomorfismo de álgebras de $\mathcal D$ desde el álgebra libre $\mathcal D(\Theta)$ hasta $(\Delta^\circ,\xi_e)$ que extiende a $\varphi_x$.
+
+*Prueba.* La normalización absorbe las constantes de cada $\mathrm{sm}(g_{\theta_i})$, como en P3.1. Que $\xi_e\circ\mathcal D(\varphi_x)$ sea homomorfismo sale de la naturalidad de la multiplicación de $\mathcal D$ y de la ley de multiplicación de $\xi_e$. La unicidad es la propiedad universal del álgebra libre. $\square$ (Apéndice A: identidad y ley de homomorfismo, $\approx10^{-16}$.)
+
+Con pesos que no suman 1 (la parametrización estándar) vale lo mismo, con la mónada de multiconjuntos y el producto de expertos sin normalizar.
+
+**P5.5 (mezclas de expertos: la Fisher del modelo está dominada).** `[CITAR monotonía de Chentsov]` Si la salida es una mezcla $p=\kappa\mu$ de expertos fijos con pesos $\mu\in\Delta^\circ_k$, entonces $\kappa$ es un núcleo de Markov y $F_p(\kappa v,\kappa v)\le F_\mu(v,v)$ para todo $v$ tangente. La Fisher del modelo queda acotada por la Fisher–Rao de los pesos de mezcla. (Apéndice A.)
+
+**Qué compra el nivel (c).**
+
+- **Fusionar neuronas es una fibración suave sobre los átomos de $\mu$.** Fusionar la clase $b$ en una sola neurona $\theta_b$ cambia los logits en $\delta_b(x)=\sum_{i\in b}\mu_ig_{\theta_i}(x)-\mu_b\,g_{\theta_b}(x)$. Por P2.2, el costo en KL es $\tfrac12F_z(\delta,\delta)+\tfrac16T_z(\delta,\delta,\delta)$, promediado en $x$.
+  - Es el análogo del *within* de P1.1, en coordenadas $e$.
+  - Lleva el diagnóstico $\lVert T\rVert$ de P2.2 a los parámetros (M1), por los logits de salida. H8.3 en M2 sería el caso de las filas de atención.
+  - Para capas intermedias, la suma sobre neuronas sigue siendo un álgebra (de multiconjuntos), y el costo es el mismo con la Fisher tirada hacia atrás por la red de arriba (§2.1).
+- **Mezclas de expertos.** Ahí P5.5 es un teorema, no una analogía.
+
+**Límites del nivel (c).**
+
+- El campo medio es limpio para una capa oculta; en redes profundas es bastante más técnico.
+- GELU no es homogénea; SwiGLU conserva el reescalado sólo en la rama lineal.
+- Hay dos Fisher distintas: la intrínseca de $\mu$ (Fisher–Rao sobre la medida) y la del modelo (el *pullback* de §2.1). Sólo P5.5 las compara, y sólo para mezclas de expertos.
+
+## 10.3 Cómo interactúa con CDL
+
+- **Simetrías.** Las simetrías de parámetros (permutaciones de neuronas, reescalados, $GL(d_k)$ en $W_QW_K^\top$) son 2-celdas invertibles de $\mathbf{Para}$ (P2.4). Pasar a medidas es tomar el cociente del objeto de parámetros por ellas.
+- **El ancho es un álgebra libre.** Ancho $N$ módulo permutaciones son los multiconjuntos de neuronas, es decir, el monoide conmutativo libre. Con normalización de campo medio es $\mathcal D(\Theta)$, el álgebra libre de $\mathcal D$. Por P5.4, la capa es el homomorfismo que da la propiedad universal.
+  - Agregar vecinos (§2.7, lo de `gdl_info`) y agregar neuronas son la misma operación algebraica: una actúa sobre los datos y la otra sobre los parámetros.
+  - Por eso la maquinaria de fibraciones suaves (P1.1, P1.2, P3.2) se transfiere tal cual a las neuronas.
+- **El comonoide del Teo. G.10 se vuelve geométrico.**
+
+  **Conjetura P5.6.** `[ABIERTO]` Copiar (atar pesos) es fusionar átomos de $\mu$, la parte de transporte. Borrar (podar) es llevar masa a cero, la parte de Fisher–Rao. La geometría de Wasserstein–Fisher–Rao sería la métrica que les pone costo a las operaciones del comonoide. Su parte de Wasserstein es la de Otto que usa HilbNets (§1.4), así que ese punto une los tres marcos.
+- **Ancho infinito.** Aparece la mónada de Giry, y entrenar es un flujo de gradiente sobre un álgebra libre.
+
+## 10.4 Orden propuesto
+
+1. Las direcciones 1 y 2, ya: son baratas y usan la infraestructura existente.
+2. La dirección 3 (H8.3) junto con un experimento de fusión de neuronas en las FFN de distilbert. Agrupar neuronas por geometría $e$ y Fisher contra L2 sobre los pesos, y contrastar el daño real con la predicción $\tfrac12F+\tfrac16T$. Antes de reclamar novedad hay que revisar la literatura de fusión y alineamiento de neuronas.
+3. Del lado teórico: la conjetura de T4 para atención y la conjetura P5.6. P5.2 y P5.4 ya están probadas.
+
+---
+
+# 11. Referencias
 
 **Los dos papers analizados**
 
@@ -998,6 +1133,18 @@ Estado: **práctica existente** (ya se hace), **hipótesis** (propuesta sin expe
 - Bolya, D. et al. Token merging: your ViT but faster. ICLR 2023.
 - Elesedy, B. Provably strict generalisation benefit for invariance in kernel methods. NeurIPS 2021. Bietti, A., Venturi, L., Bruna, J. On the sample complexity of learning under geometric stability. NeurIPS 2021.
 
+**Direcciones futuras (§10)**
+
+- Hoeffding, W. Probability inequalities for sums of bounded random variables. *JASA* 58, 1963.
+- Cohen, J. E., Kemperman, J. H. B., Zbăganu, G. *Comparisons of Stochastic Matrices.* Birkhäuser, 1998. Raginsky, M. Strong data processing inequalities and Φ-Sobolev inequalities for discrete channels. *IEEE Trans. Inf. Theory* 62(6), 2016.
+- Neyshabur, B., Salakhutdinov, R., Srebro, N. Path-SGD: path-normalized optimization in deep neural networks. NeurIPS 2015.
+- Arora, S., Li, Z., Lyu, K. Theoretical analysis of auto rate-tuning by batch normalization. ICLR 2019.
+- Shazeer, N. GLU variants improve transformer. arXiv:2002.05202, 2020.
+- Mei, S., Montanari, A., Nguyen, P.-M. A mean field view of the landscape of two-layer neural networks. *PNAS* 115(33), 2018.
+- Chizat, L., Bach, F. On the global convergence of gradient descent for over-parameterized models using optimal transport. NeurIPS 2018.
+- Chizat, L. Sparse optimization on measures with over-parameterized gradient descent. *Math. Program.* 194, 2022.
+- Liero, M., Mielke, A., Savaré, G. Optimal entropy-transport problems and a new Hellinger–Kantorovich distance between positive measures. *Invent. Math.* 211, 2018. Chizat, L., Peyré, G., Schmitzer, B., Vialard, F.-X. Unbalanced optimal transport: dynamic and Kantorovich formulations. *J. Funct. Anal.* 274, 2018.
+
 ---
 
 # Apéndice A --- Chequeos numéricos
@@ -1008,7 +1155,7 @@ Script: `research/puente_gdl_cdl_checks.py`. Se corre con el venv del repo:
 .venv/bin/python -I research/puente_gdl_cdl_checks.py
 ```
 
-Salida (semilla fija, 2026-12-07; tarda $\approx1$ s):
+Salida (semilla fija, 2026-12-07; tarda $\approx5$ s):
 
 ```
 P1.A  |L_G(phi* y) - phi* L_B(y)| = 0.0e+00
@@ -1038,6 +1185,11 @@ P4.1  hexágono->triángulo: sim(Δ_G)=True  |Δ_G c* - c* Δ_B| = 0.0e+00   |e^
 P4.1  aristas intra-clase: sim(Δ_G)=True  |Δ_G c* - c* Δ_B| = 4.4e-16   |e^(-tΔ_G) c* - c* e^(-tΔ_B)| = 2.2e-16
 P4.2  min entrada e^(-tΔ): 7.4e-05   |S e^(-tΔ) - e^(-tL) S| = 5.0e-16   max |1 - masa por nodo| = 8.9e-16
 P3.4  dirichlet p=[0.5 0.3 0.2], sigma=0.3:  m = [0.5 0.3 0.2]   Banerjee N(exp mean log x) = [0.524 0.295 0.181]   límite N(exp psi(alpha)) = [0.524 0.295 0.181]
+P5.1  max d_H^2/KL = 0.921   max sqrt(KL)/(osc/(2 sqrt2)) = 0.999998  (ambos <= 1)
+P5.2  max [cost(r∘s) - cost(r) - cost'(s)] = -3.0e-03 (<= 0)   min = -0.18   min [cost(r∘s) - cost(r)] = 3.2e-04 (>= 0)
+P5.3  |Fisher(u,u) - 4 |w'|^2| = 0.0e+00
+P5.4  identidad: 1.1e-16   homomorfismo f(flatten M) = xi_e(D f (M)): 4.2e-17
+P5.5  max F_modelo(Kv,Kv) / F_mu(v,v) = 0.999  (<= 1)
 ```
 
 **Qué muestra cada línea.**
@@ -1057,6 +1209,11 @@ P3.4  dirichlet p=[0.5 0.3 0.2], sigma=0.3:  m = [0.5 0.3 0.2]   Banerjee N(exp 
 | P3.5 | la diferencia entre centroides es $O(s^2)$ y el residuo tras restar $-\tfrac12T^\sharp$ es de orden superior |
 | P4.1 | el entrelazado en un hexágono que cubre un triángulo (rotaciones constantes por clase) y en un grafo con aristas internas (reflexiones como $Q_{b\to b}$) |
 | P4.2 | positividad, $Se^{-t\Delta}=e^{-tL}S$ y conservación de la masa por nodo para $t\in\{0.3,2,10\}$ |
+| P5.1 | 20 000 pares $(z,\delta)$ con $C$ entre 2 y 29: $d_H^2\le\mathrm{KL}$ y $\sqrt{\mathrm{KL}}\le\mathrm{osc}/(2\sqrt2)$; la segunda se alcanza casi exactamente |
+| P5.2 | 25 modelos $p_\theta=\mathrm{sm}(A\theta)$ con $r,s$ lineales y ínfimos por BFGS con 12 arranques: se cumplen las dos desigualdades, con holgura de hasta 0.18 |
+| P5.3 | Fisher del símplex en $p=w^2$ igual a 4 veces la métrica redonda |
+| P5.4 | la identidad softmax = $\xi_e$ de los expertos y la ley de homomorfismo desde $\mathcal D(\Theta)$ sobre una mezcla anidada |
+| P5.5 | 5000 mezclas de expertos al azar: el cociente entre la Fisher del modelo y la de los pesos nunca pasa de 1 |
 
 ---
 
@@ -1119,3 +1276,5 @@ La v1 pasó por tres revisores independientes: matemática adversarial, coherenc
 - Las referencias de $\beta$ (2 y 1, pendientes de varianza) en `resultados-fase7-real.md`, `consolidado-investigacion.md` y la auditoría, que concluía "sub-Poisson".
 - "1-WL = partición equitativa más fina" (es "más gruesa") en `consolidado-investigacion.md`, `teoremas-candidatos.md`, `interpretaciones.md` y la auditoría.
 - La síntesis de `REGISTRO.md`, desactualizada respecto de H6.6.
+
+**v2.1 (7-dic-2026).** Se agregó la §10, Direcciones futuras, con P5.1–P5.6 y los chequeos de P5.1–P5.5 en el Apéndice A. Las referencias pasaron a la §11.

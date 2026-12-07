@@ -229,3 +229,56 @@ Xd = rng.dirichlet(pD / sD ** 2, 200000)
 ban_pop = N(np.exp(digamma(pD / sD ** 2)))
 print(f"P3.4  dirichlet p={pD}, sigma={sD}:  m = {np.round(Xd.mean(0), 3)}   "
       f"Banerjee N(exp mean log x) = {np.round(N(np.exp(np.log(Xd).mean(0))), 3)}   límite N(exp psi(alpha)) = {np.round(ban_pop, 3)}")
+
+# =====================================================================================================
+# §10 Direcciones futuras: P5.1–P5.5
+# =====================================================================================================
+from scipy.optimize import minimize
+sm = lambda z: N(np.exp(z - z.max()))
+
+# ---------- P5.1  softmax es Lipschitz en Hellinger: d_H <= sqrt(KL) <= osc(delta)/(2 sqrt2) ----------
+r1 = r2 = 0.0
+for _ in range(20000):
+    C = int(rng.integers(2, 30)); z = rng.normal(size=C) * rng.choice([0.3, 1, 3]); dl = rng.normal(size=C) * rng.choice([0.01, 0.3, 2])
+    p, q = sm(z), sm(z + dl)
+    r1 = max(r1, dH(p, q) ** 2 / KL(p, q)); r2 = max(r2, np.sqrt(KL(p, q)) / ((dl.max() - dl.min()) / (2 * np.sqrt(2))))
+print(f"P5.1  max d_H^2/KL = {r1:.3f}   max sqrt(KL)/(osc/(2 sqrt2)) = {r2:.6f}  (ambos <= 1)")
+
+# ---------- P5.2  costo métrico: cost(r) <= cost(r∘s) <= cost(r) + cost_{theta'*}(s)  (modelo softmax lineal) ----------
+def best(target, R, starts=12):
+    f = lambda t: dH(target, sm(A5 @ (R @ t))) ** 2
+    res = [minimize(f, rng.normal(size=R.shape[1]) * 2, method="BFGS") for _ in range(starts)]
+    b = min(res, key=lambda r_: r_.fun)
+    return np.sqrt(max(b.fun, 0.0)), b.x
+slack_max, slack_min, mono_min = -np.inf, np.inf, np.inf
+for _ in range(25):
+    A5 = rng.normal(size=(6, 5)); R = rng.normal(size=(5, 3)); S5 = rng.normal(size=(3, 2))
+    p_th = sm(A5 @ (rng.normal(size=5) * 1.5))
+    c_r, t_star = best(p_th, R)
+    c_s, _ = best(sm(A5 @ (R @ t_star)), R @ S5)
+    c_rs, _ = best(p_th, R @ S5)
+    slack_max = max(slack_max, c_rs - c_r - c_s); slack_min = min(slack_min, c_rs - c_r - c_s); mono_min = min(mono_min, c_rs - c_r)
+print(f"P5.2  max [cost(r∘s) - cost(r) - cost'(s)] = {slack_max:.1e} (<= 0)   min = {slack_min:.2f}   min [cost(r∘s) - cost(r)] = {mono_min:.1e} (>= 0)")
+
+# ---------- P5.3  Fisher del símplex en p = w^2 es 4 x la métrica redonda de la esfera ----------
+w5 = N(rng.random(7)) ** 0.5; w5 /= np.linalg.norm(w5); wd = rng.normal(size=7); wd -= (wd @ w5) * w5     # tangente a la esfera
+u5 = 2 * w5 * wd
+print(f"P5.3  |Fisher(u,u) - 4 |w'|^2| = {abs(np.sum(u5 ** 2 / w5 ** 2) - 4 * wd @ wd):.1e}")
+
+# ---------- P5.4  softmax(sum mu_i g_i) = xi_e(sum mu_i delta_{softmax g_i}), y es homomorfismo desde el álgebra libre ----------
+mu5 = N(rng.random(8)); G5 = rng.normal(size=(8, 10)) * 2
+e1 = np.abs(sm(mu5 @ G5) - pmean([sm(g) for g in G5], mu5, 0)).max()
+fx = lambda m_, Gs: sm(m_ @ Gs)                                     # f_x sobre D(Theta), con Theta = filas de G5
+outer = N(rng.random(3)); inner = [N(rng.random(8) * (rng.random(8) < 0.6) + 1e-12) for _ in range(3)]
+flat = sum(o * i_ for o, i_ in zip(outer, inner))                   # multiplicación de D (aplanar la mezcla anidada)
+e2 = np.abs(fx(flat, G5) - pmean([fx(i_, G5) for i_ in inner], outer, 0)).max()
+print(f"P5.4  identidad: {e1:.1e}   homomorfismo f(flatten M) = xi_e(D f (M)): {e2:.1e}")
+
+# ---------- P5.5  mezcla de expertos p = K mu: la Fisher del modelo está dominada por la Fisher-Rao de mu (DPI) ----------
+worst5 = 0.0
+for _ in range(5000):
+    k5, C5 = int(rng.integers(2, 9)), int(rng.integers(2, 12))
+    Kx = rng.dirichlet(np.ones(C5) * rng.choice([0.2, 1, 5]), k5).T     # columnas = expertos (distribuciones sobre C5)
+    m5 = rng.dirichlet(np.ones(k5)); v5 = rng.normal(size=k5); v5 -= v5.mean()
+    worst5 = max(worst5, np.sum((Kx @ v5) ** 2 / (Kx @ m5)) / np.sum(v5 ** 2 / m5))
+print(f"P5.5  max F_modelo(Kv,Kv) / F_mu(v,v) = {worst5:.3f}  (<= 1)")
