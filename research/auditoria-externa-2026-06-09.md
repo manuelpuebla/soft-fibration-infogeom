@@ -61,7 +61,7 @@
 | H7.6c signo afina | Eco 307→405 ; Bsub 209→299 | exacto | ✓ |
 | **H7.8b β atención** | distil 0.77 / bert 0.76 / gpt2 0.62 | **0.77 / 0.76 / 0.62** (re-run, ±0.15) | ✓ (pero §1b-3) |
 | H7.8b β consistente 6 capas | sí | capas 0.70–0.88, todas > umbral (re-run) | ✓ |
-| **H7.8e kNN crudo (72 clases)** | L2 .053 / KL .014 / FR .245 / Hell .245 | **.053 / .014 / .245 / .245** (re-run) | ✓ (FR=Hell forzado, §1b-4) |
+| **H7.8e kNN crudo (72 clases)** | L2 .053 / KL .014 / FR .245 / Hell .245 | **.053 / .014 / .245 / .245** (re-run) | ✓ (FR=Hell forzado, §1b-4). **Corrección 8-dic-2026:** el re-run usó el mismo venv con el bug de NumPy 1.26.4 + Python 3.14 y reprodujo el error; los valores correctos son L2 .195 / KL .232 / FR .245 / Hell .245 |
 | H7.8c ARI cabezas | 0.93 | 0.932 (re-run; es *estabilidad*, §1b-6) | ✓* |
 | H7.8d over-smoothing | 0.08→0.59 | 0.079→0.586 (re-run) | ✓ |
 | H7.8 pruning fibras vs azar | KL 3.25 vs 3.70, 10/15 | 3.246 vs 3.703±2.24, 10/15 (re-run) | ✓* underpowered |

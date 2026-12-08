@@ -1,0 +1,32 @@
+Gradientes en fp64 (N=2, L=128, dk=16, dv=12, C=32); err = max|g_chunk - g_seq| / max|g_seq|
+
+escalar (Mamba-2/SSD)                peor=6.5e-16 pasa=True   q:4e-16 k:6e-16 v:7e-16 a:5e-16
+diagonal (GLA)                       peor=5.0e-16 pasa=True   q:5e-16 k:5e-16 v:4e-16 alpha:4e-16
+DeltaNet                             peor=9.4e-16 pasa=True   q:4e-16 k:4e-16 v:9e-16 beta:5e-16
+Gated DeltaNet                       peor=5.7e-16 pasa=True   q:5e-16 k:6e-16 v:6e-16 beta:4e-16 a:6e-16
+KDA (diag*Householder)               peor=8.1e-16 pasa=True   q:4e-16 k:4e-16 v:8e-16 beta:3e-16 alpha:6e-16
+DeltaProduct n_h=2                   peor=1.1e-15 pasa=True   q:7e-16 k:8e-16 k2:1e-15 v:8e-16 v2:7e-16 beta:1e-15 beta2:7e-16
+DPLR (RWKV-7)                        peor=9.0e-16 pasa=True   q:5e-16 k:5e-16 v:5e-16 alpha:5e-16 kappa:6e-16 aa:9e-16
+exp rango 1 (tipo EFLA)              peor=6.5e-16 pasa=True   q:6e-16 k:6e-16 v:6e-16 beta:5e-16
+rotacion+escalar (tipo Mamba-3)      peor=1.5e-15 pasa=True   q:2e-15 k:1e-15 v:1e-15 a:1e-15 theta:1e-15
+Gated DeltaProduct diag (nueva)      peor=8.4e-16 pasa=True   q:5e-16 k:6e-16 k2:6e-16 v:6e-16 v2:5e-16 beta:7e-16 beta2:4e-16 alpha:8e-16
+
+Todas pasan: True
+        2,93 real         2,60 user         0,29 sys
+           248250368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               18662  page reclaims
+                 122  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+                 580  involuntary context switches
+          8606087460  instructions retired
+          3377879006  cycles elapsed
+           179243712  peak memory footprint

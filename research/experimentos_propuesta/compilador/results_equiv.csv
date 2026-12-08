@@ -1,0 +1,568 @@
+familia,L,C,modo,estrategia,politica,ruta,kind,r,rw,err,err_seq,ratio,pasa,reglas
+escalar (Mamba-2/SSD),256,16,fp64,-,fold,chunk-DLR,scalar,0,1,5.918241365519908e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,32,fp64,-,fold,chunk-DLR,scalar,0,1,5.178461194829919e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,64,fp64,-,fold,chunk-DLR,scalar,0,1,8.877362048279861e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,16,fp32,-,fold,chunk-DLR,scalar,0,1,2.240198680562785e-07,1.7695454152114728e-07,1.265974109116078,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,32,fp32,-,fold,chunk-DLR,scalar,0,1,2.528187197201054e-07,1.7695454152114728e-07,1.4287212837082897,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,64,fp32,-,fold,chunk-DLR,scalar,0,1,3.0236694676915797e-07,1.7695454152114728e-07,1.7087266829657664,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,16,bf16e,-,fold,chunk-DLR,scalar,0,1,0.0036475247201345957,0.003611921020916555,1.0098572751208734,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,32,bf16e,-,fold,chunk-DLR,scalar,0,1,0.003671022877715076,0.003611921020916555,1.0163629980988684,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),256,64,bf16e,-,fold,chunk-DLR,scalar,0,1,0.0038123347023748468,0.003611921020916555,1.0554867286127523,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,16,fp64,-,fold,chunk-DLR,scalar,0,1,4.783183962148831e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,32,fp64,-,fold,chunk-DLR,scalar,0,1,4.783183962148831e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,64,fp64,-,fold,chunk-DLR,scalar,0,1,7.440508385564848e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,16,fp32,-,fold,chunk-DLR,scalar,0,1,2.0736710784319914e-07,1.2963736068591227e-07,1.5995937185547298,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,32,fp32,-,fold,chunk-DLR,scalar,0,1,2.3589991157678376e-07,1.2963736068591227e-07,1.819690792288855,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,64,fp32,-,fold,chunk-DLR,scalar,0,1,2.649227614359006e-07,1.2963736068591227e-07,2.0435679964031377,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,16,bf16e,-,fold,chunk-DLR,scalar,0,1,0.0029379240545511854,0.0029528879646104162,0.9949324491011615,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,32,bf16e,-,fold,chunk-DLR,scalar,0,1,0.0029593900670899405,0.0029528879646104162,1.0022019468931602,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),1024,64,bf16e,-,fold,chunk-DLR,scalar,0,1,0.002842592912320864,0.0029528879646104162,0.9626484128042074,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,16,fp64,-,fold,chunk-DLR,scalar,0,1,4.8586284929127055e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,32,fp64,-,fold,chunk-DLR,scalar,0,1,7.287942739369059e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,64,fp64,-,fold,chunk-DLR,scalar,0,1,8.502599862597234e-16,0.0,nan,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,16,fp32,-,fold,chunk-DLR,scalar,0,1,2.732584777937046e-07,1.8005209261487084e-07,1.5176634374264175,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,32,fp32,-,fold,chunk-DLR,scalar,0,1,2.7053106421805124e-07,1.8005209261487084e-07,1.5025155236418928,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,64,fp32,-,fold,chunk-DLR,scalar,0,1,4.009538797210127e-07,1.8005209261487084e-07,2.226877088169411,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,16,bf16e,-,fold,chunk-DLR,scalar,0,1,0.004330491767966487,0.0038062790858077954,1.137723133364888,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,32,bf16e,-,fold,chunk-DLR,scalar,0,1,0.004461843846029907,0.0038062790858077954,1.1722324468183296,True,L-dec:scalar R1
+escalar (Mamba-2/SSD),2048,64,bf16e,-,fold,chunk-DLR,scalar,0,1,0.004469277946513576,0.0038062790858077954,1.1741855617413492,True,L-dec:scalar R1
+diagonal (GLA),256,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.766502558066314e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,6.12690896794546e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.766502558066314e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,6.487315377824604e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.946705763005887e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,6.847721787703749e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),256,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,3.0877612538192807e-07,1.9767528860993986e-07,1.5620370535601769,True,L-dec:diagonal R2
+diagonal (GLA),256,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,3.0877612538192807e-07,1.9767528860993986e-07,1.5620370535601769,True,L-dec:diagonal R2
+diagonal (GLA),256,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.3541701282098085e-07,1.9767528860993986e-07,1.190927882166973,True,L-dec:diagonal R2
+diagonal (GLA),256,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.3541701282098085e-07,1.9767528860993986e-07,1.190927882166973,True,L-dec:diagonal R2
+diagonal (GLA),256,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.404560602331142e-07,1.9767528860993986e-07,1.2164194215878492,True,L-dec:diagonal R2
+diagonal (GLA),256,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.404560602331142e-07,1.9767528860993986e-07,1.2164194215878492,True,L-dec:diagonal R2
+diagonal (GLA),256,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.003762069746273945,0.0035081543319684214,1.0723786328302871,True,L-dec:diagonal R2
+diagonal (GLA),256,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0038758428764358727,0.0035081543319684214,1.1048096832903989,True,L-dec:diagonal R2
+diagonal (GLA),256,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.0037434945413495485,0.0035081543319684214,1.0670837674490443,True,L-dec:diagonal R2
+diagonal (GLA),256,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004023239066456674,0.0035081543319684214,1.1468249927873724,True,L-dec:diagonal R2
+diagonal (GLA),256,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.003917031297902916,0.0035081543319684214,1.1165504499641197,True,L-dec:diagonal R2
+diagonal (GLA),256,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.00404274303162729,0.0035081543319684214,1.152384601437677,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.429103218231521e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,5.17057449355383e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.17057449355383e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,4.912045768876138e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.17057449355383e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,5.17057449355383e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.053812612173113e-07,1.3892017308301126e-07,1.4784120740663522,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.0337870412747028e-07,1.3892017308301126e-07,1.463996909980396,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.053812612173113e-07,1.3892017308301126e-07,1.4784120740663522,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,1.838622557079746e-07,1.3892017308301126e-07,1.3235101254740618,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.053812612173113e-07,1.3892017308301126e-07,1.4784120740663522,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.1738981779098064e-07,1.3892017308301126e-07,1.56485421063419,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.0026999476144751746,0.0029322674392551575,0.9207712701543364,True,L-dec:diagonal R2
+diagonal (GLA),1024,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0031278742456030953,0.0029322674392551575,1.0667083785500906,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.0036692005575014726,0.0029322674392551575,1.2513185217626357,True,L-dec:diagonal R2
+diagonal (GLA),1024,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.00330533649689124,0.0029322674392551575,1.1272288648169309,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.0029070153911337792,0.0029322674392551575,0.9913882179424286,True,L-dec:diagonal R2
+diagonal (GLA),1024,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0033137367086486375,0.0029322674392551575,1.1300936143431648,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,4.724662791669653e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,4.724662791669653e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.905828489587067e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,4.724662791669653e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,5.905828489587067e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,5.905828489587067e-16,0.0,nan,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.598071698755516e-07,1.3647150274839122e-07,1.9037466770960305,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.2414317398023384e-07,1.3647150274839122e-07,1.642417423903366,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.598071698755516e-07,1.3647150274839122e-07,1.9037466770960305,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.3142047581323823e-07,1.3647150274839122e-07,1.6957421231002479,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,3.2322052042195543e-07,1.3647150274839122e-07,2.368410356100997,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.6334358901103395e-07,1.3647150274839122e-07,1.9296599195258612,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004225334204906174,0.0037921178446838266,1.1142412704366966,True,L-dec:diagonal R2
+diagonal (GLA),2048,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004023736891871662,0.0037921178446838266,1.061079074194,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004219468469980631,0.0037921178446838266,1.1126944474829303,True,L-dec:diagonal R2
+diagonal (GLA),2048,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004147646578839335,0.0037921178446838266,1.093754663941661,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.003687906879049451,0.0037921178446838266,0.9725190592954623,True,L-dec:diagonal R2
+diagonal (GLA),2048,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004099452432424068,0.0037921178446838266,1.081045632105314,True,L-dec:diagonal R2
+DeltaNet,256,16,fp64,-,fold,chunk-DLR,identity,1,1,2.8144421971080616e-15,2.4033438986540753e-15,1.1710526315789473,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,32,fp64,-,fold,chunk-DLR,identity,1,1,2.6563274669334515e-15,2.4033438986540753e-15,1.1052631578947367,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,64,fp64,-,fold,chunk-DLR,identity,1,1,2.4402373356948177e-15,2.4033438986540753e-15,1.0153508771929824,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,16,fp32,-,fold,chunk-DLR,identity,1,1,4.237212144750766e-07,3.1621448536637146e-07,1.3399804059707954,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,32,fp32,-,fold,chunk-DLR,identity,1,1,3.375256256862557e-07,3.1621448536637146e-07,1.0673945733232075,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,64,fp32,-,fold,chunk-DLR,identity,1,1,4.0131886102987347e-07,3.1621448536637146e-07,1.2691349688326221,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.004003676434842452,0.004065053479628468,0.9849012946339822,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.0039791632972798864,0.004065053479628468,0.9788710818248739,True,L-dec:identity L-lift R3 R9
+DeltaNet,256,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.004048360367641814,0.004065053479628468,0.9958935074113269,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,16,fp64,-,fold,chunk-DLR,identity,1,1,3.05257407731135e-15,2.8250530280707526e-15,1.080536912751678,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,32,fp64,-,fold,chunk-DLR,identity,1,1,2.834533071789111e-15,2.8250530280707526e-15,1.0033557046979866,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,64,fp64,-,fold,chunk-DLR,identity,1,1,3.118934383339858e-15,2.8250530280707526e-15,1.104026845637584,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,16,fp32,-,fold,chunk-DLR,identity,1,1,3.398372857875887e-07,4.0261935158981246e-07,0.8440659507440021,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,32,fp32,-,fold,chunk-DLR,identity,1,1,3.132076657438231e-07,4.0261935158981246e-07,0.7779250165375017,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,64,fp32,-,fold,chunk-DLR,identity,1,1,4.739074226424993e-07,4.0261935158981246e-07,1.1770607169555898,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.003662220443093958,0.004099465882763957,0.8933408760618353,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.004129605487586013,0.004099465882763957,1.007352080901265,True,L-dec:identity L-lift R3 R9
+DeltaNet,1024,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.004077471149088282,0.004099465882763957,0.994634731863936,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,16,fp64,-,fold,chunk-DLR,identity,1,1,2.706883898064176e-15,2.7748489483186013e-15,0.9755067567567567,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,32,fp64,-,fold,chunk-DLR,identity,1,1,2.8873428246017877e-15,2.7748489483186013e-15,1.0405405405405406,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,64,fp64,-,fold,chunk-DLR,identity,1,1,2.906091803982319e-15,2.7748489483186013e-15,1.0472972972972974,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,16,fp32,-,fold,chunk-DLR,identity,1,1,3.05590032500545e-07,4.392278425550219e-07,0.6957437641541676,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,32,fp32,-,fold,chunk-DLR,identity,1,1,3.3952710170219644e-07,4.392278425550219e-07,0.7730090600066275,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,64,fp32,-,fold,chunk-DLR,identity,1,1,4.069125492328763e-07,4.392278425550219e-07,0.9264270381081375,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.004136490276924907,0.003922699470233403,1.0545009395478322,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.004454429423484705,0.003922699470233403,1.135552049624557,True,L-dec:identity L-lift R3 R9
+DeltaNet,2048,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.004277261393227683,0.003922699470233403,1.0903872258593348,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,16,fp64,-,fold,chunk-DLR,identity,1,1,3.4125515264688826e-15,3.082304604552539e-15,1.1071428571428572,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,32,fp64,-,fold,chunk-DLR,identity,1,1,3.4125515264688826e-15,3.082304604552539e-15,1.1071428571428572,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,64,fp64,-,fold,chunk-DLR,identity,1,1,3.632716141079778e-15,3.082304604552539e-15,1.1785714285714286,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,16,fp32,-,fold,chunk-DLR,identity,1,1,3.797376683919269e-07,3.776612994066448e-07,1.0054979660043122,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,32,fp32,-,fold,chunk-DLR,identity,1,1,4.0806098874060935e-07,3.776612994066448e-07,1.0804945843848084,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,64,fp32,-,fold,chunk-DLR,identity,1,1,5.682844575596633e-07,3.776612994066448e-07,1.504746338723381,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.006003937526847247,0.0057477779384665145,1.0445667162376624,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.005687200995168973,0.0057477779384665145,0.9894608066028203,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",256,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.0066083504126217335,0.0057477779384665145,1.1497226377511753,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,16,fp64,-,fold,chunk-DLR,identity,1,1,2.981371707534025e-15,3.0820937246804447e-15,0.9673202614379085,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,32,fp64,-,fold,chunk-DLR,identity,1,1,2.961227304104741e-15,3.0820937246804447e-15,0.9607843137254902,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,64,fp64,-,fold,chunk-DLR,identity,1,1,3.0820937246804447e-15,3.0820937246804447e-15,1.0,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,16,fp32,-,fold,chunk-DLR,identity,1,1,3.4020809706249523e-07,3.6597707090265354e-07,0.9295885565273224,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,32,fp32,-,fold,chunk-DLR,identity,1,1,3.874516437373029e-07,3.6597707090265354e-07,1.058677372278225,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,64,fp32,-,fold,chunk-DLR,identity,1,1,4.884569838601942e-07,3.6597707090265354e-07,1.3346655369841987,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.005383451841670419,0.004362458667085357,1.234040767489313,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.005547613217687834,0.004362458667085357,1.2716712388691356,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",1024,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.006425860741565575,0.004362458667085357,1.4729906302719922,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,16,fp64,-,fold,chunk-DLR,identity,1,1,2.52110125159545e-15,2.443528905392513e-15,1.0317460317460319,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,32,fp64,-,fold,chunk-DLR,identity,1,1,2.443528905392513e-15,2.443528905392513e-15,1.0,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,64,fp64,-,fold,chunk-DLR,identity,1,1,2.5598874246969184e-15,2.443528905392513e-15,1.0476190476190477,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,16,fp32,-,fold,chunk-DLR,identity,1,1,4.414066440118002e-07,3.6187835547073827e-07,1.2197652535410968,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,32,fp32,-,fold,chunk-DLR,identity,1,1,4.570655033922882e-07,3.6187835547073827e-07,1.2630363117399732,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,64,fp32,-,fold,chunk-DLR,identity,1,1,5.18640113054393e-07,3.6187835547073827e-07,1.4331890957659958,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.005593252162360617,0.004261503898558898,1.312506639792603,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.005854257912557613,0.004261503898558898,1.3737539732246478,True,L-dec:identity L-lift R3 R9
+"DeltaNet beta en (0,2) (autovalores negativos)",2048,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.005939179433238713,0.004261503898558898,1.3936815674971341,True,L-dec:identity L-lift R3 R9
+Gated DeltaNet,256,16,fp64,-,fold,chunk-DLR,scalar,1,1,8.690158603074956e-16,7.603888777690587e-16,1.1428571428571428,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,32,fp64,-,fold,chunk-DLR,scalar,1,1,9.776428428459326e-16,7.603888777690587e-16,1.2857142857142858,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,64,fp64,-,fold,chunk-DLR,scalar,1,1,1.0862698253843695e-15,7.603888777690587e-16,1.4285714285714286,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,16,fp32,-,fold,chunk-DLR,scalar,1,1,2.0318955136301836e-07,1.3640960143403636e-07,1.4895546151219774,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,32,fp32,-,fold,chunk-DLR,scalar,1,1,2.3234888495462772e-07,1.3640960143403636e-07,1.703317673477587,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,64,fp32,-,fold,chunk-DLR,scalar,1,1,3.435012020557773e-07,1.3640960143403636e-07,2.5181600007964566,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,16,bf16e,-,fold,chunk-DLR,scalar,1,1,0.003720497855857341,0.0033728048953120646,1.103087184505852,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,32,bf16e,-,fold,chunk-DLR,scalar,1,1,0.004582429989622898,0.0033728048953120646,1.3586406957580375,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,256,64,bf16e,-,fold,chunk-DLR,scalar,1,1,0.004586337340324174,0.0033728048953120646,1.3597991827807248,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,16,fp64,-,fold,chunk-DLR,scalar,1,1,6.997486315751601e-16,4.898240421026121e-16,1.4285714285714284,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,32,fp64,-,fold,chunk-DLR,scalar,1,1,7.463985403468374e-16,4.898240421026121e-16,1.5238095238095237,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,64,fp64,-,fold,chunk-DLR,scalar,1,1,9.329981754335468e-16,4.898240421026121e-16,1.9047619047619047,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,16,fp32,-,fold,chunk-DLR,scalar,1,1,2.4474149977377655e-07,1.5588556830768106e-07,1.5700074255155871,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,32,fp32,-,fold,chunk-DLR,scalar,1,1,2.4419555915691525e-07,1.5588556830768106e-07,1.5665052371938066,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,64,fp32,-,fold,chunk-DLR,scalar,1,1,3.265659960128108e-07,1.5588556830768106e-07,2.0949084611106987,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,16,bf16e,-,fold,chunk-DLR,scalar,1,1,0.00311682337942927,0.003100645278543622,1.005217656143255,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,32,bf16e,-,fold,chunk-DLR,scalar,1,1,0.0032177989844542148,0.003100645278543622,1.0377836532031874,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,1024,64,bf16e,-,fold,chunk-DLR,scalar,1,1,0.0032598745492867197,0.003100645278543622,1.0513535914104588,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,16,fp64,-,fold,chunk-DLR,scalar,1,1,6.72416189589218e-16,6.72416189589218e-16,1.0,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,32,fp64,-,fold,chunk-DLR,scalar,1,1,7.684756452448206e-16,6.72416189589218e-16,1.1428571428571428,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,64,fp64,-,fold,chunk-DLR,scalar,1,1,8.645351009004231e-16,6.72416189589218e-16,1.2857142857142856,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,16,fp32,-,fold,chunk-DLR,scalar,1,1,2.5904388353076315e-07,1.806639747272847e-07,1.4338435978827226,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,32,fp32,-,fold,chunk-DLR,scalar,1,1,3.1030589427248283e-07,1.806639747272847e-07,1.7175858924884986,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,64,fp32,-,fold,chunk-DLR,scalar,1,1,5.093500812062e-07,1.806639747272847e-07,2.819322900290844,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,16,bf16e,-,fold,chunk-DLR,scalar,1,1,0.004844434692611606,0.0032012690977309133,1.5132856828703911,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,32,bf16e,-,fold,chunk-DLR,scalar,1,1,0.004944174026920473,0.0032012690977309133,1.544441868515504,True,L-dec:scalar L-lift R1 R3 R4 R9
+Gated DeltaNet,2048,64,bf16e,-,fold,chunk-DLR,scalar,1,1,0.004956860622701228,0.0032012690977309133,1.548404858002938,True,L-dec:scalar L-lift R1 R3 R4 R9
+KDA (diag*Householder),256,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,5.836395182502031e-16,6.114318762621176e-16,0.9545454545454545,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,6.39224234274032e-16,6.114318762621176e-16,1.0454545454545454,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.893554563812619e-16,6.114318762621176e-16,1.4545454545454544,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.503936663216898e-16,6.114318762621176e-16,1.2272727272727273,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.719852326238154e-16,6.114318762621176e-16,1.4261363636363635,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,8.893554563812619e-16,6.114318762621176e-16,1.4545454545454544,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.971767948293582e-07,1.362205102817176e-07,2.181586269312653,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.971767948293582e-07,1.362205102817176e-07,2.181586269312653,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.6608381993737065e-07,1.362205102817176e-07,1.9533315459403489,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.548523476491513e-07,1.362205102817176e-07,1.8708808763239193,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,3.568604291993062e-07,1.362205102817176e-07,2.619726122456033,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,3.568604291993062e-07,1.362205102817176e-07,2.619726122456033,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0031242155777789398,0.003269215521457737,0.9556468691870942,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.003966392190044965,0.003269215521457737,1.2132550344298985,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003919068418106643,0.003269215521457737,1.198779460204917,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004061528997450788,0.003269215521457737,1.2423558406573818,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003964248929324694,0.003269215521457737,1.2125994457401337,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),256,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004046429037955191,0.003269215521457737,1.2377370079752026,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,7.386035143731885e-16,5.539526357798913e-16,1.3333333333333335,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.386035143731885e-16,5.539526357798913e-16,1.3333333333333335,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,6.693594349007021e-16,5.539526357798913e-16,1.2083333333333335,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,6.57818754988621e-16,5.539526357798913e-16,1.1875,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,7.386035143731885e-16,5.539526357798913e-16,1.3333333333333335,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,9.232543929664856e-16,5.539526357798913e-16,1.6666666666666667,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.6705461551957383e-07,1.3059081850168272e-07,2.04497236929511,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.0919937015566609e-07,1.3059081850168272e-07,1.60194547025502,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.3783063344002777e-07,1.3059081850168272e-07,1.8211895458558842,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.6819502497761783e-07,1.3059081850168272e-07,2.053705061770189,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,3.3333817905395897e-07,1.3059081850168272e-07,2.5525391668301993,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.868557289309898e-07,1.3059081850168272e-07,2.1965995176551676,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0033563433619913188,0.0031746235044838532,1.057241388546013,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0032136022770837803,0.0031746235044838532,1.012278234740237,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003684723739642543,0.0031746235044838532,1.16068054509085,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.003011004056326352,0.0031746235044838532,0.9484602038867272,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0033416849833539015,0.0031746235044838532,1.0526240288443935,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),1024,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0030114749413329136,0.0031746235044838532,0.9486085317139158,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,7.432506262695304e-16,5.839826349260597e-16,1.2727272727272725,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.432506262695304e-16,5.839826349260597e-16,1.2727272727272725,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,6.901612958217068e-16,5.839826349260597e-16,1.1818181818181817,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.432506262695304e-16,5.839826349260597e-16,1.2727272727272725,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.627016197771336e-16,5.839826349260597e-16,1.4772727272727273,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,9.191090333779462e-16,5.839826349260597e-16,1.5738636363636365,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.6057161521290453e-07,1.8238907081957658e-07,1.428658055233298,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.6331105641143187e-07,1.8238907081957658e-07,1.4436778214189443,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.601555211086214e-07,1.8238907081957658e-07,1.4263767008603996,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.7538609699503894e-07,1.8238907081957658e-07,1.509882668723375,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,3.651668102731309e-07,1.8238907081957658e-07,2.002130986424961,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,3.6103336844168495e-07,1.8238907081957658e-07,1.979468214950376,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.004232841935445042,0.004398356275734285,0.9623690465453231,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0060202977602468845,0.004398356275734285,1.3687608240061961,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.004529816519366575,0.004398356275734285,1.0298884936533121,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.006318144885561555,0.004398356275734285,1.4364786500854276,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0051717878960606456,0.004398356275734285,1.1758456050032553,True,L-dec:diagonal L-lift R2 R3 R4 R9
+KDA (diag*Householder),2048,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.006319227966017245,0.004398356275734285,1.4367248967257158,True,L-dec:diagonal L-lift R2 R3 R4 R9
+DeltaProduct n_h=2,256,16,fp64,-,fold,chunk-DLR,identity,2,2,2.914733737587022e-15,2.752804085498854e-15,1.0588235294117647,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,16,fp64,-,expand,chunk-DLR,identity,1,1,3.0766633896751896e-15,2.752804085498854e-15,1.1176470588235294,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,32,fp64,-,fold,chunk-DLR,identity,2,2,2.995698563631106e-15,2.752804085498854e-15,1.088235294117647,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,32,fp64,-,expand,chunk-DLR,identity,1,1,3.2385930417633576e-15,2.752804085498854e-15,1.1764705882352942,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,64,fp64,-,fold,chunk-DLR,identity,2,2,3.0361809766531477e-15,2.752804085498854e-15,1.102941176470588,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,64,fp64,-,expand,chunk-DLR,identity,1,1,2.914733737587022e-15,2.752804085498854e-15,1.0588235294117647,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,16,fp32,-,fold,chunk-DLR,identity,2,2,2.943373499991236e-07,3.546241301690045e-07,0.8299980880005265,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,16,fp32,-,expand,chunk-DLR,identity,1,1,2.9690994953778853e-07,3.546241301690045e-07,0.8372525281804402,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,32,fp32,-,fold,chunk-DLR,identity,2,2,3.2641162380730285e-07,3.546241301690045e-07,0.9204439180485087,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,32,fp32,-,expand,chunk-DLR,identity,1,1,3.523321527337701e-07,3.546241301690045e-07,0.9935368824616021,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,64,fp32,-,fold,chunk-DLR,identity,2,2,5.262406478310218e-07,3.546241301690045e-07,1.483939199456702,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,64,fp32,-,expand,chunk-DLR,identity,1,1,5.13463133853577e-07,3.546241301690045e-07,1.4479080529823902,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,16,bf16e,-,fold,chunk-DLR,identity,2,2,0.004368807455545609,0.004150574872428216,1.0525788811971772,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,16,bf16e,-,expand,chunk-DLR,identity,1,1,0.00389920586100232,0.004150574872428216,0.9394375431953508,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,32,bf16e,-,fold,chunk-DLR,identity,2,2,0.0041345883837284525,0.004150574872428216,0.996148367589762,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,32,bf16e,-,expand,chunk-DLR,identity,1,1,0.004255429625111674,0.004150574872428216,1.0252627059880297,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,256,64,bf16e,-,fold,chunk-DLR,identity,2,2,0.004200961304040628,0.004150574872428216,1.0121396271989027,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,256,64,bf16e,-,expand,chunk-DLR,identity,1,1,0.005071397160504685,0.004150574872428216,1.2218541566840255,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,16,fp64,-,fold,chunk-DLR,identity,2,2,3.549969906566191e-15,4.014846918140335e-15,0.8842105263157894,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,16,fp64,-,expand,chunk-DLR,identity,1,1,3.4654468135527105e-15,4.014846918140335e-15,0.8631578947368421,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,32,fp64,-,fold,chunk-DLR,identity,2,2,3.592231453072931e-15,4.014846918140335e-15,0.894736842105263,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,32,fp64,-,expand,chunk-DLR,identity,1,1,3.2541390810190085e-15,4.014846918140335e-15,0.8105263157894737,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,64,fp64,-,fold,chunk-DLR,identity,2,2,3.803539185606634e-15,4.014846918140335e-15,0.9473684210526316,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,64,fp64,-,expand,chunk-DLR,identity,1,1,3.592231453072931e-15,4.014846918140335e-15,0.894736842105263,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,16,fp32,-,fold,chunk-DLR,identity,2,2,4.840471347576559e-07,4.559397940488855e-07,1.0616470443590118,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,16,fp32,-,expand,chunk-DLR,identity,1,1,4.83295107442187e-07,4.559397940488855e-07,1.0599976438783243,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,32,fp32,-,fold,chunk-DLR,identity,2,2,4.83295107442187e-07,4.559397940488855e-07,1.0599976438783243,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,32,fp32,-,expand,chunk-DLR,identity,1,1,4.938993138350313e-07,4.559397940488855e-07,1.0832555532147208,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,64,fp32,-,fold,chunk-DLR,identity,2,2,7.555053229211553e-07,4.559397940488855e-07,1.6570286971708168,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,64,fp32,-,expand,chunk-DLR,identity,1,1,6.357025376912793e-07,4.559397940488855e-07,1.3942685985929093,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,16,bf16e,-,fold,chunk-DLR,identity,2,2,0.005445739408398261,0.003980016982071643,1.3682703950583883,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,16,bf16e,-,expand,chunk-DLR,identity,1,1,0.004679439816008946,0.003980016982071643,1.1757336305568338,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,32,bf16e,-,fold,chunk-DLR,identity,2,2,0.005073571823157307,0.003980016982071643,1.2747613505197801,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,32,bf16e,-,expand,chunk-DLR,identity,1,1,0.005080858184115865,0.003980016982071643,1.2765920866677363,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,1024,64,bf16e,-,fold,chunk-DLR,identity,2,2,0.00480147236900517,0.003980016982071643,1.2063949452059752,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,1024,64,bf16e,-,expand,chunk-DLR,identity,1,1,0.005174662110133357,0.003980016982071643,1.3001608117360062,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,16,fp64,-,fold,chunk-DLR,identity,2,2,3.203716689890974e-15,3.2741280457127537e-15,0.978494623655914,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,16,fp64,-,expand,chunk-DLR,identity,1,1,3.0980996561583046e-15,3.2741280457127537e-15,0.946236559139785,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,32,fp64,-,fold,chunk-DLR,identity,2,2,3.2389223678018637e-15,3.2741280457127537e-15,0.9892473118279569,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,32,fp64,-,expand,chunk-DLR,identity,1,1,3.2389223678018637e-15,3.2741280457127537e-15,0.9892473118279569,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,64,fp64,-,fold,chunk-DLR,identity,2,2,3.344539401534533e-15,3.2741280457127537e-15,1.021505376344086,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,64,fp64,-,expand,chunk-DLR,identity,1,1,3.344539401534533e-15,3.2741280457127537e-15,1.021505376344086,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,16,fp32,-,fold,chunk-DLR,identity,2,2,4.5507184117447404e-07,4.155159807136607e-07,1.095196965452147,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,16,fp32,-,expand,chunk-DLR,identity,1,1,3.291007450233943e-07,4.155159807136607e-07,0.7920290922581468,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,32,fp32,-,fold,chunk-DLR,identity,2,2,3.5381883145605553e-07,4.155159807136607e-07,0.8515167836586248,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,32,fp32,-,expand,chunk-DLR,identity,1,1,4.1928565092595766e-07,4.155159807136607e-07,1.0090722628906412,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,64,fp32,-,fold,chunk-DLR,identity,2,2,5.662280789195936e-07,4.155159807136607e-07,1.3627107143919723,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,64,fp32,-,expand,chunk-DLR,identity,1,1,6.287035607701342e-07,4.155159807136607e-07,1.5130671019928468,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,16,bf16e,-,fold,chunk-DLR,identity,2,2,0.004000586995220169,0.0035784995856493517,1.1179509454922085,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,16,bf16e,-,expand,chunk-DLR,identity,1,1,0.00397171676673465,0.0035784995856493517,1.1098832546082147,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,32,bf16e,-,fold,chunk-DLR,identity,2,2,0.004247492161774558,0.0035784995856493517,1.186947786387353,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,32,bf16e,-,expand,chunk-DLR,identity,1,1,0.004209408046172063,0.0035784995856493517,1.1763053048972834,True,L-dec:identity L-lift R3 R9 expand
+DeltaProduct n_h=2,2048,64,bf16e,-,fold,chunk-DLR,identity,2,2,0.004712032777107187,0.0035784995856493517,1.3167621413185508,True,L-dec:identity L-lift R3 R4 R5
+DeltaProduct n_h=2,2048,64,bf16e,-,expand,chunk-DLR,identity,1,1,0.004251572458913957,0.0035784995856493517,1.1880880120718162,True,L-dec:identity L-lift R3 R9 expand
+DPLR (RWKV-7),256,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.037809525657793e-16,8.037809525657793e-16,1.0,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,8.037809525657793e-16,8.037809525657793e-16,1.0,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.768519482535774e-16,8.037809525657793e-16,1.0909090909090908,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,8.768519482535774e-16,8.037809525657793e-16,1.0909090909090908,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,9.133874460974764e-16,8.037809525657793e-16,1.1363636363636362,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,9.133874460974764e-16,8.037809525657793e-16,1.1363636363636362,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.3804509857833167e-07,1.488590534877379e-07,1.5991308086473919,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.376399154499121e-07,1.488590534877379e-07,1.596408883988285,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.0679106591137694e-07,1.488590534877379e-07,1.3891735911676417,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.0429800198659327e-07,1.488590534877379e-07,1.3724257759265015,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.2911688345771416e-07,1.488590534877379e-07,1.5391531659617022,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.2475564714498056e-07,1.488590534877379e-07,1.509855409388953,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003859366281495347,0.003864844550948682,0.9985825382156728,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.003977897314228288,0.003864844550948682,1.0292515680227954,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003756506028820536,0.003864844550948682,0.9719682070779398,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004019607655616554,0.003864844550948682,1.0400438109806727,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0039025569346661975,0.003864844550948682,1.0097578009206756,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),256,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004021059154224093,0.003864844550948682,1.040419375531434,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,5.818102788799283e-16,4.760265918108504e-16,1.2222222222222223,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,5.289184353453893e-16,4.760265918108504e-16,1.1111111111111112,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,5.553643571126588e-16,4.760265918108504e-16,1.1666666666666665,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,5.983389799844716e-16,4.760265918108504e-16,1.2569444444444442,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,6.611480441817366e-16,4.760265918108504e-16,1.3888888888888888,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,6.347021224144672e-16,4.760265918108504e-16,1.3333333333333333,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.086209328648594e-07,1.2693176053446325e-07,1.6435676302481972,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.4660948025771706e-07,1.2693176053446325e-07,1.9428508611188773,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.086209328648594e-07,1.2693176053446325e-07,1.6435676302481972,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.1821338798196786e-07,1.2693176053446325e-07,1.7191393790108247,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.219836618731139e-07,1.2693176053446325e-07,1.7488425350631067,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.1968781799061842e-07,1.2693176053446325e-07,1.7307553055720122,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0029400068286299496,0.0031757957851829104,0.9257543707145576,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.003494985385258778,0.0031757957851829104,1.10050696633741,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0037386738066858575,0.0031757957851829104,1.1772399926119708,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0034783594732313264,0.0031757957851829104,1.0952717707668944,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0031345037060559054,0.0031757957851829104,0.9869978796118886,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),1024,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0035028085086807464,0.0031757957851829104,1.1029703247997105,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,fp64,factorized,fold,chunk-DLR,diagonal,1,1,7.181487814428702e-16,6.583030496559644e-16,1.090909090909091,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,6.583030496559644e-16,6.583030496559644e-16,1.0,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,fp64,factorized,fold,chunk-DLR,diagonal,1,1,7.181487814428702e-16,6.583030496559644e-16,1.090909090909091,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.181487814428702e-16,6.583030496559644e-16,1.090909090909091,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,fp64,factorized,fold,chunk-DLR,diagonal,1,1,8.378402450166819e-16,6.583030496559644e-16,1.2727272727272727,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,fp64,pairwise,fold,chunk-DLR,diagonal,1,1,7.77994513229776e-16,6.583030496559644e-16,1.1818181818181819,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.7613856695787057e-07,1.642793765470079e-07,1.680908296354866,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.722394533152656e-07,1.642793765470079e-07,1.6571736455145687,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,fp32,factorized,fold,chunk-DLR,diagonal,1,1,2.7613856695787057e-07,1.642793765470079e-07,1.680908296354866,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.3430387596631938e-07,1.642793765470079e-07,1.4262525271957935,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,fp32,factorized,fold,chunk-DLR,diagonal,1,1,3.403974321653576e-07,1.642793765470079e-07,2.07206430484568,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,fp32,pairwise,fold,chunk-DLR,diagonal,1,1,2.777470440424682e-07,1.642793765470079e-07,1.6906994041518777,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003956721871586847,0.0033167461225356836,1.19295288979245,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,16,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004230631608605911,0.0033167461225356836,1.2755367617258426,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.0036906829743174074,0.0033167461225356836,1.112742078521176,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,32,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.004376499232626906,0.0033167461225356836,1.3195158962848297,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,bf16e,factorized,fold,chunk-DLR,diagonal,1,1,0.003891659770564266,0.0033167461225356836,1.1733366458536945,True,L-dec:diagonal L-lift
+DPLR (RWKV-7),2048,64,bf16e,pairwise,fold,chunk-DLR,diagonal,1,1,0.0043352450411637,0.0033167461225356836,1.3070777445725523,True,L-dec:diagonal L-lift
+exp rango 1 (tipo EFLA),256,16,fp64,-,fold,chunk-DLR,identity,1,1,7.12896736508601e-15,6.866872976663731e-15,1.0381679389312977,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,32,fp64,-,fold,chunk-DLR,identity,1,1,7.076548487401555e-15,6.866872976663731e-15,1.0305343511450382,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,64,fp64,-,fold,chunk-DLR,identity,1,1,6.814454098979275e-15,6.866872976663731e-15,0.9923664122137404,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,16,fp32,-,fold,chunk-DLR,identity,1,1,2.718382559846671e-07,3.303884696718175e-07,0.822783725638762,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,32,fp32,-,fold,chunk-DLR,identity,1,1,2.566774706664376e-07,3.303884696718175e-07,0.776895970132981,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,64,fp32,-,fold,chunk-DLR,identity,1,1,3.6756758807143785e-07,3.303884696718175e-07,1.1125315251968424,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.0033934070917599514,0.0032139416734832393,1.0558396624796893,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.0038171183673294676,0.0032139416734832393,1.1876750592030847,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),256,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.003519181652724621,0.0032139416734832393,1.0949737146009142,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,16,fp64,-,fold,chunk-DLR,identity,1,1,7.656809082364001e-15,7.56672897551266e-15,1.0119047619047619,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,32,fp64,-,fold,chunk-DLR,identity,1,1,7.386568761809978e-15,7.56672897551266e-15,0.9761904761904764,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,64,fp64,-,fold,chunk-DLR,identity,1,1,7.386568761809978e-15,7.56672897551266e-15,0.9761904761904764,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,16,fp32,-,fold,chunk-DLR,identity,1,1,3.165995290439713e-07,3.712074175980293e-07,0.8528911709054493,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,32,fp32,-,fold,chunk-DLR,identity,1,1,3.766036625255143e-07,3.712074175980293e-07,1.0145370072678033,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,64,fp32,-,fold,chunk-DLR,identity,1,1,4.4687537619794927e-07,3.712074175980293e-07,1.203842797887888,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.003650373043337641,0.0033788782480233858,1.0803505706288994,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.003804825452078176,0.0033788782480233858,1.12606172012974,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),1024,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.003902558933790118,0.0033788782480233858,1.1549865509575792,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,16,fp64,-,fold,chunk-DLR,identity,1,1,9.221242563167235e-15,9.221242563167235e-15,1.0,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,32,fp64,-,fold,chunk-DLR,identity,1,1,9.077160648117747e-15,9.221242563167235e-15,0.984375,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,64,fp64,-,fold,chunk-DLR,identity,1,1,9.17321525815074e-15,9.221242563167235e-15,0.9947916666666667,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,16,fp32,-,fold,chunk-DLR,identity,1,1,5.178183628188201e-07,4.2968779054372195e-07,1.20510373860886,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,32,fp32,-,fold,chunk-DLR,identity,1,1,4.1468051063838655e-07,4.2968779054372195e-07,0.9650739903818413,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,64,fp32,-,fold,chunk-DLR,identity,1,1,4.122701741751485e-07,4.2968779054372195e-07,0.9594644838604015,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,16,bf16e,-,fold,chunk-DLR,identity,1,1,0.004229317266930546,0.003942745699316126,1.0726832490525895,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,32,bf16e,-,fold,chunk-DLR,identity,1,1,0.004403160081289485,0.003942745699316126,1.1167750641521768,True,L-dec:identity L-lift R3 R8 R9
+exp rango 1 (tipo EFLA),2048,64,bf16e,-,fold,chunk-DLR,identity,1,1,0.004745930165931657,0.003942745699316126,1.20371196315168,True,L-dec:identity L-lift R3 R8 R9
+rotacion+escalar (tipo Mamba-3),256,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,6.5752549657729265e-16,4.383503310515284e-16,1.5,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,6.5752549657729265e-16,4.383503310515284e-16,1.5,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,1.2419926046459973e-15,4.383503310515284e-16,2.8333333333333335,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,1.2419926046459973e-15,4.383503310515284e-16,2.8333333333333335,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,2.4246252686287667e-15,4.383503310515284e-16,5.53125,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,2.438323716474127e-15,4.383503310515284e-16,5.5625,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.648859949656252e-07,2.3434988041068286e-07,1.1303013874017336,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,3.082055749118885e-07,2.3434988041068286e-07,1.3151514068271695,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,3.392499584473509e-07,2.3434988041068286e-07,1.4476216409960931,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,3.441528239058329e-07,2.3434988041068286e-07,1.468542775881633,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,7.90184488190337e-07,2.3434988041068286e-07,3.3718151970275825,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,7.313501026885529e-07,2.3434988041068286e-07,3.1207615784011056,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004819538952530627,0.0038996153555618906,1.2359011115433938,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0037220924030411744,0.0038996153555618906,0.9544768044193074,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004854329685824015,0.0038996153555618906,1.2448226922946253,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0037016568383636656,0.0038996153555618906,0.9492363991961711,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004808046635895945,0.0038996153555618906,1.232954073031431,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),256,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004107143844688517,0.0038996153555618906,1.053217681797933,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,7.321725550805042e-16,3.993668482257296e-16,1.8333333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,6.656114137095493e-16,3.993668482257296e-16,1.6666666666666665,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,1.1315394033062337e-15,3.993668482257296e-16,2.833333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,1.1315394033062337e-15,3.993668482257296e-16,2.833333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,2.5293233720962874e-15,3.993668482257296e-16,6.333333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,2.4627622307253326e-15,3.993668482257296e-16,6.166666666666667,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.5458880919064507e-07,2.0391357128442936e-07,1.2485133166322275,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.5212073225246465e-07,2.0391357128442936e-07,1.2364097723578849,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,4.13437790792691e-07,2.0391357128442936e-07,2.0275148347826555,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,3.976902915534269e-07,2.0391357128442936e-07,1.9502884925628985,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,7.54062866423551e-07,2.0391357128442936e-07,3.697953312640209,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,7.183281257519655e-07,2.0391357128442936e-07,3.5227087693442614,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004122473652386754,0.004744043731628312,0.868978847075633,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004111324413297219,0.004744043731628312,0.8666286918662273,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004106895660305254,0.004744043731628312,0.8656951522020715,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0044665277355727786,0.004744043731628312,0.941502226422293,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.004048254950863182,0.004744043731628312,0.8533342397064472,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),1024,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004525632996643581,0.004744043731628312,0.9539610620516424,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,fp64,factorized,fold,chunk-DLR,diagonal,0,1,6.610702827585567e-16,3.6058379059557637e-16,1.8333333333333335,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,5.746804162616998e-16,3.6058379059557637e-16,1.59375,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,fp64,factorized,fold,chunk-DLR,diagonal,0,1,1.2019459686519212e-15,3.6058379059557637e-16,3.333333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,1.2019459686519212e-15,3.6058379059557637e-16,3.333333333333333,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,fp64,factorized,fold,chunk-DLR,diagonal,0,1,2.2386243666142036e-15,3.6058379059557637e-16,6.208333333333334,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,fp64,pairwise,fold,chunk-DLR,diagonal,0,1,2.2536486912223523e-15,3.6058379059557637e-16,6.25,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,fp32,factorized,fold,chunk-DLR,diagonal,0,1,2.514139168033227e-07,1.8546119903851184e-07,1.3556146412658288,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,2.8221740743926426e-07,1.8546119903851184e-07,1.5217059358095737,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,fp32,factorized,fold,chunk-DLR,diagonal,0,1,4.0103550573250694e-07,1.8546119903851184e-07,2.1623687747712133,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,3.97023168167472e-07,1.8546119903851184e-07,2.1407343974144606,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,fp32,factorized,fold,chunk-DLR,diagonal,0,1,6.66357737006734e-07,1.8546119903851184e-07,3.5929765388196477,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,fp32,pairwise,fold,chunk-DLR,diagonal,0,1,6.887402950858551e-07,1.8546119903851184e-07,3.7136624731021777,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.0045433016954954586,0.003921365109050909,1.1586020605449505,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,16,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0042294496332337785,0.003921365109050909,1.0785656310022698,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.003768416120021626,0.003921365109050909,0.960995983598604,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,32,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.004351409410794742,0.003921365109050909,1.1096669883534298,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,bf16e,factorized,fold,chunk-DLR,diagonal,0,1,0.003768932351884318,0.003921365109050909,0.9611276295556461,True,R6 L-dec:diagonal R1 R2 R4
+rotacion+escalar (tipo Mamba-3),2048,64,bf16e,pairwise,fold,chunk-DLR,diagonal,0,1,0.0043969023436944655,0.003921365109050909,1.1212682883177514,True,R6 L-dec:diagonal R1 R2 R4
+monomial (PD-SSM),256,16,fp64,-,fold,scan-compacto,-,,,2.7596959154977267e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),256,32,fp64,-,fold,scan-compacto,-,,,2.7596959154977267e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),256,64,fp64,-,fold,scan-compacto,-,,,2.7596959154977267e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),256,16,fp32,-,fold,scan-compacto,-,,,1.5456618624386825e-07,1.5490599008566983e-07,0.9978063866890257,True,R7 scan-compacto
+monomial (PD-SSM),256,32,fp32,-,fold,scan-compacto,-,,,1.5456618624386825e-07,1.5490599008566983e-07,0.9978063866890257,True,R7 scan-compacto
+monomial (PD-SSM),256,64,fp32,-,fold,scan-compacto,-,,,1.5456618624386825e-07,1.5490599008566983e-07,0.9978063866890257,True,R7 scan-compacto
+monomial (PD-SSM),256,16,bf16e,-,fold,scan-compacto,-,,,1.5456618624386825e-07,0.00336880525733444,4.5881603250099535e-05,True,R7 scan-compacto
+monomial (PD-SSM),256,32,bf16e,-,fold,scan-compacto,-,,,1.5456618624386825e-07,0.00336880525733444,4.5881603250099535e-05,True,R7 scan-compacto
+monomial (PD-SSM),256,64,bf16e,-,fold,scan-compacto,-,,,1.5456618624386825e-07,0.00336880525733444,4.5881603250099535e-05,True,R7 scan-compacto
+monomial (PD-SSM),1024,16,fp64,-,fold,scan-compacto,-,,,3.8345122242064496e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),1024,32,fp64,-,fold,scan-compacto,-,,,3.8345122242064496e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),1024,64,fp64,-,fold,scan-compacto,-,,,3.8345122242064496e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),1024,16,fp32,-,fold,scan-compacto,-,,,1.4989243222505894e-07,1.286801913988836e-07,1.16484464777039,True,R7 scan-compacto
+monomial (PD-SSM),1024,32,fp32,-,fold,scan-compacto,-,,,1.4989243222505894e-07,1.286801913988836e-07,1.16484464777039,True,R7 scan-compacto
+monomial (PD-SSM),1024,64,fp32,-,fold,scan-compacto,-,,,1.4989243222505894e-07,1.286801913988836e-07,1.16484464777039,True,R7 scan-compacto
+monomial (PD-SSM),1024,16,bf16e,-,fold,scan-compacto,-,,,1.4989243222505894e-07,0.003794223002237041,3.9505435536257005e-05,True,R7 scan-compacto
+monomial (PD-SSM),1024,32,bf16e,-,fold,scan-compacto,-,,,1.4989243222505894e-07,0.003794223002237041,3.9505435536257005e-05,True,R7 scan-compacto
+monomial (PD-SSM),1024,64,bf16e,-,fold,scan-compacto,-,,,1.4989243222505894e-07,0.003794223002237041,3.9505435536257005e-05,True,R7 scan-compacto
+monomial (PD-SSM),2048,16,fp64,-,fold,scan-compacto,-,,,3.91272170753237e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),2048,32,fp64,-,fold,scan-compacto,-,,,3.91272170753237e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),2048,64,fp64,-,fold,scan-compacto,-,,,3.91272170753237e-16,0.0,nan,True,R7 scan-compacto
+monomial (PD-SSM),2048,16,fp32,-,fold,scan-compacto,-,,,1.7453393010364674e-07,1.7122395730607718e-07,1.0193312480896157,True,R7 scan-compacto
+monomial (PD-SSM),2048,32,fp32,-,fold,scan-compacto,-,,,1.7453393010364674e-07,1.7122395730607718e-07,1.0193312480896157,True,R7 scan-compacto
+monomial (PD-SSM),2048,64,fp32,-,fold,scan-compacto,-,,,1.7453393010364674e-07,1.7122395730607718e-07,1.0193312480896157,True,R7 scan-compacto
+monomial (PD-SSM),2048,16,bf16e,-,fold,scan-compacto,-,,,1.7453393010364674e-07,0.003596626749288962,4.852711784400518e-05,True,R7 scan-compacto
+monomial (PD-SSM),2048,32,bf16e,-,fold,scan-compacto,-,,,1.7453393010364674e-07,0.003596626749288962,4.852711784400518e-05,True,R7 scan-compacto
+monomial (PD-SSM),2048,64,bf16e,-,fold,scan-compacto,-,,,1.7453393010364674e-07,0.003596626749288962,4.852711784400518e-05,True,R7 scan-compacto
+Gated DeltaProduct diag (nueva),256,16,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.001582733457803e-16,8.817876963387235e-16,1.0208333333333335,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,fp64,factorized,expand,chunk-DLR,diagonal,1,1,8.909729848422519e-16,8.817876963387235e-16,1.0104166666666667,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,16,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,9.491464786979315e-16,8.817876963387235e-16,1.0763888888888888,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,9.307759016908749e-16,8.817876963387235e-16,1.0555555555555556,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,fp64,factorized,fold,chunk-DLR,diagonal,2,2,8.879112220077425e-16,8.817876963387235e-16,1.0069444444444444,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.0011964468845923e-15,8.817876963387235e-16,1.1354166666666667,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,9.491464786979315e-16,8.817876963387235e-16,1.0763888888888888,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,1.0287523123951773e-15,8.817876963387235e-16,1.1666666666666665,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,fp64,factorized,fold,chunk-DLR,diagonal,2,2,1.0409993637332153e-15,8.817876963387235e-16,1.1805555555555556,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.12672872309948e-15,8.817876963387235e-16,1.2777777777777777,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,1.138975774437518e-15,8.817876963387235e-16,1.2916666666666667,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,1.2247051338037826e-15,8.817876963387235e-16,1.3888888888888888,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,16,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.561594882312881e-07,1.7685142316776144e-07,1.4484445962772656,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,fp32,factorized,expand,chunk-DLR,diagonal,1,1,2.4092694144421975e-07,1.7685142316776144e-07,1.3623127093281924,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,16,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.7641568533892176e-07,1.7685142316776144e-07,1.562982532952045,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,2.318016948446992e-07,1.7685142316776144e-07,1.310714331231657,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.789580585153097e-07,1.7685142316776144e-07,1.5773582904712606,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,fp32,factorized,expand,chunk-DLR,diagonal,1,1,4.221742295133361e-07,1.7685142316776144e-07,2.3871689690213076,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.404924374216037e-07,1.7685142316776144e-07,1.3598558219883385,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,3.89672156784593e-07,1.7685142316776144e-07,2.203387169889776,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.789580585153097e-07,1.7685142316776144e-07,1.5773582904712606,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,fp32,factorized,expand,chunk-DLR,diagonal,1,1,4.33629445591632e-07,1.7685142316776144e-07,2.4519420755822288,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.6273728280223086e-07,1.7685142316776144e-07,1.485638498667879,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,4.33629445591632e-07,1.7685142316776144e-07,2.4519420755822288,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,16,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.004519877591275428,0.0038945960307598393,1.1605510701436206,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.004439638673747133,0.0038945960307598393,1.1399484410404832,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,16,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004179005516763734,0.0038945960307598393,1.0730266974437412,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,16,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.00414535804313007,0.0038945960307598393,1.0643871688847037,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.0037943024291392517,0.0038945960307598393,0.9742480090801561,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.00440575668622133,0.0038945960307598393,1.1312486972780493,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,32,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004748039726761681,0.0038945960307598393,1.2191353581376023,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,32,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.0039239491758492695,0.0038945960307598393,1.007536890824516,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.004043649142453121,0.0038945960307598393,1.0382717772308214,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.003904218436773427,0.0038945960307598393,1.0024707070868426,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),256,64,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004368788788132988,0.0038945960307598393,1.1217565964808507,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),256,64,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.003818970329512421,0.0038945960307598393,0.980581888172709,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.081755044710129e-16,7.430526854762832e-16,1.2222222222222223,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,fp64,factorized,expand,chunk-DLR,diagonal,1,1,8.462544473479892e-16,7.430526854762832e-16,1.138888888888889,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,8.668947997223304e-16,7.430526854762832e-16,1.1666666666666667,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,8.049737425993068e-16,7.430526854762832e-16,1.0833333333333333,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.081755044710129e-16,7.430526854762832e-16,1.2222222222222223,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.0526579710914013e-15,7.430526854762832e-16,1.4166666666666667,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,9.081755044710129e-16,7.430526854762832e-16,1.2222222222222223,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,9.081755044710129e-16,7.430526854762832e-16,1.2222222222222223,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,fp64,factorized,fold,chunk-DLR,diagonal,2,2,1.1558597329631072e-15,7.430526854762832e-16,1.5555555555555556,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.0732983234657425e-15,7.430526854762832e-16,1.4444444444444446,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,9.081755044710129e-16,7.430526854762832e-16,1.2222222222222223,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,1.0732983234657425e-15,7.430526854762832e-16,1.4444444444444446,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.4830370986474777e-07,1.5187949628856362e-07,1.634873145700871,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,fp32,factorized,expand,chunk-DLR,diagonal,1,1,2.2306772433309737e-07,1.5187949628856362e-07,1.4687151971407622,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.711731737308829e-07,1.5187949628856362e-07,1.7854495198987699,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,2.471840793166933e-07,1.5187949628856362e-07,1.6275013109541503,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.153205705925259e-07,1.5187949628856362e-07,1.4177066414773154,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,fp32,factorized,expand,chunk-DLR,diagonal,1,1,2.8350213027169023e-07,1.5187949628856362e-07,1.8666254313422928,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.7059951212414954e-07,1.5187949628856362e-07,1.7816724359555665,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,3.0031774650491995e-07,1.5187949628856362e-07,1.9773422604347524,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.646083916779695e-07,1.5187949628856362e-07,1.7422258971364144,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,fp32,factorized,expand,chunk-DLR,diagonal,1,1,4.158443874571024e-07,1.5187949628856362e-07,2.737988982179783,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.3718787412103067e-07,1.5187949628856362e-07,1.5616846244366342,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,4.095591047543923e-07,1.5187949628856362e-07,2.6966056298754775,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.004446091416368125,0.00323018745305077,1.3764190100388716,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.0038685106000286777,0.00323018745305077,1.1976117969175566,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,16,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004633636258435274,0.00323018745305077,1.43447905912055,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,16,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.004382026422173498,0.00323018745305077,1.356585797531616,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.004198005403233771,0.00323018745305077,1.2996166520518615,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.0037627959062060167,0.00323018745305077,1.1648846888598436,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,32,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004541602486658815,0.00323018745305077,1.4059872848461075,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,32,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.004422661200186884,0.00323018745305077,1.369165494098454,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.003887599462229442,0.00323018745305077,1.2035213184169158,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.004369199597644969,0.00323018745305077,1.3526148748793052,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),1024,64,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.004652215073004497,0.00323018745305077,1.440230680300205,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),1024,64,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.004237438861901163,0.00323018745305077,1.3118244447080272,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.287535422631783e-16,7.581661569495333e-16,1.225,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,fp64,factorized,expand,chunk-DLR,diagonal,1,1,9.192764653013092e-16,7.581661569495333e-16,1.2125000000000001,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,8.718910804919634e-16,7.581661569495333e-16,1.1500000000000001,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,8.339827726444867e-16,7.581661569495333e-16,1.1,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.571847731487859e-16,7.581661569495333e-16,1.2625000000000002,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.2130658511192534e-15,7.581661569495333e-16,1.6,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,8.52936926568225e-16,7.581661569495333e-16,1.125,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,9.856160040343934e-16,7.581661569495333e-16,1.3,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,fp64,factorized,fold,chunk-DLR,diagonal,2,2,9.477076961869168e-16,7.581661569495333e-16,1.2500000000000002,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,fp64,factorized,expand,chunk-DLR,diagonal,1,1,1.02352431188187e-15,7.581661569495333e-16,1.35,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,fp64,pairwise,fold,chunk-DLR,diagonal,2,2,9.477076961869168e-16,7.581661569495333e-16,1.2500000000000002,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,fp64,pairwise,expand,chunk-DLR,diagonal,1,1,9.856160040343934e-16,7.581661569495333e-16,1.3,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.1971291073610633e-07,1.5305174829053397e-07,1.435546559840867,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,fp32,factorized,expand,chunk-DLR,diagonal,1,1,2.3547254293003015e-07,1.5305174829053397e-07,1.5385158651245134,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.1512067512357858e-07,1.5305174829053397e-07,1.4055420962276162,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,2.411662336733258e-07,1.5305174829053397e-07,1.5757169478098774,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.6041664634900945e-07,1.5305174829053397e-07,1.7014940976346615,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,fp32,factorized,expand,chunk-DLR,diagonal,1,1,5.300728575832014e-07,1.5305174829053397e-07,3.463357090027998,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.7005511118386044e-07,1.5305174829053397e-07,1.764469300090726,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,4.486653863573951e-07,1.5305174829053397e-07,2.931462014440409,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,fp32,factorized,fold,chunk-DLR,diagonal,2,2,2.543603597032588e-07,1.5305174829053397e-07,1.6619239083791022,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,fp32,factorized,expand,chunk-DLR,diagonal,1,1,5.098832323304404e-07,1.5305174829053397e-07,3.3314433714441662,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,fp32,pairwise,fold,chunk-DLR,diagonal,2,2,2.9033082972921566e-07,1.5305174829053397e-07,1.896945529678554,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,fp32,pairwise,expand,chunk-DLR,diagonal,1,1,5.505869679433435e-07,1.5305174829053397e-07,3.597390909237961,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.004260209451072317,0.0030033965838721826,1.4184638398901572,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.0036167732611958113,0.0030033965838721826,1.2042276669745764,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,16,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.0036691668433189886,0.0030033965838721826,1.2216724434668065,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,16,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.003650029687981176,0.0030033965838721826,1.215300605847833,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.0037389886388592285,0.0030033965838721826,1.2449200544933265,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.0037346034311101666,0.0030033965838721826,1.2434599716748904,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,32,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.003720860587547375,0.0030033965838721826,1.238884204479646,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,32,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.0037593553312898023,0.0030033965838721826,1.251701274309564,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,bf16e,factorized,fold,chunk-DLR,diagonal,2,2,0.0036816872568061244,0.0030033965838721826,1.2258411947913463,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,bf16e,factorized,expand,chunk-DLR,diagonal,1,1,0.0037248604587077727,0.0030033965838721826,1.2402159870294018,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+Gated DeltaProduct diag (nueva),2048,64,bf16e,pairwise,fold,chunk-DLR,diagonal,2,2,0.003683555969986004,0.0030033965838721826,1.2264633947332104,True,L-dec:diagonal L-lift R2 R3 R4 R5
+Gated DeltaProduct diag (nueva),2048,64,bf16e,pairwise,expand,chunk-DLR,diagonal,1,1,0.0036777990999984833,0.0030033965838721826,1.2245466082460597,True,L-dec:diagonal L-lift R2 R3 R4 R9 expand
+rotacion+Householder (no C-lineal),256,16,fp64,-,fold,NO CUBIERTA,-,,,nan,2.5560991208068746e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,32,fp64,-,fold,NO CUBIERTA,-,,,nan,2.5560991208068746e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,64,fp64,-,fold,NO CUBIERTA,-,,,nan,2.5560991208068746e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,16,fp32,-,fold,NO CUBIERTA,-,,,nan,8.253663983062003e-07,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,32,fp32,-,fold,NO CUBIERTA,-,,,nan,8.253663983062003e-07,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,64,fp32,-,fold,NO CUBIERTA,-,,,nan,8.253663983062003e-07,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,16,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.003714210150249889,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,32,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.003714210150249889,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),256,64,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.003714210150249889,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,16,fp64,-,fold,NO CUBIERTA,-,,,nan,3.3574851062646925e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,32,fp64,-,fold,NO CUBIERTA,-,,,nan,3.3574851062646925e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,64,fp64,-,fold,NO CUBIERTA,-,,,nan,3.3574851062646925e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,16,fp32,-,fold,NO CUBIERTA,-,,,nan,1.160686982020524e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,32,fp32,-,fold,NO CUBIERTA,-,,,nan,1.160686982020524e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,64,fp32,-,fold,NO CUBIERTA,-,,,nan,1.160686982020524e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,16,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.0037234497116720375,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,32,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.0037234497116720375,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),1024,64,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.0037234497116720375,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,16,fp64,-,fold,NO CUBIERTA,-,,,nan,3.0336388850037963e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,32,fp64,-,fold,NO CUBIERTA,-,,,nan,3.0336388850037963e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,64,fp64,-,fold,NO CUBIERTA,-,,,nan,3.0336388850037963e-15,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,16,fp32,-,fold,NO CUBIERTA,-,,,nan,1.294931409646426e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,32,fp32,-,fold,NO CUBIERTA,-,,,nan,1.294931409646426e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,64,fp32,-,fold,NO CUBIERTA,-,,,nan,1.294931409646426e-06,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,16,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.004383207750144293,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,32,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.004383207750144293,nan,False,R7: Rot no es monomial
+rotacion+Householder (no C-lineal),2048,64,bf16e,-,fold,NO CUBIERTA,-,,,nan,0.004383207750144293,nan,False,R7: Rot no es monomial

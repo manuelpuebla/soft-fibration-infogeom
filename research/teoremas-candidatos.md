@@ -242,7 +242,7 @@ El riesgo a vigilar: que el enunciado, bien hecho, resulte ser **una reescritura
 - **L1.** Biyección Bregman $\leftrightarrow$ familia exponencial regular: a cada $D_\varphi$ le corresponde una exp-family con $\varphi$ el cumulante, y $D_\varphi(x,\mu)=$ menos log-verosimilitud salvo términos en $x$. *(Banerjee et al. 2005, Thm. 4.)*
 - **L2.** Métrica de Fisher $g=\nabla^2\varphi$; conexiones $\alpha$ y el tensor cúbico $T=\nabla^3\varphi$ como invariante que mide la desviación de la autodualidad. *(Amari--Nagaoka 2000, cap. 2--3.)*
 - **L3.** Normalidad asintótica local (LAN) / Cramér--Rao: el estimador eficiente alcanza la cota de Fisher; el sesgo de orden superior se expande en $T$. *(van der Vaart, *Asymptotic Statistics*, cap. 7--8.)*
-- **L4.** Comportamiento de KL cerca del borde del símplex (explota en soportes casi disjuntos) vs. la rama de solapamiento (acotada): justifica que en el régimen *picudo* la divergencia óptima cambia de KL a Bhattacharyya/Hellinger. *(Nielsen--Sun 2019.)*
+- **L4.** Comportamiento de KL cerca del borde del símplex (explota en soportes casi disjuntos) vs. la rama de solapamiento (acotada): justifica que en el régimen *picudo* la divergencia óptima cambia de KL a Bhattacharyya/Hellinger. *(Nielsen--Sun 2019.)* *(Corregido el 8-dic-2026: el enunciado matemático sigue en pie, pero la evidencia empírica que lo motivaba (H7.8, KL al nivel del azar) era un artefacto de un bug de NumPy; en las filas crudas de atención KL y Hellinger casi empatan, 0.232 contra 0.245.)*
 
 ## Esbozo de demostración
 

@@ -1,0 +1,18 @@
+(a) reproduccion: 3m 15,050-24,445; 6m acumulado 39,393-63,392 H100-h
+    atencion 4k sobre 6N, 1.3B: +15 % (solo arquitecturas con atencion: ~1/3 del conjunto)
+    atencion 4k sobre 6N, 7B: +8 % (solo arquitecturas con atencion: ~1/3 del conjunto)
+    atencion 4k sobre 6N, 350M: +29 % (solo arquitecturas con atencion: ~1/3 del conjunto)
+(b) A1: 116-186
+(b) A2: 1,011-4,044
+(b) A3: 955-1,529
+(b) A4: 20,128-32,204
+(b) B1: 18,402-29,444
+(b) B2: 1,015-1,624
+(b) B3: 5,756-9,210
+(b) reglas aplicadas: 3m 22,211-37,963; con margen operativo 15-25 %: 25,542-47,454
+    6m acumulado 47,384-78,242; con margen: 54,492-97,802
+    una corrida 1.3B/100B: 548 (40 %) a 1,461 (15 % de MFU)
+(c) evaluar un checkpoint 2.7B sobre 2e8 tokens: 1.01 H100-h; 30 checkpoints: 30
+(c) escalera chica 8 arq (2 semillas, 4 LR; 350M x 3 semillas): 351-562; sinteticas 8 arq: 202-809
+(c) total fase 0 con checkpoints publicos: 584-1,401 H100-h
+(c) + replicar 2 checkpoints publicos en el pipeline propio: 1,095-1,753

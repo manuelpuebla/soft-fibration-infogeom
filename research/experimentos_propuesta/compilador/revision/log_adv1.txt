@@ -1,0 +1,45 @@
+A1 L=1000, C=64 (no multiplo): AssertionError (1000, 64)
+A2 a_t=0 (reset) escalar (Mamba-2/SSD)    fp64: seq err=0.0e+00 | factorized: err=inf no-finitos=61%
+A2 a_t=0 (reset) escalar (Mamba-2/SSD)    fp32: seq err=1.5e-07 | factorized: err=inf no-finitos=61%
+A2 a_t=0 (reset) Gated DeltaNet           fp64: seq err=7.9e-16 | factorized: err=inf no-finitos=62%
+A2 a_t=0 (reset) Gated DeltaNet           fp32: seq err=1.8e-07 | factorized: err=inf no-finitos=62%
+A2 alpha_t=0 (reset) diagonal (GLA)           fp64: seq err=0.0e+00 | factorized: err=inf no-finitos=62% | pairwise: err=inf no-finitos=61%
+A2 alpha_t=0 (reset) diagonal (GLA)           fp32: seq err=1.4e-07 | factorized: err=inf no-finitos=62% | pairwise: err=inf no-finitos=61%
+A3 a_t=e^-120 escalar (Mamba-2/SSD)    fp64: seq err=0.0e+00 | factorized: err=1.1e-14 no-finitos=0%
+A3 a_t=e^-120 escalar (Mamba-2/SSD)    fp32: seq err=1.5e-07 | factorized: err=inf no-finitos=61%
+A3 a_t=e^-120 Gated DeltaNet           fp64: seq err=7.9e-16 | factorized: err=7.3e-15 no-finitos=0%
+A3 a_t=e^-120 Gated DeltaNet           fp32: seq err=1.8e-07 | factorized: err=inf no-finitos=62%
+A4 a in (-1,1) escalar (Mamba-2/SSD)    fp64: seq err=0.0e+00 | factorized: err=inf no-finitos=99%
+A4 a in (-1,1) escalar (Mamba-2/SSD)    fp32: seq err=2.3e-07 | factorized: err=inf no-finitos=99%
+A4 a in (-1,1) Gated DeltaNet           fp64: seq err=7.5e-16 | factorized: err=inf no-finitos=100%
+A4 a in (-1,1) Gated DeltaNet           fp32: seq err=1.8e-07 | factorized: err=inf no-finitos=100%
+A4 alpha in (-1,1) diagonal (GLA)           fp64: seq err=0.0e+00 | factorized: err=inf no-finitos=100% | pairwise: err=inf no-finitos=100%
+A4 alpha in (-1,1) diagonal (GLA)           fp32: seq err=1.5e-07 | factorized: err=inf no-finitos=100% | pairwise: err=inf no-finitos=100%
+A4 alpha in (-1,1) KDA (diag*Householder)   fp64: seq err=4.4e-16 | factorized: err=inf no-finitos=100% | pairwise: err=inf no-finitos=100%
+A4 alpha in (-1,1) KDA (diag*Householder)   fp32: seq err=1.4e-07 | factorized: err=inf no-finitos=100% | pairwise: err=inf no-finitos=100%
+A7 W y K el mismo objeto (familias.py)    R9 (merge)=True  err fp64=2.5e-15 reglas=L-dec:identity L-lift R3 R9
+A7 K = k.clone() (mismo valor)            R9 (merge)=False err fp64=2.7e-15 reglas=L-dec:identity L-lift R3
+A7 W = k * 1.0 (mismo valor)              R9 (merge)=False err fp64=2.7e-15 reglas=L-dec:identity L-lift R3
+A7 K = k / ||k|| (k ya normalizada)       R9 (merge)=False err fp64=2.5e-15 reglas=L-dec:identity L-lift R3
+A8 DeltaNet generico(R9) vs a mano: |o_g - o_h|max = 0.0e+00
+A8 multiconjunto de (op, formas) de matmul/solve: generico 36 llamadas, a mano 36
+A8 solo en generico: {}
+A8 solo a mano:      {}
+        2,93 real         2,34 user         0,32 sys
+           386596864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               40635  page reclaims
+                 111  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2595  voluntary context switches
+                2702  involuntary context switches
+         19957818427  instructions retired
+          8152287171  cycles elapsed
+           277301632  peak memory footprint

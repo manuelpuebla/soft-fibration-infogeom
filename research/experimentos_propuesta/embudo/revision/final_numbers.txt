@@ -1,0 +1,50 @@
+corridas extra: 19  tiempo total de proceso: 16.2 min
+exp        task     arch  seed    lr  metric_mid  metric_end  wall_s
+ E2        mqar     attn     3 0.003    0.652710    0.999939   53.56
+ E2        mqar     attn     4 0.003    0.359924    1.000000   46.06
+ E2        mqar     attn     5 0.003    0.999146    1.000000   20.91
+ E2        mqar     attn     6 0.003    0.999146    1.000000   21.28
+ E2        mqar     attn     7 0.003    0.999634    1.000000   19.72
+ E2        mqar     attn     8 0.003    0.999207    1.000000   18.40
+ E3        mqar     attn     0 0.010    0.168396    0.184021   19.36
+ E3        mqar     attn     1 0.010    0.163208    0.189392   19.26
+ E3        mqar     attn     2 0.010    0.168579    0.181213   18.07
+ E1 tinystories    hyena     2 0.002    3.279982    2.989709   60.90
+ E1 tinystories    hyena     3 0.002    3.277794    2.988609   36.25
+ E1 tinystories     attn     2 0.002    3.341581    3.044485   37.27
+ E1 tinystories     attn     3 0.002    3.361460    3.065718   33.46
+ E4 tinystories attnconv     0 0.002    3.424724    3.110739   43.29
+ E4 tinystories attnconv     1 0.002    3.417181    3.124197   75.48
+ E3     selcopy    mamba     0 0.010    0.089417    0.144226   56.25
+ E3     selcopy    mamba     1 0.010    0.062866    0.138062  241.04
+ E3     selcopy    mamba     2 0.010    0.066467    0.060059   39.62
+ E1 tinystories    mamba     2 0.002    3.297096    2.988913  111.93
+
+E1 perdidas lmS por arquitectura (todas las semillas):
+  attn   n=4 media=3.0583 sd=0.0110 valores=[np.float64(3.0545), np.float64(3.0686), np.float64(3.0445), np.float64(3.0657)]
+  hyena  n=4 media=2.9898 sd=0.0016 valores=[np.float64(2.9886), np.float64(2.9921), np.float64(2.9897), np.float64(2.9886)]
+  mamba  n=3 media=2.9845 sd=0.0118 valores=[np.float64(2.9712), np.float64(2.9935), np.float64(2.9889)]
+  sigma pooled lmS con semillas nuevas = 0.0103 (g.l. 13); informe 0.0116 (8 g.l.)
+  sigma solo semillas 0-1 de attn/hyena = 0.0073; con 0-3 = 0.0079
+  mamba - hyena = -0.0052 nats, SE = 0.0079, t = -0.66 (n_mamba=3, n_hyena=4)
+  pareado por semilla: diferencias [np.float64(-0.0174), np.float64(0.0014), np.float64(-0.0008)]
+  mitad: mamba - hyena por semilla [np.float64(0.0054), np.float64(0.0101), np.float64(0.0171)]
+
+E4 attnconv lmS = [np.float64(3.1107), np.float64(3.1242)] media 3.1175; attn 3.0583; diferencia +0.0591 = +5.7 sigma
+  ranking con attnconv en lugar de attn: ['mamba', 'hyena', 'gdn', 'attnconv', 'gla', 'deltanet', 'retnet', 'linattn']
+
+E2 attn MQAR, 9 semillas: [np.float64(0.224), np.float64(0.888), np.float64(0.203), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]; media 0.813; resuelven (>=0.85) 7/9
+  P(>=2 fallas en 3 | p_falla=0.22) = 0.126
+  ranking MQAR con 9 semillas de attn: [('deltanet', 1.0), ('gdn', 0.879), ('attn', 0.813), ('retnet', 0.746), ('hyena', 0.388), ('gla', 0.372), ('mamba', 0.334), ('linattn', 0.214)]
+  rho MQAR->lmS: 3 semillas -0.05 -> 9 semillas de attn +0.02
+  rho MQAR->lmL: 3 semillas -0.10 -> 9 semillas de attn -0.05
+  top-4 de MQAR (9 semillas attn): ['attn', 'deltanet', 'gdn', 'retnet'] ; mamba/hyena sobreviven: False False
+E3 mqar attn: LR 1e-2 -> [np.float64(0.184), np.float64(0.189), np.float64(0.181)]; LR 3e-3 (piloto) -> [np.float64(0.224), np.float64(0.888), np.float64(0.203)]
+E3 selcopy mamba: LR 1e-2 -> [np.float64(0.144), np.float64(0.138), np.float64(0.06)]; LR 3e-3 (piloto) -> [np.float64(0.063), np.float64(0.309), np.float64(0.146)]
+
+R0 re-corridas con el codigo actual:
+  mqar        attn   s0 rep0: mid 0.1837 end 0.2256  | piloto: mid 0.1837 end 0.2241
+  mqar        attn   s0 rep1: mid 0.1838 end 0.2244  | piloto: mid 0.1837 end 0.2241
+  mqar        attn   s2 rep0: mid 0.1844 end 0.2018  | piloto: mid 0.1842 end 0.2025
+  mqar        attn   s2 rep1: mid 0.1840 end 0.2012  | piloto: mid 0.1842 end 0.2025
+  tinystories hyena  s0 rep0: mid 3.2828 end 2.9886  | piloto: mid 3.2828 end 2.9886

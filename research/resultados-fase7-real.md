@@ -36,9 +36,9 @@ E. coli: K(sin signo)=307 → K(con signo)=**405** (+98). B. subtilis: 209 → *
 |---|---|---|---|
 | E. coli | **L2** (.066/.051) | **KL** (.109/.123) | **KL** (.034/.062) |
 | levadura(evid) | **L2** (.141/.123) | **KL** (.175/.179) | **KL** (.068/.104) |
-| B. subtilis | KL (.102/.126)* | **KL** (.165/.202) | **KL** (.043/.136) |
+| B. subtilis | **L2** (.102/.085)* | **KL** (.165/.189) | **KL** (.043/.074) |
 
-**✅ la dualidad transfiere:** additive→L2, logit/dirichlet→KL, en topología dirigida biológica. (*B. subtilis-additive es la única excepción, ambos bajos.) ARI absolutos bajos (K=cientos, fibras sesgadas, kmeans) — el punto es el **ranking**, que se sostiene.
+**✅ la dualidad transfiere:** additive→L2, logit/dirichlet→KL, en topología dirigida biológica. (*Hasta el 8-dic-2026 esta fila daba KL en additive, como "única excepción". Era un artefacto del bug de NumPy 1.26.4 con Python 3.14, igual que las otras dos cifras de KL de la fila; ver `bitacora.md`. Con el cálculo correcto la dualidad se cumple en las 9 combinaciones.) ARI absolutos bajos (K=cientos, fibras sesgadas, kmeans) — el punto es el **ranking**, que se sostiene.
 
 ### H7.6d — ruido de topología en E. coli (`run_bio2.py`)
 | rewiring | exacto | suave (features, KL) |
@@ -99,10 +99,10 @@ Re-corrido con más poder (30 textos, 20 sorteos):
 Predicción afilada de la dualidad: H7.8c (perfiles *agregados*) → L2; H7.8b (atención *cruda* e-flat) → info-geom. kNN sobre el perfil de offset relativo **crudo** de cada token (por cabeza), KL/L2/Fisher/Hellinger:
 | tarea | L2 | KL | Fisher-Rao | **Hellinger** | baseline |
 |---|---|---|---|---|---|
-| cabeza-de-origen (72 clases) | 0.053 | **0.014** (=azar) | 0.245 | **0.245** | 0.014 |
+| cabeza-de-origen (72 clases) | 0.195 | 0.232 | 0.245 | **0.245** | 0.014 |
 | contenido vs función | 0.744 | 0.725 | 0.745 | — | 0.728 |
 
-**Hallazgo (refuta lo ingenuo, da algo mejor):** **KL es patológico en filas crudas** — las atenciones son *picudas* (soportes casi disjuntos) y KL explota por el mismatch de soporte → señal nula (azar). Pero **Bhattacharyya/Hellinger (≡ Fisher-Rao para ranking) gana 5× a L2** en cabeza-de-origen. Fisher-Rao=2·arccos(Σ√(p·q)) y Hellinger=√(1−Σ√(p·q)) son **monótonas del mismo coeficiente de Bhattacharyya** → kNN IDÉNTICO (por eso 0.245=0.245, forzado, no coincidencia); Fisher-Rao (arccos caro) **no aporta nada** sobre el Hellinger barato en ranking. → la "info-geometría gana en crudo" se cumple, pero es la **rama de solapamiento (Bhattacharyya/Hellinger), no KL**. **Reconcilia con H7.8c:** perfiles agregados (suaves) → L2; filas crudas (picudas) → **Bhattacharyya/Hellinger**. La geometría apareada depende de la *peakedness*/agregación. (Caveat: un KL *suavizado* aliviaría la patología, pero el crudo falla; Bhattacharyya/Hellinger es robusto sin band-aid.) **Acotación:** el "5×" es de una *tarea diagnóstica* (predecir cabeza-de-origen, 72 clases); en la tarea downstream REAL (contenido-vs-función por cabeza) todas las geometrías **empatan cerca del baseline** (L2=0.744, KL=0.725, Fisher=0.745, baseline=0.728).
+**Hallazgo (corregido el 8-dic-2026).** Las cifras originales de L2 (0.053) y KL (0.014, el azar) eran un artefacto del bug de NumPy 1.26.4 con Python 3.14: la elisión de temporales sobrescribía `Xte` en `_pair` (ver `bitacora.md`). Con el cálculo correcto: **Hellinger = Fisher-Rao 0.245 > KL 0.232 > L2 0.195** (azar 0.014). La info-geometría gana a L2 por 1.26×, no 5×, y **KL no es patológico**: queda a 0.013 de Hellinger. Lo que sigue en pie: Fisher-Rao = 2·arccos(Σ√(p·q)) y Hellinger = √(1−Σ√(p·q)) son monótonas del mismo coeficiente de Bhattacharyya → kNN idéntico (0.245 = 0.245, forzado), así que Fisher-Rao no aporta nada sobre Hellinger en ranking. La lectura "KL explota en soportes casi disjuntos" no tiene sustento en estos datos. **Reconcilia con H7.8c**, pero de forma más débil: agregados → L2; crudos → info-geometría (Hellinger ≳ KL), con ventaja chica. **Acotación** (sin cambios): en la tarea downstream REAL (contenido-vs-función por cabeza) todas las geometrías empatan cerca del baseline (L2=0.744, KL=0.725, Fisher=0.745, baseline=0.728).
 
 **Re-verificación de H6.6 (¿el "L2 más ε-robusto sin oráculo" era artefacto additive?)** (`run_eps_noise.py`)
 | ruido | L2 ventana | KL ventana | gana |

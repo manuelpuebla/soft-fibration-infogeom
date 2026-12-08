@@ -1,0 +1,26 @@
+d,familia,metodo,t_ms,kflop_tok,mem_MiB
+64,escalar (Mamba-2/SSD),secuencial,73.3,20,0.0
+64,escalar (Mamba-2/SSD),scan denso dxd,178.9,2099,256.0
+64,escalar (Mamba-2/SSD),chunk generico,3.9,33,3.0
+64,escalar (Mamba-2/SSD),a mano (SSD),3.3,33,0.0
+64,DeltaNet,secuencial,101.2,33,0.0
+64,DeltaNet,scan denso dxd,151.9,2099,256.0
+64,DeltaNet,chunk generico,5.2,57,5.0
+64,DeltaNet,chunk generico sin R9,6.6,98,7.0
+64,DeltaNet,a mano (WY/UT),4.7,57,0.0
+64,DeltaProduct n_h=2,secuencial,166.4,57,0.0
+64,DeltaProduct n_h=2,scan denso dxd,279.1,3147,256.0
+64,DeltaProduct n_h=2,chunk generico,19.6,254,13.0
+64,DeltaProduct n_h=2,chunk generico expand,11.5,180,12.0
+128,escalar (Mamba-2/SSD),secuencial,184.5,82,0.1
+128,escalar (Mamba-2/SSD),scan denso dxd,764.1,16757,1024.0
+128,escalar (Mamba-2/SSD),chunk generico,3.8,98,5.0
+128,escalar (Mamba-2/SSD),a mano (SSD),4.6,98,0.0
+128,DeltaNet,secuencial,150.5,131,0.1
+128,DeltaNet,scan denso dxd,763.6,16757,1024.0
+128,DeltaNet,chunk generico,5.8,164,9.0
+128,DeltaNet,chunk generico sin R9,9.6,262,12.0
+128,DeltaNet,a mano (WY/UT),6.9,164,0.0
+128,DeltaProduct n_h=2,secuencial,235.8,229,0.1
+128,DeltaProduct n_h=2,chunk generico,23.9,623,22.0
+128,DeltaProduct n_h=2,chunk generico expand,12.2,459,20.0

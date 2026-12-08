@@ -1,0 +1,114 @@
+[   0.9s] escalar (Mamba-2/SSD)
+[   2.7s] diagonal (GLA)
+[   3.9s] DeltaNet
+[   5.1s] DeltaNet beta en (0,2) (autovalores negativos)
+[   6.4s] Gated DeltaNet
+[   9.4s] KDA (diag*Householder)
+[  12.0s] DeltaProduct n_h=2
+[  16.7s] DPLR (RWKV-7)
+[  19.4s] exp rango 1 (tipo EFLA)
+[  22.9s] rotacion+escalar (tipo Mamba-3)
+[  26.0s] monomial (PD-SSM)
+[  54.3s] Gated DeltaProduct diag (nueva)
+[  57.1s] rotacion+Householder (no C-lineal)
+Resumen de equivalencia (peor caso sobre L in {256,1024,2048} y C in {16,32,64}); error relativo al max|o_ref|
+Tolerancias pre-registradas: {'fp64': 1e-12, 'fp32': 1e-05, 'bf16e': 0.02}
+
+familia                                  ruta            r rw modo   estrategia/politica      err max   err seq  pasa
+---------------------------------------------------------------------------------------------------------------------
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 fp64   -/fold                  8.88e-16  0.00e+00  True
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 fp32   -/fold                  4.01e-07  1.80e-07  True
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 bf16e  -/fold                  4.47e-03  3.81e-03  True
+    reglas: L-dec:scalar R1
+diagonal (GLA)                           chunk-DLR       0  1 fp64   factorized/fold         5.95e-16  0.00e+00  True
+diagonal (GLA)                           chunk-DLR       0  1 fp64   pairwise/fold           6.85e-16  0.00e+00  True
+diagonal (GLA)                           chunk-DLR       0  1 fp32   factorized/fold         3.23e-07  1.98e-07  True
+diagonal (GLA)                           chunk-DLR       0  1 fp32   pairwise/fold           3.09e-07  1.98e-07  True
+diagonal (GLA)                           chunk-DLR       0  1 bf16e  factorized/fold         4.23e-03  3.79e-03  True
+diagonal (GLA)                           chunk-DLR       0  1 bf16e  pairwise/fold           4.15e-03  3.79e-03  True
+    reglas: L-dec:diagonal R2
+DeltaNet                                 chunk-DLR       1  1 fp64   -/fold                  3.12e-15  2.83e-15  True
+DeltaNet                                 chunk-DLR       1  1 fp32   -/fold                  4.74e-07  4.39e-07  True
+DeltaNet                                 chunk-DLR       1  1 bf16e  -/fold                  4.45e-03  4.10e-03  True
+    reglas: L-dec:identity L-lift R3 R9
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 fp64   -/fold                  3.63e-15  3.08e-15  True
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 fp32   -/fold                  5.68e-07  3.78e-07  True
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 bf16e  -/fold                  6.61e-03  5.75e-03  True
+    reglas: L-dec:identity L-lift R3 R9
+Gated DeltaNet                           chunk-DLR       1  1 fp64   -/fold                  1.09e-15  7.60e-16  True
+Gated DeltaNet                           chunk-DLR       1  1 fp32   -/fold                  5.09e-07  1.81e-07  True
+Gated DeltaNet                           chunk-DLR       1  1 bf16e  -/fold                  4.96e-03  3.37e-03  True
+    reglas: L-dec:scalar L-lift R1 R3 R4 R9
+KDA (diag*Householder)                   chunk-DLR       1  1 fp64   factorized/fold         8.89e-16  6.11e-16  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp64   pairwise/fold           9.23e-16  6.11e-16  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp32   factorized/fold         3.65e-07  1.82e-07  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp32   pairwise/fold           3.61e-07  1.82e-07  True
+KDA (diag*Householder)                   chunk-DLR       1  1 bf16e  factorized/fold         5.17e-03  4.40e-03  True
+KDA (diag*Householder)                   chunk-DLR       1  1 bf16e  pairwise/fold           6.32e-03  4.40e-03  True
+    reglas: L-dec:diagonal L-lift R2 R3 R4 R9
+DeltaProduct n_h=2                       chunk-DLR       1  1 fp64   -/expand                3.59e-15  4.01e-15  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 fp64   -/fold                  3.80e-15  4.01e-15  True
+DeltaProduct n_h=2                       chunk-DLR       1  1 fp32   -/expand                6.36e-07  4.56e-07  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 fp32   -/fold                  7.56e-07  4.56e-07  True
+DeltaProduct n_h=2                       chunk-DLR       1  1 bf16e  -/expand                5.17e-03  4.15e-03  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 bf16e  -/fold                  5.45e-03  4.15e-03  True
+    reglas: L-dec:identity L-lift R3 R4 R5
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp64   factorized/fold         9.13e-16  8.04e-16  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp64   pairwise/fold           9.13e-16  8.04e-16  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp32   factorized/fold         3.40e-07  1.64e-07  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp32   pairwise/fold           2.78e-07  1.64e-07  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 bf16e  factorized/fold         3.96e-03  3.86e-03  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 bf16e  pairwise/fold           4.38e-03  3.86e-03  True
+    reglas: L-dec:diagonal L-lift
+exp rango 1 (tipo EFLA)                  chunk-DLR       1  1 fp64   -/fold                  9.22e-15  9.22e-15  True
+exp rango 1 (tipo EFLA)                  chunk-DLR       1  1 fp32   -/fold                  5.18e-07  4.30e-07  True
+exp rango 1 (tipo EFLA)                  chunk-DLR       1  1 bf16e  -/fold                  4.75e-03  3.94e-03  True
+    reglas: L-dec:identity L-lift R3 R8 R9
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp64   factorized/fold         2.53e-15  4.38e-16  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp64   pairwise/fold           2.46e-15  4.38e-16  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp32   factorized/fold         7.90e-07  2.34e-07  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp32   pairwise/fold           7.31e-07  2.34e-07  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 bf16e  factorized/fold         4.85e-03  4.74e-03  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 bf16e  pairwise/fold           4.53e-03  4.74e-03  True
+    reglas: R6 L-dec:diagonal R1 R2 R4
+monomial (PD-SSM)                        scan-compacto        fp64   -/fold                  3.91e-16  0.00e+00  True
+monomial (PD-SSM)                        scan-compacto        fp32   -/fold                  1.75e-07  1.71e-07  True
+monomial (PD-SSM)                        scan-compacto        bf16e  -/fold                  1.75e-07  3.79e-03  True
+    reglas: R7 scan-compacto
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 fp64   factorized/expand       1.21e-15  8.82e-16  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 fp64   factorized/fold         1.16e-15  8.82e-16  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 fp64   pairwise/expand         1.22e-15  8.82e-16  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 fp64   pairwise/fold           1.14e-15  8.82e-16  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 fp32   factorized/expand       5.30e-07  1.77e-07  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 fp32   factorized/fold         2.79e-07  1.77e-07  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 fp32   pairwise/expand         5.51e-07  1.77e-07  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 fp32   pairwise/fold           2.90e-07  1.77e-07  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 bf16e  factorized/expand       4.44e-03  3.89e-03  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 bf16e  factorized/fold         4.52e-03  3.89e-03  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       1  1 bf16e  pairwise/expand         4.42e-03  3.89e-03  True
+Gated DeltaProduct diag (nueva)          chunk-DLR       2  2 bf16e  pairwise/fold           4.75e-03  3.89e-03  True
+    reglas: L-dec:diagonal L-lift R2 R3 R4 R5
+rotacion+Householder (no C-lineal)       NO CUBIERTA          fp64   -/fold                       nan  3.36e-15 False
+rotacion+Householder (no C-lineal)       NO CUBIERTA          fp32   -/fold                       nan  1.29e-06 False
+rotacion+Householder (no C-lineal)       NO CUBIERTA          bf16e  -/fold                       nan  4.38e-03 False
+    reglas: R7: Rot no es monomial
+
+corridas: 567; pasan: 540; tiempo total 57.1s
+       58,68 real        61,20 user        17,81 sys
+          2439249920  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1943492  page reclaims
+                 192  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  25  voluntary context switches
+              255462  involuntary context switches
+        477729746458  instructions retired
+        161087197991  cycles elapsed
+          1892982464  peak memory footprint

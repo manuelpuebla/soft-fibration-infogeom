@@ -1,0 +1,197 @@
+bloque,regla,target,dce_medio
+libro 0-3 (en muestra),kl,0.05,0.08644551038742065
+libro 0-3 (en muestra),kl,0.1,0.41871482133865356
+libro 0-3 (en muestra),kl,0.15,1.171856939792633
+libro 0-3 (en muestra),kl,0.2,0.7640336155891418
+libro 0-3 (en muestra),kl,0.25,0.9018491506576538
+libro 0-3 (en muestra),kl,0.3,1.325278878211975
+libro 0-3 (en muestra),kl,0.35,2.269248366355896
+libro 0-3 (en muestra),dh,0.05,0.08644551038742065
+libro 0-3 (en muestra),dh,0.1,0.41871482133865356
+libro 0-3 (en muestra),dh,0.15,0.5759555697441101
+libro 0-3 (en muestra),dh,0.2,0.7640336155891418
+libro 0-3 (en muestra),dh,0.25,0.9018491506576538
+libro 0-3 (en muestra),dh,0.3,1.325278878211975
+libro 0-3 (en muestra),dh,0.35,2.269248366355896
+libro 0-3 (en muestra),h2,0.05,0.08644551038742065
+libro 0-3 (en muestra),h2,0.1,0.41871482133865356
+libro 0-3 (en muestra),h2,0.15,0.6280020475387573
+libro 0-3 (en muestra),h2,0.2,0.7351877689361572
+libro 0-3 (en muestra),h2,0.25,0.9018491506576538
+libro 0-3 (en muestra),h2,0.3,1.325278878211975
+libro 0-3 (en muestra),h2,0.35,2.269248366355896
+libro 0-3 (en muestra),dce,0.05,0.08644551038742065
+libro 0-3 (en muestra),dce,0.1,0.41871482133865356
+libro 0-3 (en muestra),dce,0.15,0.6275877952575684
+libro 0-3 (en muestra),dce,0.2,0.8020743727684021
+libro 0-3 (en muestra),dce,0.25,1.892203688621521
+libro 0-3 (en muestra),dce,0.3,1.2822043895721436
+libro 0-3 (en muestra),dce,0.35,2.269248366355896
+libro 0-3 (en muestra),kl_int,0.05,0.08644551038742065
+libro 0-3 (en muestra),kl_int,0.1,0.24439454078674316
+libro 0-3 (en muestra),kl_int,0.15,0.4348040223121643
+libro 0-3 (en muestra),kl_int,0.2,0.7814130187034607
+libro 0-3 (en muestra),kl_int,0.25,0.9808276891708374
+libro 0-3 (en muestra),kl_int,0.3,1.3310887813568115
+libro 0-3 (en muestra),kl_int,0.35,2.269248366355896
+libro 0-3 (en muestra),kl_fisher,0.05,0.08644551038742065
+libro 0-3 (en muestra),kl_fisher,0.1,0.24439454078674316
+libro 0-3 (en muestra),kl_fisher,0.15,0.39445942640304565
+libro 0-3 (en muestra),kl_fisher,0.2,0.6718589067459106
+libro 0-3 (en muestra),kl_fisher,0.25,0.949306070804596
+libro 0-3 (en muestra),kl_fisher,0.3,1.9911876916885376
+libro 0-3 (en muestra),kl_fisher,0.35,2.7547566890716553
+libro 0-3 (en muestra),kl_fisher_pos,0.05,0.08644551038742065
+libro 0-3 (en muestra),kl_fisher_pos,0.1,0.24439454078674316
+libro 0-3 (en muestra),kl_fisher_pos,0.15,0.39445942640304565
+libro 0-3 (en muestra),kl_fisher_pos,0.2,0.6738370060920715
+libro 0-3 (en muestra),kl_fisher_pos,0.25,0.949306070804596
+libro 0-3 (en muestra),kl_fisher_pos,0.3,1.3285863399505615
+libro 0-3 (en muestra),kl_fisher_pos,0.35,2.3365166187286377
+libro 4-7 ('fuera' del piloto),kl,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),kl,0.1,0.4304850697517395
+libro 4-7 ('fuera' del piloto),kl,0.15,1.1994919180870056
+libro 4-7 ('fuera' del piloto),kl,0.2,0.7671793103218079
+libro 4-7 ('fuera' del piloto),kl,0.25,0.9944053292274475
+libro 4-7 ('fuera' del piloto),kl,0.3,1.3876643776893616
+libro 4-7 ('fuera' del piloto),kl,0.35,2.4057530760765076
+libro 4-7 ('fuera' del piloto),dh,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),dh,0.1,0.4304850697517395
+libro 4-7 ('fuera' del piloto),dh,0.15,0.5940178632736206
+libro 4-7 ('fuera' del piloto),dh,0.2,0.7671793103218079
+libro 4-7 ('fuera' del piloto),dh,0.25,0.9944053292274475
+libro 4-7 ('fuera' del piloto),dh,0.3,1.3876643776893616
+libro 4-7 ('fuera' del piloto),dh,0.35,2.4057530760765076
+libro 4-7 ('fuera' del piloto),h2,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),h2,0.1,0.4304850697517395
+libro 4-7 ('fuera' del piloto),h2,0.15,0.6525779366493225
+libro 4-7 ('fuera' del piloto),h2,0.2,0.7904571294784546
+libro 4-7 ('fuera' del piloto),h2,0.25,0.9944053292274475
+libro 4-7 ('fuera' del piloto),h2,0.3,1.3876643776893616
+libro 4-7 ('fuera' del piloto),h2,0.35,2.4057530760765076
+libro 4-7 ('fuera' del piloto),dce,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),dce,0.1,0.4304850697517395
+libro 4-7 ('fuera' del piloto),dce,0.15,0.7254883050918579
+libro 4-7 ('fuera' del piloto),dce,0.2,0.8813422322273254
+libro 4-7 ('fuera' del piloto),dce,0.25,1.9958510994911194
+libro 4-7 ('fuera' del piloto),dce,0.3,1.4053152203559875
+libro 4-7 ('fuera' del piloto),dce,0.35,2.4057530760765076
+libro 4-7 ('fuera' del piloto),kl_int,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),kl_int,0.1,0.2521747946739197
+libro 4-7 ('fuera' del piloto),kl_int,0.15,0.4652838706970215
+libro 4-7 ('fuera' del piloto),kl_int,0.2,0.8273618817329407
+libro 4-7 ('fuera' del piloto),kl_int,0.25,1.0317180752754211
+libro 4-7 ('fuera' del piloto),kl_int,0.3,1.4434606432914734
+libro 4-7 ('fuera' del piloto),kl_int,0.35,2.4057530760765076
+libro 4-7 ('fuera' del piloto),kl_fisher,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),kl_fisher,0.1,0.2521747946739197
+libro 4-7 ('fuera' del piloto),kl_fisher,0.15,0.3842441439628601
+libro 4-7 ('fuera' del piloto),kl_fisher,0.2,0.6621692776679993
+libro 4-7 ('fuera' del piloto),kl_fisher,0.25,1.0204400420188904
+libro 4-7 ('fuera' del piloto),kl_fisher,0.3,2.1505393385887146
+libro 4-7 ('fuera' del piloto),kl_fisher,0.35,3.061111271381378
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.05,0.09989422559738159
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.1,0.2521747946739197
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.15,0.3842441439628601
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.2,0.6877545714378357
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.25,1.0204400420188904
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.3,1.4717294573783875
+libro 4-7 ('fuera' del piloto),kl_fisher_pos,0.35,2.400838553905487
+libro 8-15 (nuevas),kl,0.05,0.09639742970466614
+libro 8-15 (nuevas),kl,0.1,0.40797773003578186
+libro 8-15 (nuevas),kl,0.15,1.1721892654895782
+libro 8-15 (nuevas),kl,0.2,0.7355989515781403
+libro 8-15 (nuevas),kl,0.25,0.9472979009151459
+libro 8-15 (nuevas),kl,0.3,1.3508595526218414
+libro 8-15 (nuevas),kl,0.35,2.2667697966098785
+libro 8-15 (nuevas),dh,0.05,0.09639742970466614
+libro 8-15 (nuevas),dh,0.1,0.40797773003578186
+libro 8-15 (nuevas),dh,0.15,0.5702082812786102
+libro 8-15 (nuevas),dh,0.2,0.7355989515781403
+libro 8-15 (nuevas),dh,0.25,0.9472979009151459
+libro 8-15 (nuevas),dh,0.3,1.3508595526218414
+libro 8-15 (nuevas),dh,0.35,2.2667697966098785
+libro 8-15 (nuevas),h2,0.05,0.09639742970466614
+libro 8-15 (nuevas),h2,0.1,0.40797773003578186
+libro 8-15 (nuevas),h2,0.15,0.6004959046840668
+libro 8-15 (nuevas),h2,0.2,0.7544251382350922
+libro 8-15 (nuevas),h2,0.25,0.9472979009151459
+libro 8-15 (nuevas),h2,0.3,1.3508595526218414
+libro 8-15 (nuevas),h2,0.35,2.2667697966098785
+libro 8-15 (nuevas),dce,0.05,0.09639742970466614
+libro 8-15 (nuevas),dce,0.1,0.40797773003578186
+libro 8-15 (nuevas),dce,0.15,0.6654974222183228
+libro 8-15 (nuevas),dce,0.2,0.8241950571537018
+libro 8-15 (nuevas),dce,0.25,1.9427674114704132
+libro 8-15 (nuevas),dce,0.3,1.353556364774704
+libro 8-15 (nuevas),dce,0.35,2.2667697966098785
+libro 8-15 (nuevas),kl_int,0.05,0.09639742970466614
+libro 8-15 (nuevas),kl_int,0.1,0.23908528685569763
+libro 8-15 (nuevas),kl_int,0.15,0.42810747027397156
+libro 8-15 (nuevas),kl_int,0.2,0.7859406769275665
+libro 8-15 (nuevas),kl_int,0.25,0.992158979177475
+libro 8-15 (nuevas),kl_int,0.3,1.3721841871738434
+libro 8-15 (nuevas),kl_int,0.35,2.2667697966098785
+libro 8-15 (nuevas),kl_fisher,0.05,0.09639742970466614
+libro 8-15 (nuevas),kl_fisher,0.1,0.23908528685569763
+libro 8-15 (nuevas),kl_fisher,0.15,0.3632156252861023
+libro 8-15 (nuevas),kl_fisher,0.2,0.5961288511753082
+libro 8-15 (nuevas),kl_fisher,0.25,0.9484043419361115
+libro 8-15 (nuevas),kl_fisher,0.3,2.0668284595012665
+libro 8-15 (nuevas),kl_fisher,0.35,2.9718641340732574
+libro 8-15 (nuevas),kl_fisher_pos,0.05,0.09639742970466614
+libro 8-15 (nuevas),kl_fisher_pos,0.1,0.23908528685569763
+libro 8-15 (nuevas),kl_fisher_pos,0.15,0.3632156252861023
+libro 8-15 (nuevas),kl_fisher_pos,0.2,0.6503717601299286
+libro 8-15 (nuevas),kl_fisher_pos,0.25,0.9484043419361115
+libro 8-15 (nuevas),kl_fisher_pos,0.3,1.3866814076900482
+libro 8-15 (nuevas),kl_fisher_pos,0.35,2.2201124131679535
+tiny 0-7 (otro texto),kl,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),kl,0.1,0.214885413646698
+tiny 0-7 (otro texto),kl,0.15,0.8034529387950897
+tiny 0-7 (otro texto),kl,0.2,0.551082968711853
+tiny 0-7 (otro texto),kl,0.25,0.7428069412708282
+tiny 0-7 (otro texto),kl,0.3,1.1561049222946167
+tiny 0-7 (otro texto),kl,0.35,1.9431422054767609
+tiny 0-7 (otro texto),dh,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),dh,0.1,0.214885413646698
+tiny 0-7 (otro texto),dh,0.15,0.37214234471321106
+tiny 0-7 (otro texto),dh,0.2,0.551082968711853
+tiny 0-7 (otro texto),dh,0.25,0.7428069412708282
+tiny 0-7 (otro texto),dh,0.3,1.1561049222946167
+tiny 0-7 (otro texto),dh,0.35,1.9431422054767609
+tiny 0-7 (otro texto),h2,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),h2,0.1,0.214885413646698
+tiny 0-7 (otro texto),h2,0.15,0.4544675052165985
+tiny 0-7 (otro texto),h2,0.2,0.5819887220859528
+tiny 0-7 (otro texto),h2,0.25,0.7428069412708282
+tiny 0-7 (otro texto),h2,0.3,1.1561049222946167
+tiny 0-7 (otro texto),h2,0.35,1.9431422054767609
+tiny 0-7 (otro texto),dce,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),dce,0.1,0.214885413646698
+tiny 0-7 (otro texto),dce,0.15,0.41667425632476807
+tiny 0-7 (otro texto),dce,0.2,0.6614181101322174
+tiny 0-7 (otro texto),dce,0.25,1.5624183118343353
+tiny 0-7 (otro texto),dce,0.3,1.0724321901798248
+tiny 0-7 (otro texto),dce,0.35,1.9431422054767609
+tiny 0-7 (otro texto),kl_int,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),kl_int,0.1,0.1343574821949005
+tiny 0-7 (otro texto),kl_int,0.15,0.3025476634502411
+tiny 0-7 (otro texto),kl_int,0.2,0.5205838978290558
+tiny 0-7 (otro texto),kl_int,0.25,0.7843121588230133
+tiny 0-7 (otro texto),kl_int,0.3,1.235423982143402
+tiny 0-7 (otro texto),kl_int,0.35,1.9431422054767609
+tiny 0-7 (otro texto),kl_fisher,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),kl_fisher,0.1,0.1343574821949005
+tiny 0-7 (otro texto),kl_fisher,0.15,0.3419220447540283
+tiny 0-7 (otro texto),kl_fisher,0.2,0.518610417842865
+tiny 0-7 (otro texto),kl_fisher,0.25,0.8353651165962219
+tiny 0-7 (otro texto),kl_fisher,0.3,1.6350515186786652
+tiny 0-7 (otro texto),kl_fisher,0.35,2.1711200773715973
+tiny 0-7 (otro texto),kl_fisher_pos,0.05,-0.0026317834854125977
+tiny 0-7 (otro texto),kl_fisher_pos,0.1,0.1343574821949005
+tiny 0-7 (otro texto),kl_fisher_pos,0.15,0.3419220447540283
+tiny 0-7 (otro texto),kl_fisher_pos,0.2,0.4677424132823944
+tiny 0-7 (otro texto),kl_fisher_pos,0.25,0.8353651165962219
+tiny 0-7 (otro texto),kl_fisher_pos,0.3,1.2064096331596375
+tiny 0-7 (otro texto),kl_fisher_pos,0.35,2.493285149335861

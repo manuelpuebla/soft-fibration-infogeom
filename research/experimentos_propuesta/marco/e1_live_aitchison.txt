@@ -1,0 +1,26 @@
+soporte vivo |S|: mediana 5390, p10 1523, p90 10891
+posiciones: las 4096 del supertrozo 4 (ventanas 16-19); IC por bootstrap de bloques de 256
+                      contraste             div         R  R_ic95_lo  R_ic95_hi     z_par  d_token_mediana  n95_tokens
+arch: Mamba-130m vs Pythia-160m           KLsym  1.303000   1.277000   1.333000 10.891000            0.341      23.337
+arch: Mamba-130m vs Pythia-160m              H2  1.259000   1.237000   1.287000 10.354000            0.340      23.391
+arch: Mamba-130m vs Pythia-160m              JS  1.242000   1.221000   1.268000 10.287000            0.338      23.749
+arch: Mamba-130m vs Pythia-160m A2 (V completo)  0.816000   0.815000   0.817000 -0.110000            5.628       0.085
+arch: Mamba-130m vs Pythia-160m          A2live  1.103000   1.059000   1.161000  0.098000            0.353      21.686
+arch: Mamba-130m vs Pythia-160m        A2live_w  1.121000   1.074000   1.179000  0.118000            0.373      19.454
+ arch: RWKV-169m vs Pythia-160m           KLsym  1.177000   1.156000   1.201000  6.376000            0.218      56.938
+ arch: RWKV-169m vs Pythia-160m              H2  1.158000   1.139000   1.179000  6.323000            0.217      57.470
+ arch: RWKV-169m vs Pythia-160m              JS  1.147000   1.128000   1.166000  6.232000            0.214      59.261
+ arch: RWKV-169m vs Pythia-160m A2 (V completo)  0.787000   0.786000   0.788000 -0.127000            6.688       0.061
+ arch: RWKV-169m vs Pythia-160m          A2live  0.997000   0.965000   1.037000 -0.003000            0.250      43.248
+ arch: RWKV-169m vs Pythia-160m        A2live_w  1.013000   0.980000   1.053000  0.013000            0.272      36.709
+    datos: dedup vs Pythia-160m           KLsym  1.080000   1.039000   1.134000  2.892000            0.058     816.467
+    datos: dedup vs Pythia-160m              H2  0.996000   0.987000   1.007000 -0.144000           -0.005         inf
+    datos: dedup vs Pythia-160m              JS  0.997000   0.988000   1.007000 -0.106000           -0.002         inf
+    datos: dedup vs Pythia-160m A2 (V completo)  6.525000   6.521000   6.530000  3.304000           51.490       0.001
+    datos: dedup vs Pythia-160m          A2live 35.752998  28.510000  44.665001 32.922001            0.247      44.510
+    datos: dedup vs Pythia-160m        A2live_w 44.932999  35.686001  56.087002 43.188999            0.234      49.474
+
+distancia media de cada semilla de 160m a las otras 9 (relativa a la mediana):
+  JS                1.01  0.99  1.02  0.97  1.00  0.98  1.00  0.99  1.00  1.01
+  A2 (V completo)   6.04  0.76  1.19  0.77  0.73  1.12  0.97  1.08  1.03  0.88
+  A2live            3.69  0.85  1.12  0.86  0.85  1.04  0.96  1.04  1.05  0.91

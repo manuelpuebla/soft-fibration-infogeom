@@ -1,0 +1,4 @@
+lam=0.2  C=64 fp32: piloto (segsum por resta) 3.0e-07 | segsum estable 3.0e-07 | secuencial 1.5e-07
+lam=1    C=64 fp32: piloto (segsum por resta) 1.4e-06 | segsum estable 2.6e-07 | secuencial 1.6e-07
+lam=3    C=64 fp32: piloto (segsum por resta) 2.7e-06 | segsum estable 3.1e-07 | secuencial 1.5e-07
+lam=8    C=64 fp32: piloto (segsum por resta) 3.4e-06 | segsum estable 3.7e-07 | secuencial 1.7e-07

@@ -1,0 +1,146 @@
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:178: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->{target}: rho={sp(MATS[proxy].mean(1), MATS[target].mean(1)):+.2f}  IC sem. parametrico (normal, sigma pooled) [{lo:+.2f}, {hi:+.2f}]")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:186: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  S->L = {sp(MATS['lmS'].mean(1), MATS['lmL'].mean(1)):.3f};  S@mid->S = {sp(MATS['lmS@mid'].mean(1), MATS['lmS'].mean(1)):.3f};  "
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:187: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  f"L@mid->L = {sp(MATS['lmL@mid'].mean(1), MATS['lmL'].mean(1)):.3f}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:211: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ss_arch = k * ((P.mean(1) - grand) ** 2).sum()
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:212: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ss_seed = a * ((P.mean(0) - grand) ** 2).sum()
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:221: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  f"medias por semilla={np.round(-P.mean(0).values, 4)}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:211: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ss_arch = k * ((P.mean(1) - grand) ** 2).sum()
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:212: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ss_seed = a * ((P.mean(0) - grand) ** 2).sum()
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:221: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  f"medias por semilla={np.round(-P.mean(0).values, 4)}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:227: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  sat = (P.mean(1) >= 0.95).sum()
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:228: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  rngs = (P.max(1) - P.min(1))
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:228: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  rngs = (P.max(1) - P.min(1))
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:230: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  f"mejora mitad->final media = {(P.mean(1) - MATS[t + '@mid'].mean(1)).mean():+.3f}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:232: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  rk_mq = MATS["mqar"].mean(1).rank(ascending=False)
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:233: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  rk_sm = MATS["syn_mean"].mean(1).rank(ascending=False)
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:236: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print("  Spearman entre sinteticas:", {f"{a}-{b}": round(sp(MATS[a].mean(1), MATS[b].mean(1)), 2) for a, b in itertools.combinations(SYN, 2)})
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:258: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  mS = -MATS["lmS"].mean(1)
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:261: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:9s}->lmS en top-4: rho={sp(MATS[proxy].mean(1).loc[top4], MATS['lmS'].mean(1).loc[top4]):+.2f}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:262: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  lmS->lmL en top-4: rho={sp(MATS['lmS'].mean(1).loc[top4], MATS['lmL'].mean(1).loc[top4]):+.2f}")
+/Users/manuelpuebla/Documents/claudio/gdl_info/research/experimentos_propuesta/embudo/revision/reanalisis.py:268: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print(f"  {proxy:8s}->lmS sin linattn (n=7): rho={sp(MATS[proxy].mean(1).loc[no_lin], MATS['lmS'].mean(1).loc[no_lin]):+.2f}")
+====================================================================================================
+R1  IC de Spearman con n = 8
+  nula exacta n=8: |rho| critico (dos colas, 5 %) = 0.714;  P(rho >= 0.7 | indep.) = 0.0288
+  rho=-0.24: IC95 Fisher-z (Bonett-Wright) n=8 [-0.81, +0.57]   n=20 [-0.62, +0.23]
+  rho=-0.05: IC95 Fisher-z (Bonett-Wright) n=8 [-0.73, +0.68]   n=20 [-0.48, +0.40]
+  rho=+0.21: IC95 Fisher-z (Bonett-Wright) n=8 [-0.59, +0.80]   n=20 [-0.26, +0.60]
+  rho=+0.70: IC95 Fisher-z (Bonett-Wright) n=8 [-0.11, +0.95]   n=20 [+0.32, +0.88]
+  rho=+0.98: IC95 Fisher-z (Bonett-Wright) n=8 [+0.84, +1.00]   n=20 [+0.94, +0.99]
+  Potencia / tasa de error (latente normal bivariado; rho_S poblacional = 6/pi*asin(r/2)):
+   rho_S pobl=0.00: n=8  P(obs<=0.21)=0.688  P(obs>=0.70)=0.031 | n=20 P(obs<=0.21)=0.814  P(obs>=0.70)=0.001
+   rho_S pobl=0.48: n=8  P(obs<=0.21)=0.218  P(obs>=0.70)=0.222 | n=20 P(obs<=0.21)=0.100  P(obs>=0.70)=0.087
+   rho_S pobl=0.68: n=8  P(obs<=0.21)=0.071  P(obs>=0.70)=0.456 | n=20 P(obs<=0.21)=0.007  P(obs>=0.70)=0.429
+   rho_S pobl=0.84: n=8  P(obs<=0.21)=0.014  P(obs>=0.70)=0.747 | n=20 P(obs<=0.21)=0.000  P(obs>=0.70)=0.890
+====================================================================================================
+R2  Pares resueltos e invertidos (proxy -> objetivo)
+   proxy target inv/res_obj[2se] inv/res_ambos[2se] inv/res_obj[t] inv/res_ambos[t] inv/res_obj[holm] inv/res_ambos[holm]
+    mqar    lmS            14/25              10/14          14/25            10/14             14/25                6/10
+    mqar    lmL            15/27              10/15          15/27            10/15             15/27                6/10
+ selcopy    lmS            14/25              12/20          14/25            12/20             14/25                9/15
+ selcopy    lmL            16/27              13/21          16/27            13/21             16/27                9/15
+  parity    lmS            11/25               8/21          11/25             8/21             11/25                8/18
+  parity    lmL            12/27               9/23          12/27             9/23             12/27                9/20
+syn_mean    lmS            14/25              11/21          14/25            11/20             14/25                8/14
+syn_mean    lmL            15/27              12/23          15/27            12/22             15/27                9/16
+  binomial 14/25 > 0.5: p = 0.345 (y los 25 pares no son independientes: salen de 8 rangos)
+  binomial 16/27 > 0.5 (selcopy->lmL): p = 0.221
+====================================================================================================
+R3  Bootstrap por semillas con k = 2-3 semillas
+  k=2: var_boot/var_verdadera de la media = 0.500  -> IC por semillas 0.71x mas angosto
+  k=3: var_boot/var_verdadera de la media = 0.667  -> IC por semillas 0.82x mas angosto
+  mqar     ->lmS: rho=-0.05  IC sem. parametrico (normal, sigma pooled) [-0.45, +0.17]
+  selcopy  ->lmS: rho=-0.17  IC sem. parametrico (normal, sigma pooled) [-0.33, -0.05]
+  parity   ->lmS: rho=+0.21  IC sem. parametrico (normal, sigma pooled) [+0.02, +0.43]
+  syn_mean ->lmS: rho=-0.05  IC sem. parametrico (normal, sigma pooled) [-0.14, +0.14]
+  lmS      ->lmL: rho=+0.98  IC sem. parametrico (normal, sigma pooled) [+0.93, +1.00]
+  lmS@mid  ->lmS: rho=+0.95  IC sem. parametrico (normal, sigma pooled) [+0.93, +1.00]
+====================================================================================================
+R4  Techo test-retest (Spearman entre semillas) frente a las concordancias reportadas
+  test-retest lmS      = 0.952
+  test-retest lmL      = 0.976
+  test-retest lmS@mid  = 0.952
+  test-retest lmL@mid  = 0.976
+  test-retest mqar     = 0.770
+  test-retest selcopy  = 0.881
+  test-retest parity   = 0.865
+  S->L = 0.976;  S@mid->S = 0.952;  L@mid->L = 0.976
+  lmS: rho(mitad, final) misma corrida = 0.976;  semilla distinta = 0.952
+  lmL: rho(mitad, final) misma corrida = 1.000;  semilla distinta = 0.976
+====================================================================================================
+R5  Mamba frente a Hyena: diferencia de perdida (mamba - hyena, nats; negativo = mamba mejor) por semilla
+  lmS semilla 0: mitad +0.0054   final -0.0174
+  lmS semilla 1: mitad +0.0101   final +0.0014
+  lmL semilla 0: mitad -0.0027   final -0.0195
+  lmL semilla 1: mitad +0.0051   final +0.0014
+size  arch  seed  loss_mid  loss_end
+   L hyena     0  3.190235  2.869017
+   L mamba     0  3.187509  2.849520
+   L hyena     1  3.196888  2.873574
+   L mamba     1  3.202005  2.874993
+   S hyena     0  3.282822  2.988619
+   S mamba     0  3.288258  2.971200
+   S hyena     1  3.278557  2.992075
+   S mamba     1  3.288618  2.993456
+====================================================================================================
+R6  Diseno pareado en LM: ANOVA de dos factores (arq + semilla) y SE pareado
+  lmS: efecto semilla F=6.92 p=0.034; SE dif. independiente=0.0116, pareado=0.0088; medias por semilla=[3.1443 3.1559]
+  lmL: efecto semilla F=8.25 p=0.024; SE dif. independiente=0.0088, pareado=0.0064; medias por semilla=[3.0534 3.0626]
+====================================================================================================
+R7  Sinteticas: saturacion y bimodalidad (exactitud final por semilla)
+  mqar    : arq con media >= 0.95: 1/8;  rango entre semillas > 0.3 en: ['attn', 'gdn'];  mejora mitad->final media = +0.137
+      {'attn': [np.float64(0.22), np.float64(0.89), np.float64(0.2)], 'deltanet': [np.float64(1.0), np.float64(1.0), np.float64(1.0)], 'gdn': [np.float64(0.64), np.float64(1.0), np.float64(1.0)], 'gla': [np.float64(0.37), np.float64(0.37), np.float64(0.37)], 'hyena': [np.float64(0.39), np.float64(0.38), np.float64(0.39)], 'linattn': [np.float64(0.21), np.float64(0.21), np.float64(0.22)], 'mamba': [np.float64(0.33), np.float64(0.36), np.float64(0.32)], 'retnet': [np.float64(0.78), np.float64(0.69), np.float64(0.77)]}
+  selcopy : arq con media >= 0.95: 1/8;  rango entre semillas > 0.3 en: ['gdn'];  mejora mitad->final media = +0.130
+      {'attn': [np.float64(0.9), np.float64(0.93), np.float64(0.94)], 'deltanet': [np.float64(0.99), np.float64(0.97), np.float64(0.91)], 'gdn': [np.float64(0.62), np.float64(0.96), np.float64(0.97)], 'gla': [np.float64(0.42), np.float64(0.35), np.float64(0.37)], 'hyena': [np.float64(0.57), np.float64(0.57), np.float64(0.59)], 'linattn': [np.float64(0.36), np.float64(0.36), np.float64(0.36)], 'mamba': [np.float64(0.06), np.float64(0.31), np.float64(0.15)], 'retnet': [np.float64(0.82), np.float64(0.76), np.float64(0.82)]}
+  parity  : arq con media >= 0.95: 2/8;  rango entre semillas > 0.3 en: [];  mejora mitad->final media = +0.079
+      {'attn': [np.float64(0.59), np.float64(0.69), np.float64(0.68)], 'deltanet': [np.float64(0.97), np.float64(0.98), np.float64(0.96)], 'gdn': [np.float64(0.97), np.float64(0.96), np.float64(0.99)], 'gla': [np.float64(0.63), np.float64(0.68), np.float64(0.75)], 'hyena': [np.float64(0.81), np.float64(0.76), np.float64(0.78)], 'linattn': [np.float64(0.56), np.float64(0.57), np.float64(0.57)], 'mamba': [np.float64(0.8), np.float64(0.8), np.float64(0.73)], 'retnet': [np.float64(0.91), np.float64(0.74), np.float64(0.81)]}
+  ranking syn_mean == ranking mqar: True
+  Spearman entre sinteticas: {'mqar-selcopy': np.float64(0.9), 'mqar-parity': np.float64(0.81), 'selcopy-parity': np.float64(0.5)}
+====================================================================================================
+R8  LR: arrepentimiento en sigma, con IC de sigma (chi2, 8 g.l.)
+  sigma lmS = 0.0116 (IC95 [0.0079, 0.0223], g.l.=8)
+  attn  : LRs=[np.float64(0.002), np.float64(0.004), np.float64(0.008), np.float64(0.016)]  perdidas=[np.float64(3.0545), np.float64(2.941), np.float64(2.8948), np.float64(3.036)]  arrepentimiento=0.160 = 13.7 sigma [7.2, 20.3]  optimo en el borde=False
+  gdn   : LRs=[np.float64(0.002), np.float64(0.004), np.float64(0.008)]  perdidas=[np.float64(3.0416), np.float64(2.8873), np.float64(2.8372)]  arrepentimiento=0.204 = 17.6 sigma [9.2, 26.0]  optimo en el borde=True
+  mamba : LRs=[np.float64(0.002), np.float64(0.004)]  perdidas=[np.float64(2.9712), np.float64(2.8327)]  arrepentimiento=0.139 = 11.9 sigma [6.2, 17.6]  optimo en el borde=True
+====================================================================================================
+R9  Sub-conjunto realista: las 4 mejores en LM (mamba, hyena, gdn, attn)
+  perdidas lmS: {'mamba': 2.9823, 'hyena': 2.9903, 'gdn': 3.0477, 'attn': 3.0615}  brecha max rel = 2.62 %
+  mqar     ->lmS en top-4: rho=-0.80
+  selcopy  ->lmS en top-4: rho=-1.00
+  parity   ->lmS en top-4: rho=+0.20
+  syn_mean ->lmS en top-4: rho=-0.80
+  lmS@mid  ->lmS en top-4: rho=+0.80
+  lmS->lmL en top-4: rho=+1.00
+  test-retest lmS en top-4: 0.8 ; lmL: 0.8
+  mqar    ->lmS sin linattn (n=7): rho=-0.57
+  selcopy ->lmS sin linattn (n=7): rho=-0.50
+  parity  ->lmS sin linattn (n=7): rho=-0.18

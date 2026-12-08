@@ -2,7 +2,7 @@
 title: "Puente gdl_info ↔ CDL: la geometría de la información como cociente graduado"
 subtitle: "Contexto, evidencia, puentes con Categorical Deep Learning y HilbNets, teoremas candidatos y usos (incluido entrenamiento de LLMs)"
 author: "Manuel Puebla"
-date: "8 de diciembre de 2026 (v2.2)"
+date: "8 de diciembre de 2026 (v2.3)"
 lang: es
 geometry: margin=2.5cm
 fontsize: 11pt
@@ -536,6 +536,18 @@ Si un grupo de Lie actúa sobre $P$ preservando $p_\theta$, la órbita es tangen
 
 *Relevancia.* La composición horizontal es exactamente el supuesto sin testear de los pipelines industriales de búsqueda de arquitecturas por sustitución de bloques, como Puzzle; ver P5.2 y §10.5.
 
+*Medido (8-dic, E3-lite de §10.6).* En GPT-2 small, con sustituciones de bloque sin entrenar (salto, atención local, media, atención o MLP de rango bajo):
+
+- **La suma de costos aislados ordena bien** los costos conjuntos: Spearman 0.93 en 120 pares y 0.86 en 60 tríos.
+- **Con KL la composición horizontal es superaditiva y local.** La interacción relativa mediana es +32 % entre bloques adyacentes, +14 % a distancia 2–4 y +1 % a distancia ≥ 5.
+- **El término cruzado de segundo orden se calcula sin medir pares.** Linealizando la red en las sustituciones, $\mathrm{KL}(p_0\Vert p_S)\approx\sum_c\mathrm{KL}_c+\sum_{c<d}G_{cd}$, con $G_{cd}=\mathrm{Cov}_{p_0}\big(\log\tfrac{p_c}{p_0},\log\tfrac{p_d}{p_0}\big)$ promediada sobre posiciones: es el producto interno de Fisher de las perturbaciones aisladas.
+  - Predice la interacción tan bien como una regla ajustada con 120 pares medidos: Spearman 0.70 contra 0.67.
+  - Reproduce la localidad sin usar la distancia entre bloques, y la sobrestima a distancia (+9 % contra +1 %).
+  - Explica poco en términos absolutos ($R^2\approx0.3$ en pares).
+- **Dentro de un optimizador hace falta acotarlo.** Sin guardas, el problema entero elige sustituciones fuera del régimen local y queda peor que Puzzle (+0.16 a +0.35 nats). Con los términos cruzados recortados a $\ge0$ es la mejor regla en el texto del experimento, pero en TinyStories sólo empata con Puzzle.
+
+Es técnica conocida en cuantización (CLADO) y en poda (Combinatorial Brain Surgeon), y la interacción local entre bloques vecinos ya está en SLEB. Lo abierto es si la interacción sobrevive a la destilación local de cada bloque, que es lo que hace Puzzle de verdad.
+
 ## 4.5 Usos (entrenamiento de LLMs)
 
 - **Poda de cabezas con Fisher y diagnóstico $\lVert T\rVert$** (P2.2; H8.1 + H8.3). Comparar contra Michel et al. (2019), con test pareado. P2.2 predice que el score cuadrático falla donde $\lVert T_z\rVert$ es grande.
@@ -591,7 +603,8 @@ Resultados:
   - Referencias de calibración: null euclídeo $\approx0.00$; aditivo proyectado al símplex 0.21; ancla logit 0.90; umbral 0.55.
   - $\beta$ es la pendiente de $\log\mathrm{std}$ contra $\log\mathrm{media}$ de las entradas de una fila bajo ruido en los embeddings. Para esa pendiente, un ruido lognormal puro da 1 y uno de Poisson 0.5. $\beta=0.77$ queda entre ambos y por debajo del ancla logit.
   - Hasta el 2026-12-07 las fuentes daban como referencia $\beta=2$ (lognormal) y $\beta=1$ (Poisson), que son pendientes de la **varianza**; ya están corregidas (ver `bitacora.md`). La conclusión cualitativa no cambia.
-- **[gdl_info: H7.8, tarea diagnóstica]** Para comparar filas crudas por vecinos gana **Bhattacharyya/Hellinger (≡ Fisher–Rao para ranking)**: 0.245 contra 0.053 de L2 en la tarea "cabeza de origen". KL es patológica (0.014, el azar) por soportes casi disjuntos. En *downstream* real las geometrías empatan.
+- **[gdl_info: H7.8, tarea diagnóstica]** Para comparar filas crudas por vecinos gana **Bhattacharyya/Hellinger (≡ Fisher–Rao para ranking)**, por poco: 0.245 contra 0.232 de KL y 0.195 de L2 en la tarea "cabeza de origen" (azar: 0.014). En *downstream* real las geometrías empatan.
+  - Hasta el 2026-12-08 las fuentes daban L2 0.053 y KL 0.014 (el azar) y leían "KL es patológica por soportes casi disjuntos". Era un artefacto de un bug de NumPy 1.26.4 con Python 3.14 (elisión de temporales); ya está corregido en las fuentes (ver `bitacora.md`).
 - **[gdl_info: H7.8c]** Para agrupar cabezas por perfiles **agregados** gana **L2**: estabilidad 0.932, contra KL 0.797 y Fisher 0.763. Al promediar, el ruido se vuelve aditivo.
 - **[gdl_info: H7.3]** Transporte óptimo: ganancia marginal sobre Fisher–Rao, y es el peor en el caso intercambiable.
 - **Salvedad (auditoría):** en sintético, la dualidad es en buena parte un **diccionario de consistencia** (se recupera en la geometría que se inyectó). Los resultados reales (H7.6, H7.8) son menos circulares.
@@ -714,7 +727,7 @@ Una cabeza de atención es la composición de un homomorfismo hacia el álgebra 
 2. **Promediar filas.** Promediar filas entre cabezas que comparten $V$ conmuta con el cálculo de la salida **sólo** con $\xi_m$. Es la sutileza de H8.2 ("los values no son distribuciones"), ahora precisa: la agregación de values es $m$-lineal en la fila.
 3. **Dos roles.**
    - **Agregar para calcular**: $\xi_m$, que conmuta con $V^\top$.
-   - **Comparar**: depende del objeto. Para filas crudas, Bhattacharyya/Hellinger (tarea diagnóstica de H7.8). Para perfiles agregados de cabezas, L2 (H7.8c).
+   - **Comparar**: depende del objeto. Para filas crudas, Bhattacharyya/Hellinger, apenas por delante de KL (tarea diagnóstica de H7.8). Para perfiles agregados de cabezas, L2 (H7.8c).
 
 **P3.4 (la invariancia fija la familia; el ruido elige el miembro).** `[CITAR Chentsov + Banerjee + Amari 2009]` `[PUENTE gdl_info]`
 
@@ -735,7 +748,8 @@ Apéndice A: con $p=(0.5,0.3,0.2)$ y $\sigma=0.3$, $\xi_m$ da $(0.500,0.300,0.20
 
 Dos predicciones falsables salen de acá `[ABIERTO]`:
 
-- con ruido logit, la distancia de Aitchison debería igualar o superar a KL (`gdl_info` nunca la probó);
+- con ruido logit, la distancia de Aitchison debería igualar o superar a KL (`gdl_info` nunca la probó).
+  - *Primer test real (8-dic, E1 de §10.6), negativo.* El ruido entre semillas de Pythia-160m sobre las distribuciones de siguiente token **es** gaussiano en log-cocientes sobre los tokens con probabilidad apreciable, así que el modelo logit vale. Pero para distinguir arquitecturas de semillas, Aitchison no le gana a JS: sobre el vocabulario completo falla (pone a las arquitecturas más cerca que las semillas, por ~1 900 tokens nunca vistos que difieren entre suites de semillas), y restringido y ponderado pierde a nivel de par. KL, Hellinger y JS dan lo mismo.
 - con ruido dirichlet, el centroide de Banerjee debería clasificar mejor y estimar peor que $\xi_m$.
 
 *Encaje en CDL.* Es la versión info-geométrica de [CDL §4]. La categoría (núcleos de Markov) fija la geometría salvo escala y $\alpha$; los datos eligen el miembro. Qué miembro depende del criterio (verosimilitud o insesgadez), y para el ruido dirichlet los dos criterios eligen **álgebras distintas** sobre el mismo portador.
@@ -925,13 +939,13 @@ Obstáculos:
 
 - P1.2 más allá de capas de Markov (es T4);
 - P2.2 como diagnóstico empírico (H8.3 en M2; su análogo en M1);
-- P2.5, la composición de costos de 2-celdas: la vertical queda resuelta con costos métricos (P5.2), falta la horizontal;
+- P2.5, la composición de costos de 2-celdas: la vertical queda resuelta con costos métricos (P5.2); la horizontal tiene su término cruzado de Fisher medido en un piloto sin entrenar (§10.6), falta después de destilar;
 - P3.2 ↔ H6.1: el experimento escort contra normalizada, barato y con dos resultados interpretables;
-- P3.4: Banerjee contra insesgadez, con dos predicciones falsables (Aitchison con ruido logit, centroide de Banerjee con dirichlet);
+- P3.4: Banerjee contra insesgadez, con dos predicciones falsables (Aitchison con ruido logit, ya con un primer test negativo en §10.6; centroide de Banerjee con dirichlet);
 - P3.5, la parte de eficiencia (T3);
 - P4.3 refinado a la divergencia de la fibra, y P4.4;
 - la línea de parámetros como medidas (§10.2–10.3), con la conjetura P5.6;
-- el término de interacción horizontal en pipelines de sustitución anclados a un modelo entrenado (P5.2, §10.5).
+- el término de interacción horizontal en pipelines de sustitución anclados a un modelo entrenado (P2.5, §10.5–10.6): de lo que el marco ofrece a la búsqueda de arquitecturas, es lo único que sobrevivió a los pilotos.
 
 §10 dice cómo atacar cada uno.
 
@@ -963,7 +977,7 @@ Estado: **práctica existente** (ya se hace), **hipótesis** (propuesta sin expe
 # 9. Límites y riesgos
 
 1. **Nada de esto está en los dos papers.** CDL no menciona fibraciones ni costos; HilbNets no menciona cocientes. Los puentes son nuestros.
-2. **Riesgo de "re-etiquetado".** Varios enunciados son elementales (P1.A, P1.1, P2.1, P2.3, P3.1, P3.3, P4.1, P4.2) o conocidos (P2.4, P3.4). Su valor depende de que **produzcan** algo testeable o un teorema no trivial. Los candidatos a eso están en §7 (lectura del mapa). Si ninguno rinde, la nota es sólo un glosario. La revisión del 8-dic encontró más antecedentes directos: P3.1 es un caso de Kolmogorov–Nagumo; P5.2 es la desigualdad triangular; la fusión de neuronas de §10.2 tiene arte previo (OT fusion, ZipIt!, Model Folding); y el costo anclado de P2.5 y P5.2 es el método de Puzzle.
+2. **Riesgo de "re-etiquetado".** Varios enunciados son elementales (P1.A, P1.1, P2.1, P2.3, P3.1, P3.3, P4.1, P4.2) o conocidos (P2.4, P3.4). Su valor depende de que **produzcan** algo testeable o un teorema no trivial. Los candidatos a eso están en §7 (lectura del mapa). Si ninguno rinde, la nota es sólo un glosario. La revisión del 8-dic encontró más antecedentes directos: P3.1 es un caso de Kolmogorov–Nagumo; P5.2 es la desigualdad triangular; la fusión de neuronas de §10.2 tiene arte previo (OT fusion, ZipIt!, Model Folding); y el costo anclado de P2.5 y P5.2 es el método de Puzzle. Los pilotos del 8-dic (§10.6) agregan: la cota telescópica de P5.2 es la desigualdad triangular y no sirve para elegir; Hellinger contra KL es un exponente; el término cruzado de Fisher de P2.5 es la técnica de CLADO; y la interacción local entre bloques está en SLEB.
 3. **KL no es una métrica.** El enriquecimiento de Lawvere requiere Hellinger, Fisher–Rao o variación total. La aditividad de KL existe sólo para proyecciones (Pitágoras), y no hay una teoría de 2-celdas "con costo KL" que componga en general.
 4. **M1 contra M2.** §4 vive en parámetros; §3, §5 y §6 en features y filas. Transferir hallazgos de M2 a M1 requiere un argumento que no está.
 5. **Circularidad sintética** (auditoría): la dualidad en sintético es un diccionario de consistencia. La evidencia que pesa es la real (H7.6, H7.8), y en *downstream* real las geometrías empatan.
@@ -1038,7 +1052,11 @@ donde $\mathrm{cost}^{(r)}$ es el costo de $s$ para el morfismo reparametrizado 
 - **Representabilidad no es aprendibilidad.** Como ínfimo sobre $\theta'$, el costo mide qué puede representar la arquitectura de llegada, no qué aprende. Una CNN entrenada embebida en una red densa cae en cuencas que la red densa no alcanza desde su inicialización (d'Ascoli et al. 2019). Sin presupuesto, además, todo colapsa (una red densa "cubre" a una CNN con unas $10^5$ veces más parámetros); a presupuesto fijo, el costo sí separa familias.
 - **Anclado a un modelo entrenado** $\hat\theta$, $\mathrm{cost}_{\hat\theta}(r)$ es la brecha de destilación a presupuesto: cuánto pierde la arquitectura de llegada al imitar lo que el padre aprendió. Ése es el método de Puzzle (NVIDIA, 2025), LANA (2022), DNA (2020) y DONNA (2021), y en esencia el de PostNAS (Jet-Nemotron, 2025), que encontró un bloque nuevo: puntajes locales de KL al padre por bloque, sumados en un problema entero, con destilación local barata (Puzzle usa ~1B tokens frente a los 15T del padre).
 - **Esos pipelines suponen aditividad horizontal**, que es P2.5. Con una métrica hay una cota telescópica: si $p_i$ reemplaza los primeros $i$ bloques, $d(p_0,p_n)\le\sum_id(p_{i-1},p_i)$, con cada término medido **en el contexto de los reemplazos anteriores**. La diferencia entre ese término y el puntaje de "reemplazar un solo bloque" es el **término de interacción**, que es medible. Con KL, que no es métrica, ni siquiera hay cota.
-- **Predicción falsable** `[ABIERTO]`: sumar puntajes de Hellinger (o $\sqrt{\mathrm{JS}}$) da mejor cota y quizá mejores elecciones que sumar KL. Nadie lo comparó; es el experimento E3 de §10.5.
+  - *Corrección (8-dic, pilotos de §10.6).* La cota telescópica es la desigualdad triangular, así que se cumple siempre: el "se cumple en el 100 % de los casos" del piloto E3 no es un hallazgo. Además, para medir su último término hay que construir el modelo compuesto, que ya da el costo exacto, de modo que **no sirve para elegir**. Lo que sí sirve es la cota con costos *aislados*, $d(p_0,p_S)\le\sum_{c\in S}d(p_0,p_c)$, que no es un teorema. En E3 se cumplió en el 98–100 % de los pares y tríos, pero es floja: sobrestima entre 1.3 y 1.6 veces.
+- **Predicción falsable** `[REFUTADA como efecto geométrico, 8-dic]`: sumar puntajes de Hellinger (o $\sqrt{\mathrm{JS}}$) da mejor cota y quizá mejores elecciones que sumar KL.
+  - Para costos chicos, $\mathrm{KL}\approx4H^2$ (en E3, ±2 % con KL ≤ 0.3), así que sumar Hellinger es sumar $\sqrt{\mathrm{KL}}$: un cambio de exponente en la regla de composición, no de geometría.
+  - En E3 cambió la elección en 1 de 7 presupuestos. Entre el 74 y el 88 % de la ganancia de la mejor regla con interacción lo da sumar $\sqrt{\mathrm{KL}}$ sin modelar nada.
+  - El problema entero elige justo donde el modelo de costos más se equivoca: el costo real de lo elegido fue, en mediana, 1.7 veces el predicho con la suma de KL, y hasta 3.4 veces.
 
 ## 10.2 Los parámetros como distribuciones
 
@@ -1142,12 +1160,32 @@ El 8-dic evaluamos una propuesta de sistema que inventa arquitecturas (agente, m
 
 - **"Eliminar regiones" con equivalencias aproximadas no se sostiene.** La relación no es transitiva, así que union-find y los e-graphs pierden la congruencia; el ínfimo en $\theta'$ mide representabilidad; y no hay ningún número de reducción. La deduplicación exacta (isomorfismos, e-graphs) no es de este marco.
 - **Nombre correcto: costos de sustitución anclados a un modelo entrenado.** Es un preorden con costos, no una equivalencia. Rinde como instrumento del embudo y de la conversión de modelos ya entrenados (tipo Puzzle o PostNAS), no como generador de arquitecturas. En la lista de ideas de la propuesta le corresponde un lugar medio, no el primero.
-- **Lo que el marco agrega ahí** es angosto y comprobable: el término de interacción horizontal (P2.5) con su cota métrica telescópica (P5.2), la bandera $\lVert T\rVert$ (§10.1, dirección 3), y la elección de la divergencia según el ruido de semilla que predice P3.4. Para la búsqueda de leyes de estado, P3.6 es un resultado negativo útil.
+- **Lo que el marco agrega ahí** es angosto y comprobable: el término de interacción horizontal (P2.5) con su cota métrica telescópica (P5.2), la bandera $\lVert T\rVert$ (§10.1, dirección 3), y la elección de la divergencia según el ruido de semilla que predice P3.4. Para la búsqueda de leyes de estado, P3.6 es un resultado negativo útil. *Después de los pilotos (§10.6) queda sólo el término cruzado de Fisher de P2.5; la cota telescópica y la elección de divergencia no aportaron.*
 - **Tres experimentos baratos**, en este orden:
   - **E1** (horas, sin entrenar): con familias abiertas entrenadas con los mismos datos y con varias semillas por tamaño (PolyPythias), medir si la distancia funcional entre arquitecturas supera a la distancia entre semillas, y si explica varianza de la pérdida a escala grande después de controlar por la pérdida a escala chica.
   - **E2** (gratis): guardar las salidas a lo largo de la escalera de fidelidad del embudo, para repetir E1 sobre candidatos nuevos.
   - **E3** (~$10^2$ GPU-h): un mini-Puzzle que compare sumar puntajes de Hellinger contra sumar KL y mida el término de interacción.
 - **Criterio para subirle el rango:** que E1 o E2 muestren poder explicativo con un intervalo que excluya 0, o que E3 muestre que puntuar con una métrica y modelar la interacción mejora las elecciones. Sin eso, el marco es un glosario útil más un par de diagnósticos.
+  - *Resultado (§10.6):* E1 no mostró poder explicativo más allá de la pérdida; E2 no se corrió; E3 mostró que modelar la interacción mejora algunas elecciones, pero no por la métrica. El rango no sube para el embudo de pre-entrenamiento; queda un experimento angosto de conversión.
+
+## 10.6 Pilotos del 8-dic: qué quedó
+
+Después de la evaluación de §10.5 pilotamos tres caminos para avanzar con la propuesta, cada uno con una revisión adversarial que reprodujo los números y atacó el método. Todo está en `research/experimentos_propuesta/` (`DECISION.md` es la síntesis; cada camino tiene su `INFORME.md` y su `REVISION.md`). Lo que toca a esta nota:
+
+- **E1, distancia funcional** (25 modelos con el mismo tokenizador: Pythia con 10 semillas a 160M y 3 en cada uno de los otros cuatro tamaños, Mamba-130m y RWKV-4-169m; 20 480 tokens de un libro publicado después de sus datos de entrenamiento):
+  - las arquitecturas se separan de las semillas, pero por poco: la distancia entre arquitecturas es $\approx1.2$ veces la distancia entre semillas;
+  - descontando el piso de semilla y la diferencia de pérdida, lo propio de la arquitectura es del 1 al 26 % del piso, según la especificación del ajuste;
+  - la única firma localizada (RWKV-4 copia peor) replica Zoology, y la ve igual la pérdida en esas posiciones;
+  - KL, Hellinger y JS son intercambiables; Aitchison falla (P3.4).
+  - Para un embudo: medir novedad o diversidad por la distribución de salida da casi lo mismo que mirar la pérdida.
+- **E3-lite, mini-Puzzle sin entrenar** (GPT-2 small, 60 sustituciones aisladas, 120 pares, 60 tríos, 7 presupuestos, re-medido en otras ventanas y en TinyStories): ver P2.5 y el alcance de P5.2. Queda el término cruzado de Fisher; caen la cota telescópica y Hellinger contra KL.
+- **Fuera del marco**, dos resultados que informan a la propuesta:
+  - **Embudo.** En un régimen de juguete, las tareas sintéticas no predijeron la pérdida de lenguaje, y la tasa de aprendizaje pesó más que la arquitectura. Ya hay checkpoints públicos con los mismos datos (8 arquitecturas a 1.3B y 2.7B; escaleras de 130M a 2.8B) que permiten medir la fidelidad del embudo unas diez veces más barato que reentrenar.
+  - **Compilador ley → forma por chunks.** Una plantilla de la clase "diagonal menos rango bajo" cubre 9 de 13 leyes, pero los kernels genéricos de flash-linear-attention y FlexLinearAttention ya ocupan casi todo ese lugar. Sobrevive elegir el método numérico según los datos.
+- **Decisión.**
+  - **NO-GO** para el marco dentro del embudo de pre-entrenamiento.
+  - **GO** a un solo experimento de conversión tipo Puzzle, de unas 2 semanas y ~10 H100-h. Hipótesis pre-registradas: (a) el término cruzado de Fisher, estimado con las corridas aisladas, predice la interacción después de destilar localmente cada bloque; (b) con guardas, le gana a Puzzle y a la re-puntuación iterativa de SLEB.
+  - Si (a) falla o (b) no le gana a SLEB, se cierra.
 
 ---
 
@@ -1236,6 +1274,15 @@ El 8-dic evaluamos una propuesta de sistema que inventa arquitecturas (agente, m
 - Rotskoff, G. et al. Global convergence of neuron birth-death dynamics. ICML 2019. Kandasamy, K. et al. Neural architecture search with Bayesian optimisation and optimal transport (NASBOT/OTMANN). NeurIPS 2018.
 - Gu, A. et al. HiPPO: recurrent memory with optimal polynomial projections. NeurIPS 2020. Su, J. et al. RoFormer. *Neurocomputing* 568, 2024.
 - Yang, J., Rao, W., Dehmamy, N., Walters, R., Yu, R. Symmetry-informed governing equation discovery. NeurIPS 2024. Chen, A., Yang, J., Yu, R. Governing equation discovery with relaxed symmetry constraints. TAG-DS 2025.
+
+**Pilotos del 8-dic (§10.6).** Las verificaron los revisores de `research/experimentos_propuesta/`; los detalles están en cada `REVISION.md`.
+
+- Kim, J. et al. SLEB: streamlining LLMs through redundancy verification and elimination of transformer blocks. arXiv:2402.09025, 2024.
+- Deng, J. et al. CLADO: cross-layer dependency aware mixed-precision quantization. arXiv:2307.05657, 2023. Yu, X. et al. The combinatorial brain surgeon: pruning weights that cancel one another in neural networks. ICML 2022, arXiv:2203.04466.
+- van der Wal, O. et al. PolyPythias: stability and outliers across fifty language model pre-training runs. ICLR 2025, arXiv:2503.09543.
+- Arora, S. et al. Zoology: measuring and improving recall in efficient language models. arXiv:2312.04927, 2023.
+- FlexLinearAttention: compiling a unified abstraction into scalable kernels for linear attention. ICLR 2026.
+- Checkpoints públicos con datos comunes: `fla-hub/*-{1.3B,2.7B}-100B` (SlimPajama) y `state-spaces/mamba{,2}-*` (Pile).
 
 ---
 
@@ -1383,3 +1430,11 @@ La v1 pasó por tres revisores independientes: matemática adversarial, coherenc
 - §10.2–10.3: arte previo de fusión de neuronas y de P5.6; la simetría como sesgo de búsqueda.
 - §10.5 nuevo y §9: lugar del marco en un sistema de descubrimiento; antecedentes que reducen la novedad.
 - Apéndice A: P3.6, y salida corrida con NumPy 2.5.5 por el bug de NumPy 1.26.4 con Python 3.14.
+
+**v2.3 (8-dic-2026).** Incorpora los pilotos de `research/experimentos_propuesta/` y la auditoría completa del bug de NumPy:
+
+- H7.8, tarea diagnóstica (§5): las cifras de L2 (0.053) y KL (0.014) eran un artefacto del bug de NumPy 1.26.4 con Python 3.14. Los valores correctos son 0.195 y 0.232: KL no es patológica y Hellinger gana por poco. También H7.6b: la dualidad en redes reales se cumple 9 de 9.
+- P2.5: medición de la composición horizontal y del término cruzado de Fisher (sin entrenar); antecedentes CLADO, Combinatorial Brain Surgeon y SLEB.
+- P5.2: la cota telescópica es la desigualdad triangular y no sirve para elegir; la predicción Hellinger contra KL queda refutada como efecto geométrico (es un exponente).
+- P3.4: primer test real de la predicción de Aitchison con ruido logit, negativo.
+- §7, §9 y §10.5 actualizados; §10.6 nuevo, con los resultados y la decisión.

@@ -11,8 +11,8 @@ Programa experimental que extiende las **simetrías de fibración en Geometric D
 > **Tesis.** Una fibración suave es la elección de un punto en una **superficie de trade-off**:
 > su estructura es la tensión **fidelidad↔separabilidad** (ANOVA de Bregman, `within+between=total`),
 > con dos palancas — **resolución K** y **geometría**. La geometría correcta es **la que matchea el
-> ruido** (la *dualidad*: additive→L2, logit/dirichlet→KL, picudo→Bhattacharyya/Hellinger,
-> ≡ Fisher–Rao para ranking); elegir K es un problema variacional abierto. La info-geometría **no es
+> ruido** (la *dualidad*: additive→L2, logit/dirichlet→KL; en filas picudas Hellinger,
+> ≡ Fisher–Rao para ranking, apenas por delante de KL); elegir K es un problema variacional abierto. La info-geometría **no es
 > monolítica** (KL/Bregman vs la rama de solapamiento Bhattacharyya/Hellinger). *(En sintético, la
 > dualidad es en buena parte un diccionario de consistencia — ver la auditoría.)*
 
@@ -22,8 +22,9 @@ Programa experimental que extiende las **simetrías de fibración en Geometric D
 Dos aportes: **(1) a GDL/Velarde** — fibración suave/distribucional, robusta donde la exacta es
 quebradiza, validada en las redes biológicas de Makse; **(2) a LLMs/atención** — el ruido de la
 atención es info-geométrico (multiplicativo, β=0.77), las cabezas son fibras suaves podables (efecto
-direccional), y la geometría apareada para atención cruda es la rama de solapamiento
-**Bhattacharyya/Hellinger** (≡ Fisher–Rao para ranking), **no KL** (patológico en soportes casi disjuntos).
+direccional), y en atención cruda la info-geometría le gana a L2 por poco (Hellinger 0.245, KL 0.232, L2 0.195).
+*(Hasta el 8-dic-2026 decíamos que KL era patológico ahí; era un artefacto de un bug de NumPy 1.26.4
+con Python 3.14. Ver `research/bitacora.md`.)*
 
 ---
 

@@ -1,0 +1,51 @@
+A5 DeltaNet: condicionamiento del sistema UT.  err = error global vs ref fp64; seq = recurrencia en la misma precision
+A5 dk=16 claves aleatorias      beta U(0,1)   C=64 fp32: 4.1e-07/2.8e-07 (x1.5) ; C=64 bf16e: 6.9e-03/4.5e-03 (x1.5) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 6.3e-07/2.8e-07 (x2.3) ; C=128 bf16e: 7.9e-03/4.5e-03 (x1.8) ; C=128 max|(I+M)^-1|=1.0e+00
+A5 dk=16 claves aleatorias      beta U(1.9,2) C=64 fp32: 1.9e-06/7.7e-07 (x2.4) ; C=64 bf16e: 2.6e-02/1.4e-02 (x1.9) ; C=64 max|(I+M)^-1|=1.7e+00 ; C=128 fp32: 2.2e-06/7.7e-07 (x2.9) ; C=128 bf16e: 2.6e-02/1.4e-02 (x1.9) ; C=128 max|(I+M)^-1|=1.7e+00
+A5 dk=16 claves aleatorias      beta =2       C=64 fp32: 2.4e-06/1.3e-06 (x1.8) ; C=64 bf16e: 4.7e-02/2.4e-02 (x2.0) ; C=64 max|(I+M)^-1|=1.8e+00 ; C=128 fp32: 4.1e-06/1.3e-06 (x3.0) ; C=128 bf16e: 3.9e-02/2.4e-02 (x1.6) ; C=128 max|(I+M)^-1|=1.8e+00
+A5 dk=16 claves correlacionadas beta U(0,1)   C=64 fp32: 7.5e-07/8.8e-07 (x0.9) ; C=64 bf16e: 2.2e-02/1.9e-02 (x1.1) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 9.8e-07/8.8e-07 (x1.1) ; C=128 bf16e: 2.6e-02/1.9e-02 (x1.4) ; C=128 max|(I+M)^-1|=1.0e+00
+A5 dk=16 claves correlacionadas beta U(1.9,2) C=64 fp32: 4.2e-06/1.1e-06 (x3.6) ; C=64 bf16e: 4.9e-02/1.2e-02 (x4.0) ; C=64 max|(I+M)^-1|=2.0e+00 ; C=128 fp32: 6.5e-06/1.1e-06 (x5.7) ; C=128 bf16e: 4.8e-02/1.2e-02 (x4.0) ; C=128 max|(I+M)^-1|=2.0e+00
+A5 dk=16 claves correlacionadas beta =2       C=64 fp32: 1.5e-05/3.6e-06 (x4.2) ; C=64 bf16e: 1.1e-01/7.3e-02 (x1.5) ; C=64 max|(I+M)^-1|=2.0e+00 ; C=128 fp32: 3.8e-05/3.6e-06 (x10.7) ; C=128 bf16e: 9.0e-02/7.3e-02 (x1.2) ; C=128 max|(I+M)^-1|=2.0e+00
+A5 dk=64 claves aleatorias      beta U(0,1)   C=64 fp32: 4.7e-07/4.1e-07 (x1.2) ; C=64 bf16e: 4.7e-03/4.1e-03 (x1.1) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 6.4e-07/4.1e-07 (x1.6) ; C=128 bf16e: 5.5e-03/4.1e-03 (x1.3) ; C=128 max|(I+M)^-1|=1.0e+00
+A5 dk=64 claves aleatorias      beta U(1.9,2) C=64 fp32: 1.4e-06/9.5e-07 (x1.5) ; C=64 bf16e: 1.9e-02/1.2e-02 (x1.6) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 1.8e-06/9.5e-07 (x1.9) ; C=128 bf16e: 1.8e-02/1.2e-02 (x1.5) ; C=128 max|(I+M)^-1|=1.0e+00
+A5 dk=64 claves aleatorias      beta =2       C=64 fp32: 1.8e-06/1.1e-06 (x1.6) ; C=64 bf16e: 2.1e-02/1.4e-02 (x1.4) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 2.3e-06/1.1e-06 (x2.1) ; C=128 bf16e: 2.3e-02/1.4e-02 (x1.6) ; C=128 max|(I+M)^-1|=1.1e+00
+A5 dk=64 claves correlacionadas beta U(0,1)   C=64 fp32: 1.1e-06/7.1e-07 (x1.6) ; C=64 bf16e: 2.2e-02/1.4e-02 (x1.6) ; C=64 max|(I+M)^-1|=1.0e+00 ; C=128 fp32: 1.4e-06/7.1e-07 (x1.9) ; C=128 bf16e: 2.4e-02/1.4e-02 (x1.7) ; C=128 max|(I+M)^-1|=1.0e+00
+A5 dk=64 claves correlacionadas beta U(1.9,2) C=64 fp32: 8.3e-06/1.1e-06 (x7.9) ; C=64 bf16e: 4.1e-02/7.8e-03 (x5.2) ; C=64 max|(I+M)^-1|=2.0e+00 ; C=128 fp32: 1.2e-05/1.1e-06 (x11.3) ; C=128 bf16e: 4.9e-02/7.8e-03 (x6.2) ; C=128 max|(I+M)^-1|=2.0e+00
+A5 dk=64 claves correlacionadas beta =2       C=64 fp32: 1.6e-05/1.8e-06 (x9.1) ; C=64 bf16e: 6.8e-02/1.8e-02 (x3.8) ; C=64 max|(I+M)^-1|=2.0e+00 ; C=128 fp32: 3.2e-05/1.8e-06 (x17.9) ; C=128 bf16e: 4.6e-02/1.8e-02 (x2.6) ; C=128 max|(I+M)^-1|=2.0e+00
+A6 umbral de la bajada factorizada (ley diagonal tipo GLA).  Canal 0 con log-decaimiento constante Lambda/C;
+   k[...,0] = c (resto aleatorio, ||k||=1).  Prediccion del piloto: falla sii Lambda > 88.72 (fp32/bf16e) u 11.09 (fp16e).
+A6 fp32  c=1     acierto 8/8  86:.(1e-07) 88:.(3e-07) 88.6:.(1e-06) 88.8:X(inf) 89:X(inf) 90:X(inf) 91:X(inf) 92:X(inf)
+A6 fp32  c=0.125 acierto 8/8  86:.(3e-07) 88:.(3e-07) 88.6:.(2e-07) 88.8:X(inf) 89:X(inf) 90:X(inf) 91:X(inf) 92:X(inf)
+A6 fp32  c=0.01  acierto 8/8  86:.(3e-07) 88:.(3e-07) 88.6:.(2e-07) 88.8:X(inf) 89:X(inf) 90:X(inf) 91:X(inf) 92:X(inf)
+A6 fp16e c=1     acierto 14/14  7:.(5e-04) 8:.(4e-04) 9:.(7e-04) 10:.(2e-03) 10.5:.(3e-03) 11:.(5e-03) 11.5:X(inf) 12:X(inf) 13:X(inf) 14:X(inf) 15:X(inf) 16:X(inf) 17:X(inf) 18:X(inf)
+A6 fp16e c=0.125 acierto 11/14  7:.(5e-04) 8:.(5e-04) 9:.(4e-04) 10:.(5e-04) 10.5:.(5e-04) 11:.(6e-04) 11.5:.!(7e-04) 12:.!(1e-03) 13:.!(3e-03) 14:X(inf) 15:X(inf) 16:X(inf) 17:X(inf) 18:X(inf)
+A6 fp16e c=0.01  acierto 9/14  7:.(5e-04) 8:.(4e-04) 9:.(4e-04) 10:.(5e-04) 10.5:.(5e-04) 11:.(4e-04) 11.5:.!(5e-04) 12:.!(5e-04) 13:.!(5e-04) 14:.!(7e-04) 15:.!(1e-03) 16:X(inf) 17:X(inf) 18:X(inf)
+A9 DeltaNet beta en (0,2) lam=0.2  fp32  global: chunk 5.4e-07 seq 3.9e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 7.4e-07 seq 7.2e-07
+A9 DeltaNet beta en (0,2) lam=0.2  bf16e global: chunk 6.0e-03 seq 4.2e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 4.7e-02 seq 4.6e-02
+A9 DeltaNet beta en (0,2) lam=3    fp32  global: chunk 5.4e-07 seq 3.9e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 7.4e-07 seq 7.2e-07
+A9 DeltaNet beta en (0,2) lam=3    bf16e global: chunk 6.0e-03 seq 4.2e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 4.7e-02 seq 4.6e-02
+A9 diagonal (GLA)         lam=0.2  fp32  global: chunk 2.5e-07 seq 1.4e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 6.6e-07 seq 6.3e-07
+A9 diagonal (GLA)         lam=0.2  bf16e global: chunk 3.8e-03 seq 4.0e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 3.9e-02 seq 3.3e-02
+A9 diagonal (GLA)         lam=3    fp32  global: chunk 2.4e-06 seq 2.1e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 1.7e-05 seq 1.8e-06
+A9 diagonal (GLA)         lam=3    bf16e global: chunk 4.6e-03 seq 4.2e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 4.2e-02 seq 4.2e-02
+A9 escalar (Mamba-2/SSD)  lam=0.2  fp32  global: chunk 3.0e-07 seq 1.5e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 5.3e-07 seq 7.1e-07
+A9 escalar (Mamba-2/SSD)  lam=0.2  bf16e global: chunk 3.7e-03 seq 3.7e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 4.5e-02 seq 4.7e-02
+A9 escalar (Mamba-2/SSD)  lam=3    fp32  global: chunk 2.7e-06 seq 1.5e-07 | por posicion (max_t ||e_t||/||o_t||): chunk 9.0e-06 seq 5.8e-06
+A9 escalar (Mamba-2/SSD)  lam=3    bf16e global: chunk 4.6e-03 seq 3.7e-03 | por posicion (max_t ||e_t||/||o_t||): chunk 1.3e-01 seq 1.4e-01
+        5,92 real         5,54 user         0,42 sys
+           506232832  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               53896  page reclaims
+                 115  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1080  voluntary context switches
+                5465  involuntary context switches
+         49230764565  instructions retired
+         18049330213  cycles elapsed
+           312215872  peak memory footprint

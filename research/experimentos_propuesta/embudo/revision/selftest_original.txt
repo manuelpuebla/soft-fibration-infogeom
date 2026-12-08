@@ -1,0 +1,29 @@
+gla 1.7763568394002505e-14
+delta 3.9968028886505635e-15
+gdelta 2.6645352591003757e-15
+scan 5.773159728050814e-15
+causal {'attn': (0.0, 8.946494901632027), 'linattn': (0.0, 7.542950239597512), 'gla': (0.0, 6.07990131685167), 'deltanet': (0.0, 3.3270171936124573), 'gdn': (0.0, 6.460237335925854), 'mamba': (0.0, 8.15595467045154), 'hyena': (3.552713678800501e-15, 5.815524299563995), 'retnet': (0.0, 5.986383269685063)}
+attn      D= 64 L=2 non-emb=   97600 total=  228672
+attn      D=128 L=2 non-emb=  395904 total=  658048
+attn      D=128 L=4 non-emb=  791680 total= 1053824
+linattn   D= 64 L=2 non-emb=   97600 total=  228672
+linattn   D=128 L=2 non-emb=  395904 total=  658048
+linattn   D=128 L=4 non-emb=  791680 total= 1053824
+gla       D= 64 L=2 non-emb=   97728 total=  228800
+gla       D=128 L=2 non-emb=  396096 total=  658240
+gla       D=128 L=4 non-emb=  792064 total= 1054208
+deltanet  D= 64 L=2 non-emb=   99460 total=  230532
+deltanet  D=128 L=2 non-emb=  393928 total=  656072
+deltanet  D=128 L=4 non-emb=  787728 total= 1049872
+gdn       D= 64 L=2 non-emb=   98700 total=  229772
+gdn       D=128 L=2 non-emb=  390872 total=  653016
+gdn       D=128 L=4 non-emb=  781616 total= 1043760
+mamba     D= 64 L=2 non-emb=   97344 total=  228416
+mamba     D=128 L=2 non-emb=  393344 total=  655488
+mamba     D=128 L=4 non-emb=  786560 total= 1048704
+hyena     D= 64 L=2 non-emb=   99520 total=  230592
+hyena     D=128 L=2 non-emb=  395136 total=  657280
+hyena     D=128 L=4 non-emb=  790144 total= 1052288
+retnet    D= 64 L=2 non-emb=   99712 total=  230784
+retnet    D=128 L=2 non-emb=  391872 total=  654016
+retnet    D=128 L=4 non-emb=  783616 total= 1045760

@@ -1,0 +1,15 @@
+target,rule,spec,pred_obj
+0.05,kl_fisher,1:skip,0.09264770615845919
+0.05,kl_fisher_pos,1:skip,0.09264770615845919
+0.1,kl_fisher,1:skip|8:skip,0.2183140004929811
+0.1,kl_fisher_pos,1:skip|8:skip,0.2183140004929811
+0.15,kl_fisher,1:skip|8:skip|10:attn_svd|11:mlp_svd,0.3791733529162897
+0.15,kl_fisher_pos,1:skip|8:skip|10:attn_svd|11:mlp_svd,0.40652733444470346
+0.2,kl_fisher,1:skip|8:skip|9:skip|11:mlp_svd,0.5303048730681877
+0.2,kl_fisher_pos,1:skip|2:skip|8:skip|11:mlp_svd,0.5449403106568553
+0.25,kl_fisher,1:skip|2:skip|8:skip|9:skip|10:attn_svd,0.7020686167671389
+0.25,kl_fisher_pos,1:skip|2:skip|8:skip|9:skip|10:attn_svd,0.7157448676714324
+0.3,kl_fisher,2:skip|5:skip|7:skip|8:skip|9:attn_svd|11:skip,0.9580893599218054
+0.3,kl_fisher_pos,1:skip|2:skip|6:skip|8:skip|9:skip|10:attn_svd,1.0358270865911479
+0.35,kl_fisher,2:skip|5:skip|7:skip|8:skip|9:skip|11:skip,1.026550321256791
+0.35,kl_fisher_pos,1:skip|2:skip|6:skip|8:skip|9:skip|10:skip,1.3319616212644363

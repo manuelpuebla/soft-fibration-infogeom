@@ -1,0 +1,9 @@
+fase,etapa,descripcion,h100h_bajo,h100h_alto
+3m,A1 ruido,2 arq x 5 semillas a 125M/2.5B y 350M/7B,116,186
+3m,A2 sinteticas,"20 arq x 10 tareas x 3 semillas x 3 LR, modelos de 2-4 capas (~10M, 100M tokens)",152,607
+3m,A3 escalera chica,20 arq: 60M/1.2B y 125M/2.5B con 4 LR; 350M/7B con LR transferido y 2 semillas,542,868
+3m,A4 referencia 1.3B,"20 arq a 1.3B/100B, 1 semilla",10954,17526
+3m,A4b semillas extra,2a semilla a 1.3B/100B para las 6 mejores,3286,5258
+6m,B1 referencia 7B,4 arq a 7B/150B (top-2 a 1.3B + 2 elegidas para probar inversiones),17695,28311
+6m,B2 curvas,"2 tamanos intermedios (180M/3.6B, 760M/15B) x 20 arq para ajustar y extrapolar",1015,1624
+6m,B3 prueba ciega,embudo validado sobre 6 variantes nuevas: escalera chica; 1.3B/100B para las 6 (1 semilla) y 2 semillas mas para las 2 que elige el embudo,5632,9012

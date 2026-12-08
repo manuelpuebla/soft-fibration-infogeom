@@ -1,0 +1,119 @@
+[   2.4s] d=16 escalar (Mamba-2/SSD)
+[   3.2s] d=16 diagonal (GLA)
+[   4.2s] d=16 DeltaNet
+[   5.1s] d=16 Gated DeltaNet
+[   6.4s] d=16 KDA (diag*Householder)
+[   8.0s] d=16 DeltaProduct n_h=2
+[   9.7s] d=16 DPLR (RWKV-7)
+[  10.9s] d=32 escalar (Mamba-2/SSD)
+[  12.4s] d=32 diagonal (GLA)
+[  13.9s] d=32 DeltaNet
+[  15.5s] d=32 Gated DeltaNet
+[  17.9s] d=32 KDA (diag*Householder)
+[  20.8s] d=32 DeltaProduct n_h=2
+[  23.9s] d=32 DPLR (RWKV-7)
+[  27.6s] d=64 escalar (Mamba-2/SSD)
+[  31.8s] d=64 diagonal (GLA)
+[  36.1s] d=64 DeltaNet
+[  41.3s] d=64 Gated DeltaNet
+[  47.5s] d=64 KDA (diag*Householder)
+[  51.9s] d=64 DeltaProduct n_h=2
+[  57.7s] d=64 DPLR (RWKV-7)
+[  67.3s] d=128 escalar (Mamba-2/SSD)
+[  74.0s] d=128 diagonal (GLA)
+[  78.4s] d=128 DeltaNet
+[  82.9s] d=128 Gated DeltaNet
+[  89.0s] d=128 KDA (diag*Householder)
+[  95.2s] d=128 DeltaProduct n_h=2
+[ 102.5s] d=128 DPLR (RWKV-7)
+Costo en cpu (N=2 cabezas, L=2048, C=64, torch threads=2).  t en ms (mediana).
+
+escalar (Mamba-2/SSD)
+  d= 16: secuencial[fp32]=107.65ms/0.0052GF/0.0MiB; scan denso dxd[fp32]=43.692ms/0.1359GF/16.0MiB; chunk generico[fp32]=6.396ms/0.021GF/1.5MiB; a mano (SSD)[fp32]=4.291ms/0.021GF/0.0MiB
+         scan/gen=6.8x, seq/gen=16.8x, vel. gen relativa a mano=0.67x
+  d= 32: secuencial[fp32]=118.736ms/0.021GF/0.01MiB; scan denso dxd[fp32]=96.722ms/1.0787GF/64.0MiB; chunk generico[fp32]=8.033ms/0.0503GF/2.0MiB; a mano (SSD)[fp32]=7.501ms/0.0503GF/0.0MiB
+         scan/gen=12.0x, seq/gen=14.8x, vel. gen relativa a mano=0.93x
+  d= 64: secuencial[fp32]=194.144ms/0.0839GF/0.03MiB; scan denso dxd[fp32]=446.839ms/8.5962GF/256.0MiB; chunk generico[fp32]=13.468ms/0.1342GF/3.0MiB; a mano (SSD)[fp32]=9.535ms/0.1342GF/0.0MiB
+         scan/gen=33.2x, seq/gen=14.4x, vel. gen relativa a mano=0.71x
+  d=128: secuencial[fp32]=259.234ms/0.3355GF/0.12MiB; scan denso dxd[fp32]=2100.914ms/68.6356GF/1024.0MiB; chunk generico[fp32]=16.588ms/0.4027GF/5.0MiB; a mano (SSD)[fp32]=13.635ms/0.4027GF/0.0MiB
+         scan/gen=126.7x, seq/gen=15.6x, vel. gen relativa a mano=0.82x
+
+diagonal (GLA)
+  d= 16: secuencial[fp32]=103.369ms/0.0052GF/0.0MiB; scan denso dxd[fp32]=38.116ms/0.1359GF/16.0MiB; chunk generico[fp32]=5.503ms/0.021GF/1.5MiB; chunk generico pairwise[fp32]=28.27ms/0.021GF/17.5MiB
+         scan/gen=6.9x, seq/gen=18.8x
+  d= 32: secuencial[fp32]=119.041ms/0.021GF/0.01MiB; scan denso dxd[fp32]=115.829ms/1.0787GF/64.0MiB; chunk generico[fp32]=11.521ms/0.0503GF/2.0MiB; chunk generico pairwise[fp32]=49.796ms/0.0503GF/34.0MiB
+         scan/gen=10.1x, seq/gen=10.3x
+  d= 64: secuencial[fp32]=155.972ms/0.0839GF/0.03MiB; scan denso dxd[fp32]=443.873ms/8.5962GF/256.0MiB; chunk generico[fp32]=13.777ms/0.1342GF/3.0MiB; chunk generico pairwise[fp32]=122.912ms/0.1342GF/67.0MiB
+         scan/gen=32.2x, seq/gen=11.3x
+  d=128: secuencial[fp32]=238.133ms/0.3355GF/0.12MiB; scan denso dxd[fp32]=1211.219ms/68.6356GF/1024.0MiB; chunk generico[fp32]=16.226ms/0.4027GF/5.0MiB; chunk generico pairwise[fp32]=161.648ms/0.4027GF/133.0MiB
+         scan/gen=74.6x, seq/gen=14.7x
+
+DeltaNet
+  d= 16: secuencial[fp32]=134.687ms/0.0084GF/0.0MiB; scan denso dxd[fp32]=51.507ms/0.1359GF/16.0MiB; chunk generico[fp32]=7.517ms/0.0398GF/2.0MiB; chunk generico sin R9[fp32]=8.925ms/0.0755GF/3.25MiB; a mano (WY/UT)[fp32]=5.565ms/0.0398GF/0.0MiB
+         scan/gen=6.9x, seq/gen=17.9x, vel. gen relativa a mano=0.74x
+  d= 32: secuencial[fp32]=154.613ms/0.0336GF/0.01MiB; scan denso dxd[fp32]=109.079ms/1.0787GF/64.0MiB; chunk generico[fp32]=8.555ms/0.0923GF/3.0MiB; chunk generico sin R9[fp32]=13.694ms/0.1678GF/4.5MiB; a mano (WY/UT)[fp32]=10.037ms/0.0923GF/0.0MiB
+         scan/gen=12.8x, seq/gen=18.1x, vel. gen relativa a mano=1.17x
+  d= 64: secuencial[fp32]=264.21ms/0.1342GF/0.03MiB; scan denso dxd[fp32]=448.928ms/8.5962GF/256.0MiB; chunk generico[fp32]=11.376ms/0.2349GF/5.0MiB; chunk generico sin R9[fp32]=16.798ms/0.4027GF/7.0MiB; a mano (WY/UT)[fp32]=11.412ms/0.2349GF/0.0MiB
+         scan/gen=39.5x, seq/gen=23.2x, vel. gen relativa a mano=1.00x
+  d=128: secuencial[fp32]=283.138ms/0.5369GF/0.12MiB; scan denso dxd[fp32]=732.406ms/68.6356GF/1024.0MiB; chunk generico[fp32]=12.288ms/0.6711GF/9.0MiB; chunk generico sin R9[fp32]=19.578ms/1.0737GF/12.0MiB; a mano (WY/UT)[fp32]=13.555ms/0.6711GF/0.0MiB
+         scan/gen=59.6x, seq/gen=23.0x, vel. gen relativa a mano=1.10x
+
+Gated DeltaNet
+  d= 16: secuencial[fp32]=159.991ms/0.0094GF/0.0MiB; scan denso dxd[fp32]=47.574ms/0.1694GF/16.0MiB; chunk generico[fp32]=9.923ms/0.0398GF/2.0MiB
+         scan/gen=4.8x, seq/gen=16.1x
+  d= 32: secuencial[fp32]=174.074ms/0.0377GF/0.01MiB; scan denso dxd[fp32]=141.891ms/1.3472GF/64.0MiB; chunk generico[fp32]=13.151ms/0.0923GF/3.0MiB
+         scan/gen=10.8x, seq/gen=13.2x
+  d= 64: secuencial[fp32]=399.583ms/0.151GF/0.03MiB; scan denso dxd[fp32]=619.286ms/10.7437GF/256.0MiB; chunk generico[fp32]=15.801ms/0.2349GF/5.0MiB
+         scan/gen=39.2x, seq/gen=25.3x
+  d=128: secuencial[fp32]=301.097ms/0.604GF/0.12MiB; scan denso dxd[fp32]=901.192ms/85.8155GF/1024.0MiB; chunk generico[fp32]=11.325ms/0.6711GF/9.0MiB
+         scan/gen=79.6x, seq/gen=26.6x
+
+KDA (diag*Householder)
+  d= 16: secuencial[fp32]=152.71ms/0.0094GF/0.0MiB; scan denso dxd[fp32]=53.261ms/0.1694GF/16.0MiB; chunk generico[fp32]=11.507ms/0.0398GF/2.0MiB; chunk generico pairwise[fp32]=55.475ms/0.0398GF/18.0MiB
+         scan/gen=4.6x, seq/gen=13.3x
+  d= 32: secuencial[fp32]=168.333ms/0.0377GF/0.01MiB; scan denso dxd[fp32]=113.325ms/1.3472GF/64.0MiB; chunk generico[fp32]=13.608ms/0.0923GF/3.0MiB; chunk generico pairwise[fp32]=131.842ms/0.0923GF/35.0MiB
+         scan/gen=8.3x, seq/gen=12.4x
+  d= 64: secuencial[fp32]=391.114ms/0.151GF/0.03MiB; scan denso dxd[fp32]=553.223ms/10.7437GF/256.0MiB; chunk generico[fp32]=20.822ms/0.2349GF/5.0MiB; chunk generico pairwise[fp32]=203.636ms/0.2349GF/69.0MiB
+         scan/gen=26.6x, seq/gen=18.8x
+  d=128: secuencial[fp32]=216.689ms/0.604GF/0.12MiB; scan denso dxd[fp32]=976.096ms/85.8155GF/1024.0MiB; chunk generico[fp32]=22.389ms/0.6711GF/9.0MiB; chunk generico pairwise[fp32]=209.187ms/0.6711GF/137.0MiB
+         scan/gen=43.6x, seq/gen=9.7x
+
+DeltaProduct n_h=2
+  d= 16: secuencial[fp32]=247.43ms/0.0147GF/0.0MiB; scan denso dxd[fp32]=80.133ms/0.203GF/16.0MiB; chunk generico[fp32]=24.581ms/0.216GF/6.25MiB; chunk generico expand[fp32]=13.842ms/0.1468GF/6.0MiB
+         scan/gen=3.3x, seq/gen=10.1x
+  d= 32: secuencial[fp32]=355.165ms/0.0587GF/0.01MiB; scan denso dxd[fp32]=171.398ms/1.6156GF/64.0MiB; chunk generico[fp32]=27.73ms/0.4614GF/8.5MiB; chunk generico expand[fp32]=22.25ms/0.3188GF/8.0MiB
+         scan/gen=6.2x, seq/gen=12.8x
+  d= 64: secuencial[fp32]=305.951ms/0.2349GF/0.03MiB; scan denso dxd[fp32]=494.648ms/12.8912GF/256.0MiB; chunk generico[fp32]=38.015ms/1.0402GF/13.0MiB; chunk generico expand[fp32]=23.014ms/0.7382GF/12.0MiB
+         scan/gen=13.0x, seq/gen=8.0x
+  d=128: secuencial[fp32]=316.243ms/0.9395GF/0.12MiB; scan denso dxd[fp32]=1090.283ms/102.9953GF/1024.0MiB; chunk generico[fp32]=34.392ms/2.5501GF/22.0MiB; chunk generico expand[fp32]=16.434ms/1.879GF/20.0MiB
+         scan/gen=31.7x, seq/gen=9.2x
+
+DPLR (RWKV-7)
+  d= 16: secuencial[fp32]=183.101ms/0.0094GF/0.0MiB; scan denso dxd[fp32]=64.436ms/0.138GF/16.0MiB; chunk generico[fp32]=16.119ms/0.0755GF/3.25MiB; chunk generico pairwise[fp32]=96.954ms/0.0755GF/19.25MiB
+         scan/gen=4.0x, seq/gen=11.4x
+  d= 32: secuencial[fp32]=200.312ms/0.0377GF/0.01MiB; scan denso dxd[fp32]=133.99ms/1.0871GF/64.0MiB; chunk generico[fp32]=23.113ms/0.1678GF/4.5MiB; chunk generico pairwise[fp32]=220.356ms/0.1678GF/36.5MiB
+         scan/gen=5.8x, seq/gen=8.7x
+  d= 64: secuencial[fp32]=195.637ms/0.151GF/0.03MiB; scan denso dxd[fp32]=342.757ms/8.6298GF/256.0MiB; chunk generico[fp32]=32.028ms/0.4027GF/7.0MiB; chunk generico pairwise[fp32]=469.532ms/0.4027GF/71.0MiB
+         scan/gen=10.7x, seq/gen=6.1x
+  d=128: secuencial[fp32]=290.449ms/0.604GF/0.12MiB; scan denso dxd[fp32]=974.421ms/68.7698GF/1024.0MiB; chunk generico[fp32]=29.752ms/1.0737GF/12.0MiB; chunk generico pairwise[fp32]=372.142ms/1.0737GF/140.0MiB
+         scan/gen=32.8x, seq/gen=9.8x
+
+tiempo total 102.5s
+      105,29 real        81,26 user        43,33 sys
+          3253010432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             5860230  page reclaims
+                 154  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 850  voluntary context switches
+              419469  involuntary context switches
+        379603483751  instructions retired
+        216709447392  cycles elapsed
+          2094359168  peak memory footprint

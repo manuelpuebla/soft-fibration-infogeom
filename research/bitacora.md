@@ -203,3 +203,22 @@ Sin cambios de código ni de cifras. Errores de lectura en los documentos, detec
 - **Síntesis de `REGISTRO.md` desactualizada respecto de H6.6.** Decía "se invierte sin oráculo", contra su propia fila H6.6 re-verificada (artefacto del ruido additive). Corregida la síntesis y la convención "K oráculo vs ε". `resultados-fase6.md` lleva ahora un puntero en el resumen a su propia actualización.
 - La auditoría, por ser un documento fechado, conserva el texto original tachado, con la corrección al lado y un aviso al principio.
 - Regenerados `consolidado-investigacion.{tex,pdf}` y `teoremas-candidatos.{tex,pdf}` con `pandoc -s` (pdflatex y xelatex, respectivamente).
+
+## 2026-12-08 — Bug de NumPy 1.26.4 con Python 3.14: dos resultados corrompidos, corregidos
+
+**Qué pasa.** El `.venv` (creado el 2026-06-08) tiene Python 3.14.3 con NumPy 1.26.4. NumPy 1.26 no conoce las referencias prestadas de la pila de Python 3.14, así que su "elisión de temporales" trata como temporal a un array local con refcount 1 y **lo sobrescribe en el lugar**. Sólo afecta a arrays de 256 KiB o más. Ejemplo: dentro de una función, `a = c**2` deja `c` elevado al cuadrado. Con NumPy ≥ 2.3 (probado con 2.5.5) no ocurre. Lo encontramos porque `research/eval_propuesta/scripts/chk_tflag.py` daba cifras distintas según el entorno.
+
+**Auditoría.** Corrimos los 83 tests y los 26 scripts `src/run_*.py` con tres entornos:
+- (a) el `.venv`;
+- (b) NumPy 2.5.5 con versiones nuevas del resto;
+- (c) NumPy 2.5.5 con **exactamente** las mismas versiones del `.venv` para scipy, scikit-learn, torch y transformers, para aislar el efecto de NumPy.
+
+Resultados:
+- Los 17 CSV de `results/` salen bit a bit idénticos en los tres entornos y a los commiteados.
+- Las salidas impresas sólo difieren en dos scripts, y en (c) la diferencia persiste, así que la causa es el bug:
+  - **`run_attn_down.py` (H7.8, tarea "cabeza de origen")**: en `_pair`, `(Xte ** 2).sum(1)` sobrescribía `Xte` antes de `Xte @ Xtr.T` (L2), y algo análogo pasaba en KL. Hellinger y Fisher–Rao pasan por `np.clip`, que crea arrays nuevos, y no estaban afectadas. Valores correctos: **L2 0.195, KL 0.232, Fisher–Rao 0.245, Hellinger 0.245** (antes: 0.053 y 0.014). **KL no es patológico** y la ventaja de la info-geometría sobre L2 es 1.26×, no 5×. La tarea downstream real no cambia.
+  - **`run_bio2.py` (H7.6b, B. subtilis)**: ARI de KL en la red más grande. Valores correctos: additive L2 .102 / KL .085 (gana **L2**, antes KL .126); logit KL .189 (antes .202); dirichlet KL .074 (antes .136). La "única excepción" de la dualidad desaparece: **se cumple en las 9 combinaciones**.
+
+**Corregido en:** `resultados-fase7-real.md`, `consolidado-investigacion.{md,tex,pdf}`, `interpretaciones.md`, `REGISTRO.md`, `teoremas-candidatos.{md,tex,pdf}` (nota de L4), `auditoria-externa-2026-06-09.md` (su re-run usó el mismo venv y reprodujo el error), `README.md` y `puente_gdl_cdl.md`.
+
+**Pendiente para el entorno:** subir NumPy a ≥ 2.3 en el `.venv`, o fijar Python ≤ 3.13. Los paquetes de oráculos `geomstats` y `pyBregMan` fijan NumPy < 2, así que hay que separarlos.

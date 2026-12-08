@@ -1,0 +1,14 @@
+K1 gla T=256 torch.float64                              4.152e-16
+K1 delta T=256 torch.float64                            8.528e-16
+K1 gdelta T=256 torch.float64                           4.535e-16
+K1 scan T=256 torch.float64                             7.729e-16
+K1 gla T=256 torch.float32                              4.977e-07
+K1 delta T=256 torch.float32                            2.349e-07
+K1 gdelta T=256 torch.float32                           4.198e-06
+K1 scan T=256 torch.float32                             8.052e-07
+K2 hyena fft vs directa                                 1.388e-17
+K3 retnet paralela vs recurrente                        4.441e-16
+K4 rope: max desvio de <q_m,k_n> a m-n fijo             1.776e-14
+K5 mamba recorte -4 vs sin recorte (rel, delta=1)       1.854e-02
+K5 mamba init: max |delta*A| (sin entrada)              7.902e-01
+K6 std(nn.Linear(1024)) * sqrt(fan_in)                  5.780e-01

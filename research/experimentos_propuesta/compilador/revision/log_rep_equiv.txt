@@ -1,0 +1,67 @@
+[   1.0s] escalar (Mamba-2/SSD)
+[   2.3s] DeltaNet beta en (0,2) (autovalores negativos)
+[   5.9s] KDA (diag*Householder)
+[   9.0s] DeltaProduct n_h=2
+[  15.5s] DPLR (RWKV-7)
+[  20.7s] rotacion+escalar (tipo Mamba-3)
+Resumen de equivalencia (peor caso sobre L in {256,1024,2048} y C in {16,32,64}); error relativo al max|o_ref|
+Tolerancias pre-registradas: {'fp64': 1e-12, 'fp32': 1e-05, 'bf16e': 0.02}
+
+familia                                  ruta            r rw modo   estrategia/politica      err max   err seq  pasa
+---------------------------------------------------------------------------------------------------------------------
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 fp64   -/fold                  8.88e-16  0.00e+00  True
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 fp32   -/fold                  4.01e-07  1.80e-07  True
+escalar (Mamba-2/SSD)                    chunk-DLR       0  1 bf16e  -/fold                  4.47e-03  3.81e-03  True
+    reglas: L-dec:scalar R1
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 fp64   -/fold                  3.63e-15  3.08e-15  True
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 fp32   -/fold                  5.68e-07  3.78e-07  True
+DeltaNet beta en (0,2) (autovalores negativos) chunk-DLR       1  1 bf16e  -/fold                  6.61e-03  5.75e-03  True
+    reglas: L-dec:identity L-lift R3 R9
+KDA (diag*Householder)                   chunk-DLR       1  1 fp64   factorized/fold         8.89e-16  6.11e-16  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp64   pairwise/fold           9.23e-16  6.11e-16  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp32   factorized/fold         3.65e-07  1.82e-07  True
+KDA (diag*Householder)                   chunk-DLR       1  1 fp32   pairwise/fold           3.61e-07  1.82e-07  True
+KDA (diag*Householder)                   chunk-DLR       1  1 bf16e  factorized/fold         5.17e-03  4.40e-03  True
+KDA (diag*Householder)                   chunk-DLR       1  1 bf16e  pairwise/fold           6.32e-03  4.40e-03  True
+    reglas: L-dec:diagonal L-lift R2 R3 R4 R9
+DeltaProduct n_h=2                       chunk-DLR       1  1 fp64   -/expand                3.59e-15  4.01e-15  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 fp64   -/fold                  3.80e-15  4.01e-15  True
+DeltaProduct n_h=2                       chunk-DLR       1  1 fp32   -/expand                6.36e-07  4.56e-07  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 fp32   -/fold                  7.56e-07  4.56e-07  True
+DeltaProduct n_h=2                       chunk-DLR       1  1 bf16e  -/expand                5.17e-03  4.15e-03  True
+DeltaProduct n_h=2                       chunk-DLR       2  2 bf16e  -/fold                  5.45e-03  4.15e-03  True
+    reglas: L-dec:identity L-lift R3 R4 R5
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp64   factorized/fold         9.13e-16  8.04e-16  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp64   pairwise/fold           9.13e-16  8.04e-16  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp32   factorized/fold         3.40e-07  1.64e-07  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 fp32   pairwise/fold           2.78e-07  1.64e-07  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 bf16e  factorized/fold         3.96e-03  3.86e-03  True
+DPLR (RWKV-7)                            chunk-DLR       1  1 bf16e  pairwise/fold           4.38e-03  3.86e-03  True
+    reglas: L-dec:diagonal L-lift
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp64   factorized/fold         2.53e-15  4.38e-16  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp64   pairwise/fold           2.46e-15  4.38e-16  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp32   factorized/fold         7.90e-07  2.34e-07  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 fp32   pairwise/fold           7.31e-07  2.34e-07  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 bf16e  factorized/fold         4.85e-03  4.74e-03  True
+rotacion+escalar (tipo Mamba-3)          chunk-DLR       0  1 bf16e  pairwise/fold           4.53e-03  4.74e-03  True
+    reglas: R6 L-dec:diagonal R1 R2 R4
+
+corridas: 270; pasan: 270; tiempo total 20.7s
+       22,23 real        25,73 user         4,41 sys
+          1346420736  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               85279  page reclaims
+                 153  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  21  voluntary context switches
+               26026  involuntary context switches
+        140634865001  instructions retired
+         39624861554  cycles elapsed
+           340658752  peak memory footprint

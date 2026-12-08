@@ -1,0 +1,73 @@
+# Verificacion Lean de los fragmentos del apendice de INFORME.md (8-dic-2026)
+
+## 1. Control negativo de la herramienta lean_run_code
+Entrada: 'import Mathlib' + 'theorem falso : (1:ℕ) = 2 := by simp' + '#guard_msgs' con mensaje falso
+Salida:  {"success":true,"diagnostics":[]}      <- acepta un teorema falso: con import Mathlib completo la herramienta NO verifica
+Entrada: sin imports, 'theorem falso2 : (1 : Nat) = 2 := rfl' + '#print axioms falso2'
+Salida:  success=false; error 'Not a definitional equality'; info "'falso2' depends on axioms: [sorryAx]"   <- sin Mathlib si verifica
+Entrada: 'import Mathlib.Data.Matrix.Basic' + teorema falso con norm_num -> success=false, 'unsolved goals ⊢ 1 = 2'   <- con imports puntuales si verifica
+
+## 2. Fragmento 1 ORIGINAL (dlr_mul, lift) con Mathlib completo
+Comando: cd SuperTensor-lean (lean4 v4.26.0, Mathlib compilado) && lake env lean --stdin < frag1  (sin crear archivos .lean)
+Salida (exit=1):
+Try this:
+  [apply] abel_nf
+<stdin>:8:98: error: unsolved goals
+R : Type u_1
+inst✝⁴ : CommRing R
+n : Type u_2
+r₁ : Type u_3
+r₂ : Type u_4
+inst✝³ : Fintype n
+inst✝² : Fintype r₁
+inst✝¹ : Fintype r₂
+inst✝ : DecidableEq n
+d₁ d₂ : n → R
+U₁ W₁ : Matrix n r₁ R
+U₂ W₂ : Matrix n r₂ R
+⊢ (diagonal fun i => d₁ i * d₂ i) +
+      (-1 • (U₁ * (W₁ᵀ * diagonal d₂)) + (-1 • (diagonal d₁ * (U₂ * W₂ᵀ)) + U₁ * (W₁ᵀ * (U₂ * W₂ᵀ)))) =
+    -1 • (U₁ * (W₁ᵀ * diagonal d₂)) + (diagonal (d₁ * d₂) + -1 • ((diagonal d₁ * U₂ + -1 • (U₁ * (W₁ᵀ * U₂))) * W₂ᵀ))
+Try this:
+  [apply] abel_nf
+<stdin>:15:101: error: unsolved goals
+R : Type u_1
+inst✝⁴ : CommRing R
+n : Type u_2
+m : Type u_3
+r₁ : Type u_4
+r₂ : Type u_5
+inst✝³ : Fintype n
+inst✝² : Fintype r₁
+inst✝¹ : Fintype r₂
+inst✝ : DecidableEq n
+S : Matrix m n R
+d : n → R
+U W : Matrix n r₁ R
+V : Matrix m r₂ R
+K : Matrix n r₂ R
+⊢ S * (diagonal d + -1 • (U * Wᵀ)) + V * Kᵀ = V * Kᵀ + (S * diagonal d + -1 • (S * (U * Wᵀ)))
+<stdin>:17:13: warning: This simp argument is unused:
+  mul_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [m̵u̵l̵_̵s̵u̵b̵,̵ ̵Matrix.mul_assoc, Matrix.neg_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'dlr_mul' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'lift' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+## 3. Mismo fragmento con imports puntuales en lean_run_code (Mathlib.Data.Matrix.ColumnRowPartitioned, Mathlib.Tactic.Abel)
+dlr_mul: unsolved goals; 'dlr_mul' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+lift:    unsolved goals; 'lift' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+## 4. Reparacion (mismos enunciados, solo cambia la lista de simp)
+dlr_mul: simp only [Matrix.sub_mul, Matrix.mul_sub, transpose_mul, diagonal_transpose, diagonal_mul_diagonal, Matrix.mul_assoc, Pi.mul_def]; abel
+   -> 'dlr_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+lift:    simp only [Matrix.mul_sub, Matrix.mul_assoc, Matrix.neg_mul]; abel
+   -> 'lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Causa: con open Matrix, 'mul_sub'/'sub_mul' resuelven al lema raiz, que exige un anillo (matrices cuadradas); los productos son rectangulares (n x r).
+
+## 5. Fragmento 2 (hseq, chunk_form, chunkStates_eq, chunkwise_eq_recurrent) sin cambios
+Imports: Mathlib.Algebra.BigOperators.Intervals, Mathlib.Algebra.Module.BigOperators, Mathlib.Tactic.Abel
+-> success=true; los tres teoremas dependen solo de [propext, Classical.choice, Quot.sound]

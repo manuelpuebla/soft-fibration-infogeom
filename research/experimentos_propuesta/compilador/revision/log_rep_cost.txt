@@ -1,0 +1,43 @@
+{'d': 64, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'secuencial', 't_ms': 73.3, 'kflop_tok': 20, 'mem_MiB': 0.0}
+{'d': 64, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'scan denso dxd', 't_ms': 178.9, 'kflop_tok': 2099, 'mem_MiB': 256.0}
+{'d': 64, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'chunk generico', 't_ms': 3.9, 'kflop_tok': 33, 'mem_MiB': 3.0}
+{'d': 64, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'a mano (SSD)', 't_ms': 3.3, 'kflop_tok': 33, 'mem_MiB': 0.0}
+{'d': 64, 'familia': 'DeltaNet', 'metodo': 'secuencial', 't_ms': 101.2, 'kflop_tok': 33, 'mem_MiB': 0.0}
+{'d': 64, 'familia': 'DeltaNet', 'metodo': 'scan denso dxd', 't_ms': 151.9, 'kflop_tok': 2099, 'mem_MiB': 256.0}
+{'d': 64, 'familia': 'DeltaNet', 'metodo': 'chunk generico', 't_ms': 5.2, 'kflop_tok': 57, 'mem_MiB': 5.0}
+{'d': 64, 'familia': 'DeltaNet', 'metodo': 'chunk generico sin R9', 't_ms': 6.6, 'kflop_tok': 98, 'mem_MiB': 7.0}
+{'d': 64, 'familia': 'DeltaNet', 'metodo': 'a mano (WY/UT)', 't_ms': 4.7, 'kflop_tok': 57, 'mem_MiB': 0.0}
+{'d': 64, 'familia': 'DeltaProduct n_h=2', 'metodo': 'secuencial', 't_ms': 166.4, 'kflop_tok': 57, 'mem_MiB': 0.0}
+{'d': 64, 'familia': 'DeltaProduct n_h=2', 'metodo': 'scan denso dxd', 't_ms': 279.1, 'kflop_tok': 3147, 'mem_MiB': 256.0}
+{'d': 64, 'familia': 'DeltaProduct n_h=2', 'metodo': 'chunk generico', 't_ms': 19.6, 'kflop_tok': 254, 'mem_MiB': 13.0}
+{'d': 64, 'familia': 'DeltaProduct n_h=2', 'metodo': 'chunk generico expand', 't_ms': 11.5, 'kflop_tok': 180, 'mem_MiB': 12.0}
+{'d': 128, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'secuencial', 't_ms': 184.5, 'kflop_tok': 82, 'mem_MiB': 0.1}
+{'d': 128, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'scan denso dxd', 't_ms': 764.1, 'kflop_tok': 16757, 'mem_MiB': 1024.0}
+{'d': 128, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'chunk generico', 't_ms': 3.8, 'kflop_tok': 98, 'mem_MiB': 5.0}
+{'d': 128, 'familia': 'escalar (Mamba-2/SSD)', 'metodo': 'a mano (SSD)', 't_ms': 4.6, 'kflop_tok': 98, 'mem_MiB': 0.0}
+{'d': 128, 'familia': 'DeltaNet', 'metodo': 'secuencial', 't_ms': 150.5, 'kflop_tok': 131, 'mem_MiB': 0.1}
+{'d': 128, 'familia': 'DeltaNet', 'metodo': 'scan denso dxd', 't_ms': 763.6, 'kflop_tok': 16757, 'mem_MiB': 1024.0}
+{'d': 128, 'familia': 'DeltaNet', 'metodo': 'chunk generico', 't_ms': 5.8, 'kflop_tok': 164, 'mem_MiB': 9.0}
+{'d': 128, 'familia': 'DeltaNet', 'metodo': 'chunk generico sin R9', 't_ms': 9.6, 'kflop_tok': 262, 'mem_MiB': 12.0}
+{'d': 128, 'familia': 'DeltaNet', 'metodo': 'a mano (WY/UT)', 't_ms': 6.9, 'kflop_tok': 164, 'mem_MiB': 0.0}
+{'d': 128, 'familia': 'DeltaProduct n_h=2', 'metodo': 'secuencial', 't_ms': 235.8, 'kflop_tok': 229, 'mem_MiB': 0.1}
+{'d': 128, 'familia': 'DeltaProduct n_h=2', 'metodo': 'chunk generico', 't_ms': 23.9, 'kflop_tok': 623, 'mem_MiB': 22.0}
+{'d': 128, 'familia': 'DeltaProduct n_h=2', 'metodo': 'chunk generico expand', 't_ms': 12.2, 'kflop_tok': 459, 'mem_MiB': 20.0}
+       15,72 real        11,92 user         6,85 sys
+          3405168640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1318231  page reclaims
+                 113  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1899  voluntary context switches
+               28303  involuntary context switches
+         78759286473  instructions retired
+         45194703034  cycles elapsed
+          1892770048  peak memory footprint

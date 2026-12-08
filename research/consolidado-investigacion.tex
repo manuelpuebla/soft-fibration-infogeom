@@ -170,9 +170,9 @@ por la ANOVA de Bregman (\(within+between=total\), constante) --- y dos
 que matchea el ruido} --- la \textbf{dualidad}); la otra es un
 \textbf{problema variacional abierto} (elegir \(K\)). Y la ``geometría
 de la información'' \textbf{no es monolítica}: Bregman/KL para ruido
-\(e\)-flat sobre distribuciones suaves; la rama de solapamiento
-(Fisher--Rao/Hellinger) para distribuciones \emph{picudas}; L2 para
-ruido additive o señales agregadas.
+\(e\)-flat; la rama de solapamiento (Fisher--Rao/Hellinger) apenas por
+delante de KL en distribuciones \emph{picudas}; L2 para ruido additive o
+señales agregadas.
 \end{quote}
 
 Dos aportes concretos se desprenden:
@@ -189,10 +189,11 @@ Dos aportes concretos se desprenden:
   atención es multiplicativo} (medible: pendiente \(\beta\approx0.77\),
   consistente entre arquitecturas), las \textbf{cabezas son fibras
   suaves con redundancia podable} (efecto direccional, no concluyente),
-  el over-smoothing es un colapso real, y la geometría apareada para
-  atención cruda es la \textbf{rama de solapamiento}
-  (Bhattacharyya/Hellinger \(\equiv\) Fisher--Rao para ranking),
-  \textbf{no KL} (que es patológico en soportes casi disjuntos).
+  el over-smoothing es un colapso real, y en atención cruda la
+  info-geometría le gana a L2 por poco: Hellinger (\(\equiv\)
+  Fisher--Rao para ranking) 0.245, KL 0.232, L2 0.195. Hasta el
+  8-dic-2026 decíamos que KL era patológico; era un artefacto de un bug
+  de NumPy (§5.4).
 \end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -359,8 +360,10 @@ soportes casi disjuntos} (distribuciones picudas, por \(\log(p/q)\)); la
 rama de \textbf{solapamiento} (\(\sum\sqrt{p_iq_i}\), el coeficiente de
 Bhattacharyya --- del que \textbf{Hellinger y Fisher--Rao son funciones
 monótonas, por lo que dan el mismo ranking/kNN}) es \textbf{acotada y
-robusta} ahí. Esta distinción será decisiva en la atención (§5).
-\textbf{Esta es la mitad resuelta del cuadro.}
+robusta} ahí. En la atención (§5) la distinción resultó menor de lo que
+creímos: con el cálculo correcto KL y Hellinger casi empatan (corregido
+el 8-dic-2026: bug de NumPy 1.26.4 con Python 3.14; ver
+\texttt{bitacora.md}). \textbf{Esta es la mitad resuelta del cuadro.}
 
 \begin{quote}
 \textbf{Caveat de circularidad (importante).} En los experimentos
@@ -740,8 +743,9 @@ bert-base, gpt2):
   collapse}, Dong et al.~2021), reencuadrado como colapso hacia una
   fibra gruesa --- nuestro F5-c en un transformer real.
 \item
-  \textbf{La geometría apareada depende de crudo vs agregado --- y KL es
-  patológico en crudo.} Perfiles \emph{agregados} (suaves) \(\to\)
+  \textbf{La geometría apareada depende de crudo vs agregado} (corregido
+  el 8-dic-2026: bug de NumPy 1.26.4 con Python 3.14; ver
+  \texttt{bitacora.md}). Perfiles \emph{agregados} (suaves) \(\to\)
   \textbf{L2} (H7.8c); filas \emph{crudas} (picudas) \(\to\) la rama de
   solapamiento. kNN sobre filas crudas, \textbf{tarea diagnóstica}
   (predecir cabeza-de-origen, 72 clases):
@@ -754,30 +758,32 @@ bert-base, gpt2):
   \endhead
   \bottomrule\noalign{}
   \endlastfoot
-  accuracy & 0.053 & 0.014 (=azar) & \textbf{0.245} & \textbf{0.245} \\
+  accuracy & 0.195 & 0.232 & \textbf{0.245} & \textbf{0.245} \\
   \end{longtable}
   }
 
-  Dos lecturas honestas: \textbf{(a)} \textbf{KL es patológico en crudo}
-  (soportes casi disjuntos \(\Rightarrow \log(p/q)\) explota): cae a
-  nivel de azar (\(1/72\)) --- real y bien diagnosticado. \textbf{(b)}
-  El ``\textbf{\(5\times\)}'' es de \textbf{Bhattacharyya/Hellinger}, no
-  de Fisher--Rao: ambas son funciones monótonas del coeficiente
-  \(\sum\sqrt{p_iq_i}\), así que dan \textbf{kNN idéntico}
-  (\(0.245=0.245\) es forzado, no coincidencia); Fisher--Rao (con su
-  \texttt{arccos} caro) \textbf{no aporta nada} sobre el Hellinger
-  barato aquí. \textbf{Acotación:} esta ventaja es de una \emph{tarea
-  artificial}; en una tarea \emph{downstream real} (contenido-vs-función
-  por cabeza) todas las geometrías \textbf{empatan cerca del baseline}
-  (L2 \(0.744\), KL \(0.725\), Fisher \(0.745\), baseline \(0.728\)).
-  Falta una tarea donde la geometría \emph{cambie el número} (§9).
+  Dos lecturas honestas: \textbf{(a)} \textbf{KL no es patológico en
+  crudo.} Hasta el 8-dic-2026 esta tabla decía L2 0.053 y KL 0.014 (el
+  azar, \(1/72\)); era un artefacto del bug de NumPy 1.26.4 con Python
+  3.14 (ver \texttt{bitacora.md}). Con el cálculo correcto la
+  info-geometría gana a L2 por \(1.26\times\), no \(5\times\), y
+  Hellinger supera a KL por poco. \textbf{(b)} La ventaja es de
+  \textbf{Bhattacharyya/Hellinger}, no de Fisher--Rao: ambas son
+  funciones monótonas del coeficiente \(\sum\sqrt{p_iq_i}\), así que dan
+  \textbf{kNN idéntico} (\(0.245=0.245\) es forzado, no coincidencia);
+  Fisher--Rao (con su \texttt{arccos} caro) \textbf{no aporta nada}
+  sobre el Hellinger barato aquí. \textbf{Acotación:} esta ventaja es de
+  una \emph{tarea artificial}; en una tarea \emph{downstream real}
+  (contenido-vs-función por cabeza) todas las geometrías \textbf{empatan
+  cerca del baseline} (L2 \(0.744\), KL \(0.725\), Fisher \(0.745\),
+  baseline \(0.728\)). Falta una tarea donde la geometría \emph{cambie
+  el número} (§9).
 \end{enumerate}
 
 \textbf{En una línea:} la atención \emph{es} un campo de distribuciones
-con estructura de fibración; la geometría correcta para operar sobre
-ella es la \textbf{rama de solapamiento (Bhattacharyya/Hellinger)} en
-crudo y L2 en agregado --- la palanca geometría, otra vez, fijada por la
-estructura del dato.
+con estructura de fibración; en crudo conviene la info-geometría
+(Hellinger, con KL cerca) y en agregado L2, con ventajas chicas --- la
+palanca geometría, otra vez, fijada por la estructura del dato.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -886,9 +892,8 @@ La riqueza del programa está en cómo se afinaron las preguntas:
   sí (H7.6, H7.8).
 \item
   \emph{¿Qué geometría tiene el ruido de la atención?} \(\to\)
-  multiplicativa (\(\beta\approx0.77\)); en crudo la rama de
-  solapamiento (Bhattacharyya/Hellinger), KL patológico (H7.8b,
-  downstream).
+  multiplicativa (\(\beta\approx0.77\)); en crudo, info-geometría por
+  poco (Hellinger 0.245, KL 0.232, L2 0.195; H7.8b, downstream).
 \end{enumerate}
 
 Tabla maestra completa (18 hipótesis) en \texttt{REGISTRO.md} (Apéndice
@@ -1104,9 +1109,9 @@ qué)}\label{dependencias-luxf3gicas-quuxe9-demostrar-antes-de-quuxe9}
   (medible).
 \item
   \textbf{Escala en LLMs:} modelos más grandes/profundos; head-pruning
-  vía fibras como compresión competitiva; la rama de solapamiento en
-  atención cruda en una tarea downstream \textbf{donde la geometría
-  cambie el número} (hoy en downstream real empatan, §5.4).
+  vía fibras como compresión competitiva; la info-geometría en atención
+  cruda en una tarea downstream \textbf{donde la geometría cambie el
+  número} (hoy en downstream real empatan, §5.4).
 \end{itemize}
 
 \textbf{Conectando con el SOTA de GDL (de la auditoría):}
@@ -1183,7 +1188,8 @@ H7.6 & fibración + dualidad en GRN reales & sí \\
 H7.7 & eje de la frontera de fase & \textbf{el ruido} (reproducible,
 \(\sigma\) por columna) \\
 H7.8 & geometría del ruido de atención & ruido multiplicativo
-(\(\beta{=}0.77\)); Bhattacharyya/Hellinger en crudo, KL patológico \\
+(\(\beta{=}0.77\)); en crudo Hellinger \(\gtrsim\) KL \(>\) L2, ventaja
+chica \\
 \end{longtable}
 }
 

@@ -1,0 +1,14 @@
+Equivalencia en MPS; err = max|o - o_ref| / max|o_ref|, peor caso sobre C in {32,64} y estrategias
+
+escalar (Mamba-2/SSD)                            fp32=4.01e-07  bf16=5.89e-03
+diagonal (GLA)                                   fp32=2.81e-07  bf16=6.40e-03
+DeltaNet                                         fp32=4.24e-07  bf16=6.85e-03
+DeltaNet beta en (0,2) (autovalores negativos)   fp32=4.80e-07  bf16=8.91e-03
+Gated DeltaNet                                   fp32=4.24e-07  bf16=9.30e-03
+KDA (diag*Householder)                           fp32=3.15e-07  bf16=7.33e-03
+DeltaProduct n_h=2                               fp32=5.28e-07  bf16=9.45e-03
+DPLR (RWKV-7)                                    fp32=2.91e-07  bf16=7.73e-03
+exp rango 1 (tipo EFLA)                          fp32=4.15e-07  bf16=6.82e-03
+Gated DeltaProduct diag (nueva)                  fp32=2.89e-07  bf16=7.66e-03
+
+Todas dentro de tolerancia: True

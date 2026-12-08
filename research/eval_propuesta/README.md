@@ -89,3 +89,12 @@ Así lo encontramos: `scripts/chk_tflag.py` da cifras falsas con el venv del rep
 - Las salidas impresas sólo difieren en rutas y tiempos.
 
 Conclusión: **los resultados del núcleo sintético no están afectados.** Quedan por verificar los scripts fuera del núcleo: `run_algo`, `run_cubic`, `run_eps`, `run_eps_select`, `run_oversmoothing`, `run_real`, `run_structural`, los biológicos (H7.6) y los de atención (H7.8), que manejan arrays más grandes. Recomendación para el repo: subir NumPy a ≥ 2.3 en el venv o fijar un Python ≤ 3.13.
+
+**Actualización (8-dic, más tarde).** La auditoría completa (26 scripts, con un tercer entorno que aísla NumPy) encontró **dos resultados corrompidos por el bug**, ya corregidos en las fuentes (ver `../bitacora.md`):
+
+- H7.8, tarea diagnóstica: los valores correctos son L2 0.195, KL 0.232 y Hellinger 0.245 (no 0.053 y 0.014).
+- H7.6b: con el valor correcto, la dualidad se cumple 9 de 9.
+
+`r1_marco.md` y `r2_marco_adv.md` (punto A2) citan las cifras viejas. Su argumento de que "Hellinger, nunca KL" no está respaldado sale reforzado: KL casi empata con Hellinger.
+
+**Continuación.** Los pilotos de los tres caminos que salieron de esta evaluación (embudo, compilador y marco), con sus revisiones adversariales y la decisión, están en `../experimentos_propuesta/DECISION.md`.
