@@ -2,7 +2,7 @@
 title: "Puente gdl_info ↔ CDL: la geometría de la información como cociente graduado"
 subtitle: "Contexto, evidencia, puentes con Categorical Deep Learning y HilbNets, teoremas candidatos y usos (incluido entrenamiento de LLMs)"
 author: "Manuel Puebla"
-date: "7 de diciembre de 2026 (v2.1)"
+date: "8 de diciembre de 2026 (v2.2)"
 lang: es
 geometry: margin=2.5cm
 fontsize: 11pt
@@ -24,7 +24,7 @@ La pregunta de fondo es **qué puede aportar la geometría de la información a 
 3. **La geometría del cociente la dicta el ruido** (§5): qué divergencia y qué agregador usar depende del modelo de ruido, y los agregadores son álgebras de la mónada de distribuciones.
 4. **La reducción también puede estar en el transporte** (§6): en HilbNets se restringe la clase de transportes del haz, y eso también tiene un costo de proyección.
 
-Para cada punto hay contexto, evidencia empírica, puentes con el formalismo de CDL, teoremas candidatos con su encaje en CDL, y usos posibles. Los usos para entrenamiento de LLMs están en cada sección y resumidos en §8. Las definiciones de geometría de la información están en §2. La §10 propone cómo seguir: cómo atacar los candidatos a contenido nuevo, y una quinta línea, los parámetros como distribuciones.
+Para cada punto hay contexto, evidencia empírica, puentes con el formalismo de CDL, teoremas candidatos con su encaje en CDL, y usos posibles. Los usos para entrenamiento de LLMs están en cada sección y resumidos en §8. Las definiciones de geometría de la información están en §2. La §10 propone cómo seguir: cómo atacar los candidatos a contenido nuevo, una quinta línea (los parámetros como distribuciones) y el lugar de todo esto en un sistema de descubrimiento automatizado de arquitecturas (§10.5).
 
 **Qué no es.** No es un paper ni un plan de fase. Ninguno de los dos papers menciona fibraciones de grafos ni cocientes. Lo verificamos sobre el texto completo de ambos: en HilbNets, "fibra" es siempre la fibra de un fibrado. **Todos los puentes son lectura nuestra** y se marcan como tales.
 
@@ -534,6 +534,8 @@ Si un grupo de Lie actúa sobre $P$ preservando $p_\theta$, la órbita es tangen
 
 *Encaje en CDL.* La pregunta misma es de CDL: si el costo es un funtor laxo, las 2-celdas con costo forman una 2-categoría enriquecida y "atar/podar barato" se compone.
 
+*Relevancia.* La composición horizontal es exactamente el supuesto sin testear de los pipelines industriales de búsqueda de arquitecturas por sustitución de bloques, como Puzzle; ver P5.2 y §10.5.
+
 ## 4.5 Usos (entrenamiento de LLMs)
 
 - **Poda de cabezas con Fisher y diagnóstico $\lVert T\rVert$** (P2.2; H8.1 + H8.3). Comparar contra Michel et al. (2019), con test pareado. P2.2 predice que el score cuadrático falla donde $\lVert T_z\rVert$ es grande.
@@ -638,6 +640,8 @@ es un álgebra de $\mathcal D$ sobre $\Delta^\circ$. Además $\xi^{\rm esc}_1=\x
 
 *Encaje en CDL.* Sobre el portador $\Delta^\circ$ hay muchas estructuras de álgebra de $\mathcal D$: toda biyección de $\Delta^\circ$ con un convexo transporta el baricentro. $\xi_m$ y $\xi_e$ son las de las dos coordenadas afines de la dualidad ($\eta$ y $\theta$), y la familia escort interpola entre ellas **dentro** de la categoría de álgebras. Quedan fuera las medias de potencia normalizadas, y no por el exponente sino por normalizar después de promediar.
 
+*Antecedente.* `[CITAR Kolmogorov 1930; Nagumo 1930; Stone 1949; Świrszcz 1974]` El principio de la prueba es clásico. En una variable, que las medias "asociativas por bloques" (reemplazar un bloque de valores por su media no cambia la media total) sean exactamente las cuasi-aritméticas $\varphi^{-1}\big(\sum_iw_i\varphi(x_i)\big)$ es el teorema de Kolmogorov–Nagumo. En general, las álgebras de $\mathcal D$ son los espacios convexos, y los cancelativos se embeben en un espacio vectorial (Stone). La media escort es la cuasi-aritmética de generador $\epsilon_a$. Lo propio de P3.1 es esa instancia, el límite $a\to0$ y la prueba de que $\xi^{\rm pot}_a$ falla.
+
 **P3.2 (coherencia: torres de cocientes y profundidad del *message passing*).** `[PROBADO-AQUÍ]`
 
 Sea $\xi:\mathcal D(\Omega)\to\Omega$ un agregador.
@@ -661,7 +665,7 @@ Es decir, $t$ rondas equivalen a una sola agregación sobre caminatas de $t$ pas
 - **Dónde no se aplica.** La jerarquía $K(\varepsilon)$ de H7.2 no compone agregadores: usa *average linkage* sobre divergencias entre pares (`run_kepsilon.py`). P3.2(i) no se le aplica tal como está implementada.
 - **Dónde sí.** En el *message passing* de H6.1. `run_alpha.py` llama a `messagepass(..., agg_centroid=power_centroid(a), n_rounds=T)`, que agrega en el vecindario cerrado con pesos iguales.
   - Con $\xi_m$ o $\xi_e$, $T$ rondas son una sola agregación sobre caminatas de $T$ pasos: la dinámica es una cadena de Markov en las coordenadas afines del álgebra.
-  - Con las medias normalizadas que H6.1 encontró óptimas, no: cada ronda agrega una no linealidad. Son $a^*\approx-0.25$ (que es $\alpha=1.5$, más allá de $e$) y $a\approx0.75$ ($\alpha=-0.5$). En el Apéndice A la discrepancia tras dos rondas es $3.9\cdot10^{-3}$ y $1.0\cdot10^{-3}$.
+  - Con las medias normalizadas que H6.1 encontró óptimas, no: cada ronda agrega una no linealidad, que por P3.6(ii) es una ganancia escalar por nodo. Son $a^*\approx-0.25$ (que es $\alpha=1.5$, más allá de $e$) y $a\approx0.75$ ($\alpha=-0.5$). En el Apéndice A la discrepancia tras dos rondas es $3.9\cdot10^{-3}$ y $1.0\cdot10^{-3}$.
   - Las medias escort con el mismo exponente sí son coherentes.
 
 **Pregunta medible y barata** `[ABIERTO]`: ¿la ventaja de recuperación de $a^*\approx-0.25$ en H6.1 sobrevive al reemplazar $\xi^{\rm pot}_{a^*}$ por $\xi^{\rm esc}_{a^*}$ (coherente, mismo exponente)?
@@ -670,6 +674,28 @@ Es decir, $t$ rondas equivalen a una sola agregación sobre caminatas de $t$ pas
 - Si desaparece, la ventaja venía de la no linealidad entre rondas.
 
 Es un cambio de una línea en `run_alpha.py`, porque `messagepass` acepta un centroide invocable.
+
+**P3.6 (agregadores coherentes como recurrencias).** `[PROBADO-AQUÍ]` (la consecuencia (iii) es `[CITAR Grazzi et al. 2025; Merrill et al. 2024]`)
+
+Sea la recurrencia de mezcla $h_t=\xi\big((1-\gamma_t)\delta_{h_{t-1}}+\gamma_t\delta_{x_t}\big)$ con $\gamma_t\in(0,1]$.
+
+(i) Si $\xi=\varphi^{-1}\circ\xi_m\circ\mathcal D(\varphi)$ es un baricentro transportado ($\xi_m$, $\xi_e$, escort), en la carta $s=\varphi(h)$ la recurrencia es lineal con compuerta escalar: $s_t=(1-\gamma_t)s_{t-1}+\gamma_t\varphi(x_t)$. Se resuelve con un scan asociativo, y $h_T=\xi\big(\sum_tw_{T,t}\delta_{x_t}\big)$ con los pesos aplanados $w_{T,t}=\gamma_t\prod_{r>t}(1-\gamma_r)$.
+
+(ii) Con $\xi^{\rm pot}_a$ (`centroid_power`) la recurrencia equivale exactamente a
+
+$$u_t=(1-\gamma_t)\,u_{t-1}+\gamma_t\,\lVert u_{t-1}\rVert_{1/a}\,x_t^{a},\qquad h_t=N\big(u_t^{1/a}\big),\qquad\lVert u\rVert_{1/a}=\Big(\sum_iu_i^{1/a}\Big)^{a}.$$
+
+Es lineal salvo una ganancia escalar, la norma del estado previo. Se puede paralelizar (por ejemplo con iteraciones de Newton tipo DEER, con Jacobiano diagonal más rango uno), pero no se aplana con pesos fijos.
+
+(iii) En (i) el factor de transición es $1-\gamma_t\in[0,1)$: una recurrencia diagonal con autovalores no negativos, la clase de Mamba-2 o minGRU. Con precisión finita, esa clase no resuelve paridad (Grazzi et al.) ni, en general, seguimiento de estado (Merrill et al.).
+
+*Prueba.* (i) Aplicar $\varphi$; los pesos aplanados salen de la ley de multiplicación por inducción (P3.2(ii) sobre una cadena). (ii) Si $h_{t-1}=N(u_{t-1}^{1/a})$, entonces $h_{t-1}^a=u_{t-1}/\lVert u_{t-1}\rVert_{1/a}$. Como $N$ absorbe escalares, $N\big(((1-\gamma)h_{t-1}^a+\gamma x^a)^{1/a}\big)=N\big(((1-\gamma)u_{t-1}+\gamma\lVert u_{t-1}\rVert_{1/a}x^a)^{1/a}\big)$. $\square$ (Apéndice A.)
+
+*Lectura.*
+
+- La ley de álgebra decide si la agregación **se aplana con pesos fijos**, no si es paralelizable.
+- La coherencia que pide CDL, y que P3.2 liga a torres y profundidad, fuerza la clase de recurrencias que la literatura de 2024–2026 abandona para ganar expresividad (autovalores negativos, DeltaNet, DeltaProduct). **Coherencia algebraica y expresividad de estado tiran en direcciones opuestas.**
+- En una capa de LM, una carta fija $\varphi$ queda absorbida por las proyecciones aprendidas de entrada y salida. La familia escort no da agregadores nuevos para LMs, y $\xi_e$ es el scan en espacio logarítmico que ya se usa (Heinsen 2023; minGRU, Feng et al. 2024). Lo que queda es un chequeo barato de caja negra (mezclas anidadas al azar) que detecta "normalizar antes de mezclar".
 
 **P3.3 (la atención es $e$-afín en la consulta y $m$-afín en la fila).** `[PROBADO-AQUÍ]`
 
@@ -878,10 +904,11 @@ Obstáculos:
 | P2.3 | atar = promedio con pesos de Fisher | comonoide del Teo. G.10 con costo | PROBADO-AQUÍ (bloque-diag.) | GQA, Fisher merging |
 | P2.4 | cociente por simetrías de parámetros | 2-celdas invertibles de costo cero | CITAR | LoRA |
 | P2.5 | composición de costos | ¿funtor laxo? | ABIERTO | --- |
-| P3.1 | álgebras $\xi_m$, $\xi_e$, escort; $\xi^{\rm pot}_a$ no | álgebras de Eilenberg–Moore de $\mathcal D$ | PROBADO-AQUÍ | dualidad, H6.1 |
+| P3.1 | álgebras $\xi_m$, $\xi_e$, escort; $\xi^{\rm pot}_a$ no | álgebras de Eilenberg–Moore de $\mathcal D$ | PROBADO-AQUÍ (caso de Kolmogorov–Nagumo) | dualidad, H6.1 |
 | P3.2 | coherencia (torres, profundidad) $\iff$ ley de multiplicación | ley de multiplicación de $\mathcal D$ | PROBADO-AQUÍ | H6.1 (*message passing*) |
 | P3.3 | atención: $e$-afín ∘ $m$-afín | homomorfismos de álgebras | PROBADO-AQUÍ | H7.8b, H8.2 |
 | P3.4 | invariancia fija la familia; dos criterios de "apareado" | "elegir la categoría"; dos álgebras para dirichlet | CITAR + PUENTE | T3, dualidad |
+| P3.6 | agregadores coherentes = recurrencias lineales con compuerta en una carta; sin *state tracking* | ley de multiplicación como recurrencia | PROBADO-AQUÍ + CITAR | leyes de estado (§10.5) |
 | P3.5 | sesgo de piso $\propto T$; eficiencia $\propto T$ | defecto de la identidad entre $\xi_m$ y $\xi_e$ | PROBADO-AQUÍ (sesgo) / ABIERTO (eficiencia) | T3 |
 | P4.1 | compresión exacta de HilbNets | homomorfismo de módulos sobre $\mathbb R[t]$ y Borel | PROBADO-AQUÍ | D1 |
 | P4.2 | permutaciones: positividad, masa por nodo | Kleisli de $\mathcal D$ en el cubriente | PROBADO-AQUÍ | §6.5 |
@@ -903,7 +930,8 @@ Obstáculos:
 - P3.4: Banerjee contra insesgadez, con dos predicciones falsables (Aitchison con ruido logit, centroide de Banerjee con dirichlet);
 - P3.5, la parte de eficiencia (T3);
 - P4.3 refinado a la divergencia de la fibra, y P4.4;
-- la línea de parámetros como medidas (§10.2–10.3), con la conjetura P5.6.
+- la línea de parámetros como medidas (§10.2–10.3), con la conjetura P5.6;
+- el término de interacción horizontal en pipelines de sustitución anclados a un modelo entrenado (P5.2, §10.5).
 
 §10 dice cómo atacar cada uno.
 
@@ -935,7 +963,7 @@ Estado: **práctica existente** (ya se hace), **hipótesis** (propuesta sin expe
 # 9. Límites y riesgos
 
 1. **Nada de esto está en los dos papers.** CDL no menciona fibraciones ni costos; HilbNets no menciona cocientes. Los puentes son nuestros.
-2. **Riesgo de "re-etiquetado".** Varios enunciados son elementales (P1.A, P1.1, P2.1, P2.3, P3.1, P3.3, P4.1, P4.2) o conocidos (P2.4, P3.4). Su valor depende de que **produzcan** algo testeable o un teorema no trivial. Los candidatos a eso están en §7 (lectura del mapa). Si ninguno rinde, la nota es sólo un glosario.
+2. **Riesgo de "re-etiquetado".** Varios enunciados son elementales (P1.A, P1.1, P2.1, P2.3, P3.1, P3.3, P4.1, P4.2) o conocidos (P2.4, P3.4). Su valor depende de que **produzcan** algo testeable o un teorema no trivial. Los candidatos a eso están en §7 (lectura del mapa). Si ninguno rinde, la nota es sólo un glosario. La revisión del 8-dic encontró más antecedentes directos: P3.1 es un caso de Kolmogorov–Nagumo; P5.2 es la desigualdad triangular; la fusión de neuronas de §10.2 tiene arte previo (OT fusion, ZipIt!, Model Folding); y el costo anclado de P2.5 y P5.2 es el método de Puzzle.
 3. **KL no es una métrica.** El enriquecimiento de Lawvere requiere Hellinger, Fisher–Rao o variación total. La aditividad de KL existe sólo para proyecciones (Pitágoras), y no hay una teoría de 2-celdas "con costo KL" que componga en general.
 4. **M1 contra M2.** §4 vive en parámetros; §3, §5 y §6 en features y filas. Transferir hallazgos de M2 a M1 requiere un argumento que no está.
 5. **Circularidad sintética** (auditoría): la dualidad en sintético es un diccionario de consistencia. La evidencia que pesa es la real (H7.6, H7.8), y en *downstream* real las geometrías empatan.
@@ -966,6 +994,11 @@ Esta sección dice cómo atacar los candidatos a contenido nuevo de §7, y propo
 - P2.2 predice un error relativo de la aproximación cuadrática $\approx T(\delta,\delta,\delta)/3F(\delta,\delta)$.
 - Correlacionar $\lVert T\rVert$ con el daño de podar cada cabeza (`run_attn_prune.py`).
 - La hipótesis muere si no hay correlación.
+- **Chequeo sintético previo** (revisión del 8-dic, `eval_propuesta/scripts/chk_tflag.py`). En distribuciones tipo LM (V = 50 000, Zipf, temperatura y ruido), con perturbaciones isotrópicas o concentradas en los 50 tokens más probables:
+  - la bandera $T/3F$ predice el error del costo cuadrático con correlación 0.92 a 1.00 hasta escala 1 de la perturbación, y 0.70 a 0.74 a escala 2;
+  - explica más que la entropía sola: $R^2$ de 0.32 a 0.94 a escala 0.3, y de 0.13 a 0.63 a escala 1;
+  - la corrección cúbica deja de servir a escala 2 (concentrada en el top-50: 36 % de error), aunque la bandera sigue marcando los costos malos.
+  - Su nicho es chico: pipelines como Puzzle miden la KL directamente en lugar de aproximarla. Sirve donde haya puntajes de segundo orden (poda tipo OBS, EWC, Laplace). Falta H8.3 en un modelo real.
 
 **4. T4: sincronía robusta más allá de capas de Markov (P1.2; teoría, semanas).** La observación clave es que una capa de atención es una capa de Markov cuyo núcleo, la fila de atención, depende de los datos. Hay dos piezas: una ya está, la otra falta.
 
@@ -999,6 +1032,13 @@ donde $\mathrm{cost}^{(r)}$ es el costo de $s$ para el morfismo reparametrizado 
 *Prueba.* La desigualdad izquierda sale de $\mathrm{im}(r\circ s)\subseteq\mathrm{im}\,r$. Para la derecha, para todo $\theta''$ vale $d(p_\theta,p_{r(s(\theta''))})\le d(p_\theta,p_{r(\theta'_*)})+d(p_{r(\theta'_*)},p_{r(s(\theta''))})$, y se toma ínfimo en $\theta''$. $\square$ (Apéndice A: modelo softmax lineal, 25 casos.)
 
 *Encaje en CDL.* El costo es un funtor laxo de la composición vertical de 2-celdas a $([0,\infty],\ge,+)$, con **reindexación**: el costo de $s$ se mide en el punto al que proyectó $r$. Es la estructura que P2.5 pedía, del lado vertical. La composición horizontal (capas en serie) queda empírica: medir los términos cruzados contra el supuesto bloque-diagonal de K-FAC.
+
+*Alcance.* P5.2 es elemental: la desigualdad izquierda es la monotonía de un ínfimo y la derecha la desigualdad triangular. Su valor está en dónde se aplica:
+
+- **Representabilidad no es aprendibilidad.** Como ínfimo sobre $\theta'$, el costo mide qué puede representar la arquitectura de llegada, no qué aprende. Una CNN entrenada embebida en una red densa cae en cuencas que la red densa no alcanza desde su inicialización (d'Ascoli et al. 2019). Sin presupuesto, además, todo colapsa (una red densa "cubre" a una CNN con unas $10^5$ veces más parámetros); a presupuesto fijo, el costo sí separa familias.
+- **Anclado a un modelo entrenado** $\hat\theta$, $\mathrm{cost}_{\hat\theta}(r)$ es la brecha de destilación a presupuesto: cuánto pierde la arquitectura de llegada al imitar lo que el padre aprendió. Ése es el método de Puzzle (NVIDIA, 2025), LANA (2022), DNA (2020) y DONNA (2021), y en esencia el de PostNAS (Jet-Nemotron, 2025), que encontró un bloque nuevo: puntajes locales de KL al padre por bloque, sumados en un problema entero, con destilación local barata (Puzzle usa ~1B tokens frente a los 15T del padre).
+- **Esos pipelines suponen aditividad horizontal**, que es P2.5. Con una métrica hay una cota telescópica: si $p_i$ reemplaza los primeros $i$ bloques, $d(p_0,p_n)\le\sum_id(p_{i-1},p_i)$, con cada término medido **en el contexto de los reemplazos anteriores**. La diferencia entre ese término y el puntaje de "reemplazar un solo bloque" es el **término de interacción**, que es medible. Con KL, que no es métrica, ni siquiera hay cota.
+- **Predicción falsable** `[ABIERTO]`: sumar puntajes de Hellinger (o $\sqrt{\mathrm{JS}}$) da mejor cota y quizá mejores elecciones que sumar KL. Nadie lo comparó; es el experimento E3 de §10.5.
 
 ## 10.2 Los parámetros como distribuciones
 
@@ -1046,6 +1086,15 @@ Con pesos que no suman 1 (la parametrización estándar) vale lo mismo, con la m
   - Para capas intermedias, la suma sobre neuronas sigue siendo un álgebra (de multiconjuntos), y el costo es el mismo con la Fisher tirada hacia atrás por la red de arriba (§2.1).
 - **Mezclas de expertos.** Ahí P5.5 es un teorema, no una analogía.
 
+**Arte previo** (revisión del 8-dic). Fusionar neuronas por alineamiento o por clustering ya está hecho:
+
+- OT fusion (Singh–Jaggi 2020) trata las neuronas como medidas y las alinea por transporte óptimo;
+- Git Re-Basin (Ainsworth et al. 2023) y Entezari et al. (2022), con permutaciones;
+- ZipIt! (Stoica et al. 2024) y REPAIR (Jordan et al. 2023);
+- Model Folding (ICLR 2025): k-means sobre neuronas sin datos, hasta LLaMA-7B.
+
+Lo que queda de la nota es la identidad P5.4, que es una lectura nueva y no una predicción, y el costo $\tfrac12F+\tfrac16T$ con su bandera (§10.1, dirección 3).
+
 **Límites del nivel (c).**
 
 - El campo medio es limpio para una capa oculta; en redes profundas es bastante más técnico.
@@ -1061,13 +1110,44 @@ Con pesos que no suman 1 (la parametrización estándar) vale lo mismo, con la m
 - **El comonoide del Teo. G.10 se vuelve geométrico.**
 
   **Conjetura P5.6.** `[ABIERTO]` Copiar (atar pesos) es fusionar átomos de $\mu$, la parte de transporte. Borrar (podar) es llevar masa a cero, la parte de Fisher–Rao. La geometría de Wasserstein–Fisher–Rao sería la métrica que les pone costo a las operaciones del comonoide. Su parte de Wasserstein es la de Otto que usa HilbNets (§1.4), así que ese punto une los tres marcos.
+
+  *Antecedentes.* Las dinámicas de nacimiento y muerte de neuronas (Rotskoff et al. 2019; Chizat 2022) ya usan transporte más creación y destrucción de masa. OTMANN/NASBOT (Kandasamy et al. 2018) es transporte óptimo desbalanceado entre redes, con penalización lineal por masa no asignada, pero sintáctico: no usa pesos ni salidas. Lo propio de P5.6 sería la versión funcional y su conexión con el comonoide.
+- **La simetría como sesgo de búsqueda, no como poda.** En los modelos de secuencia hay varios casos de simetría exacta que después se relaja haciéndola depender de la entrada:
+
+  | Simetría exacta | Ley | Relajación dependiente de la entrada |
+  |---|---|---|
+  | traslación temporal (LTI) | S4 | compuertas y $\Delta$ selectivos: Mamba |
+  | dilatación temporal | HiPPO-LegS (equivariante a escala de tiempo) | $\Delta$ aprendido o selectivo |
+  | rotaciones de posición relativa | RoPE | rotaciones dependientes de los datos: Mamba-3 |
+  | decaimiento fijo | RetNet | decaimiento con compuerta: GLA, Mamba-2 |
+
+  Es el patrón del descubrimiento de ecuaciones con simetría: primero un esqueleto simétrico, después términos de ruptura. Ahí la ganancia es grande en sistemas chicos con simetría conocida (tasa de éxito de 0.15 a 0.90 y de 0.03 a 1.00 en ODEs de dimensión 2 a 4; Yang et al. 2024) y la versión relajada baja el RMSE mediano entre 68 y 86 % (Chen–Yang–Yu 2025). Para lenguaje, la ganancia sería menor:
+
+  - las simetrías útiles ya están cobradas (pesos compartidos en el tiempo, RoPE, formas diagonales);
+  - el esqueleto simétrico es subóptimo: los modelos LTI pierden en recall, y la ganancia vino de romper la simetría;
+  - cada evaluación cara es un pretraining, no milisegundos.
+
+  Sirve como **orden** de la búsqueda (simétrico primero, ruptura después), no como peso permanente. Una conexión concreta: pedir simetría de escala del estado, $(h,x)\mapsto(\lambda h,\lambda x)$, es pedir homogeneidad de grado 1, que favorece las leyes lineales, o sea las asociativas. La atribución es a la literatura de simetrías relajadas, no a `gdl_info`; el marco sólo agrega un criterio de cuándo relajar (P1.1: residuo contra piso de ruido).
 - **Ancho infinito.** Aparece la mónada de Giry, y entrenar es un flujo de gradiente sobre un álgebra libre.
 
 ## 10.4 Orden propuesto
 
 1. Las direcciones 1 y 2, ya: son baratas y usan la infraestructura existente.
-2. La dirección 3 (H8.3) junto con un experimento de fusión de neuronas en las FFN de distilbert. Agrupar neuronas por geometría $e$ y Fisher contra L2 sobre los pesos, y contrastar el daño real con la predicción $\tfrac12F+\tfrac16T$. Antes de reclamar novedad hay que revisar la literatura de fusión y alineamiento de neuronas.
-3. Del lado teórico: la conjetura de T4 para atención y la conjetura P5.6. P5.2 y P5.4 ya están probadas.
+2. La dirección 3 (H8.3) junto con un experimento de fusión de neuronas en las FFN de distilbert. Agrupar neuronas por geometría $e$ y Fisher contra L2 sobre los pesos, y contrastar el daño real con la predicción $\tfrac12F+\tfrac16T$. La revisión de esa literatura (8-dic) encontró arte previo directo (§10.2): el experimento vale como test de la predicción $\tfrac12F+\tfrac16T$ y de la bandera, no como método nuevo de fusión.
+3. Del lado teórico: la conjetura de T4 para atención y la conjetura P5.6. P5.2, P5.4 y P3.6 ya están probadas.
+
+## 10.5 Lugar en un sistema de descubrimiento automatizado de arquitecturas
+
+El 8-dic evaluamos una propuesta de sistema que inventa arquitecturas (agente, motor matemático, motor geométrico, embudo experimental) en la que la "idea 1" era este marco: simetrías y equivalencias aproximadas para eliminar regiones redundantes del espacio de búsqueda. Los informes, con las fuentes, están en `research/eval_propuesta/`. Lo que importa para esta nota:
+
+- **"Eliminar regiones" con equivalencias aproximadas no se sostiene.** La relación no es transitiva, así que union-find y los e-graphs pierden la congruencia; el ínfimo en $\theta'$ mide representabilidad; y no hay ningún número de reducción. La deduplicación exacta (isomorfismos, e-graphs) no es de este marco.
+- **Nombre correcto: costos de sustitución anclados a un modelo entrenado.** Es un preorden con costos, no una equivalencia. Rinde como instrumento del embudo y de la conversión de modelos ya entrenados (tipo Puzzle o PostNAS), no como generador de arquitecturas. En la lista de ideas de la propuesta le corresponde un lugar medio, no el primero.
+- **Lo que el marco agrega ahí** es angosto y comprobable: el término de interacción horizontal (P2.5) con su cota métrica telescópica (P5.2), la bandera $\lVert T\rVert$ (§10.1, dirección 3), y la elección de la divergencia según el ruido de semilla que predice P3.4. Para la búsqueda de leyes de estado, P3.6 es un resultado negativo útil.
+- **Tres experimentos baratos**, en este orden:
+  - **E1** (horas, sin entrenar): con familias abiertas entrenadas con los mismos datos y con varias semillas por tamaño (PolyPythias), medir si la distancia funcional entre arquitecturas supera a la distancia entre semillas, y si explica varianza de la pérdida a escala grande después de controlar por la pérdida a escala chica.
+  - **E2** (gratis): guardar las salidas a lo largo de la escalera de fidelidad del embudo, para repetir E1 sobre candidatos nuevos.
+  - **E3** (~$10^2$ GPU-h): un mini-Puzzle que compare sumar puntajes de Hellinger contra sumar KL y mida el término de interacción.
+- **Criterio para subirle el rango:** que E1 o E2 muestren poder explicativo con un intervalo que excluya 0, o que E3 muestre que puntuar con una métrica y modelar la interacción mejora las elecciones. Sin eso, el marco es un glosario útil más un par de diagnósticos.
 
 ---
 
@@ -1145,6 +1225,18 @@ Con pesos que no suman 1 (la parametrización estándar) vale lo mismo, con la m
 - Chizat, L. Sparse optimization on measures with over-parameterized gradient descent. *Math. Program.* 194, 2022.
 - Liero, M., Mielke, A., Savaré, G. Optimal entropy-transport problems and a new Hellinger–Kantorovich distance between positive measures. *Invent. Math.* 211, 2018. Chizat, L., Peyré, G., Schmitzer, B., Vialard, F.-X. Unbalanced optimal transport: dynamic and Kantorovich formulations. *J. Funct. Anal.* 274, 2018.
 
+**Revisión del 8-dic (P3.1, P3.6, P5.2, §10.2–10.5).** Las fuentes las verificaron los revisores de `research/eval_propuesta/` salvo indicación; los detalles bibliográficos están ahí.
+
+- Kolmogorov, A. N. Sur la notion de la moyenne. *Atti Accad. Naz. Lincei* 12, 1930. Nagumo, M. Über eine Klasse der Mittelwerte. *Japan. J. Math.* 7, 1930. Stone, M. H. Postulates for the barycentric calculus. *Ann. Mat. Pura Appl.* 29, 1949.
+- Grazzi, R. et al. Unlocking state-tracking in linear RNNs through negative eigenvalues. ICLR 2025. Merrill, W., Petty, J., Sabharwal, A. The illusion of state in state-space models. ICML 2024.
+- Heinsen, F. A. Efficient parallelization of a ubiquitous sequential computation. arXiv:2311.06281, 2023. Feng, L. et al. Were RNNs all we needed? arXiv:2410.01201, 2024. Lim, Y. H. et al. Parallelizing non-linear sequential models over the sequence length (DEER). ICLR 2024.
+- d'Ascoli, S., Sagun, L., Bruna, J., Biroli, G. Finding the needle in the haystack with convolutions. NeurIPS 2019.
+- Bercovich, A. et al. Puzzle: distillation-based NAS for inference-optimized LLMs. ICML 2025. Molchanov, P. et al. LANA: latency aware network acceleration. ECCV 2022. Li, C. et al. Block-wisely supervised NAS with knowledge distillation (DNA). CVPR 2020. Moons, B. et al. Distilling optimal neural networks (DONNA). ICCV 2021. Gu, Y. et al. Jet-Nemotron: efficient language model with post neural architecture search. NeurIPS 2025.
+- Singh, S. P., Jaggi, M. Model fusion via optimal transport. NeurIPS 2020. Ainsworth, S., Hayase, J., Srinivasa, S. Git Re-Basin. ICLR 2023. Entezari, R. et al. The role of permutation invariance in linear mode connectivity. ICLR 2022. Stoica, G. et al. ZipIt! ICLR 2024. Jordan, K. et al. REPAIR. ICLR 2023. Model Folding (ICLR 2025).
+- Rotskoff, G. et al. Global convergence of neuron birth-death dynamics. ICML 2019. Kandasamy, K. et al. Neural architecture search with Bayesian optimisation and optimal transport (NASBOT/OTMANN). NeurIPS 2018.
+- Gu, A. et al. HiPPO: recurrent memory with optimal polynomial projections. NeurIPS 2020. Su, J. et al. RoFormer. *Neurocomputing* 568, 2024.
+- Yang, J., Rao, W., Dehmamy, N., Walters, R., Yu, R. Symmetry-informed governing equation discovery. NeurIPS 2024. Chen, A., Yang, J., Yu, R. Governing equation discovery with relaxed symmetry constraints. TAG-DS 2025.
+
 ---
 
 # Apéndice A --- Chequeos numéricos
@@ -1155,7 +1247,7 @@ Script: `research/puente_gdl_cdl_checks.py`. Se corre con el venv del repo:
 .venv/bin/python -I research/puente_gdl_cdl_checks.py
 ```
 
-Salida (semilla fija, 2026-12-07; tarda $\approx5$ s):
+Salida (semilla fija, 2026-12-08; tarda $\approx5$ s; Python 3.14.3 con NumPy 2.5.5). Con el venv del repo, que tiene NumPy 1.26.4, la salida es la misma salvo el último dígito de P4.2. Ojo: esa combinación de versiones tiene un bug de NumPy que sobrescribe arrays locales grandes; acá los arrays son chicos y no lo dispara.
 
 ```
 P1.A  |L_G(phi* y) - phi* L_B(y)| = 0.0e+00
@@ -1183,13 +1275,15 @@ P3.5  spread=0.1: |gap| = 9.0e-03   |gap + T#/2| = 8.0e-04
 P3.5  spread=0.01: |gap| = 8.2e-05   |gap + T#/2| = 1.3e-07
 P4.1  hexágono->triángulo: sim(Δ_G)=True  |Δ_G c* - c* Δ_B| = 0.0e+00   |e^(-tΔ_G) c* - c* e^(-tΔ_B)| = 2.2e-16
 P4.1  aristas intra-clase: sim(Δ_G)=True  |Δ_G c* - c* Δ_B| = 4.4e-16   |e^(-tΔ_G) c* - c* e^(-tΔ_B)| = 2.2e-16
-P4.2  min entrada e^(-tΔ): 7.4e-05   |S e^(-tΔ) - e^(-tL) S| = 5.0e-16   max |1 - masa por nodo| = 8.9e-16
+P4.2  min entrada e^(-tΔ): 7.4e-05   |S e^(-tΔ) - e^(-tL) S| = 5.0e-16   max |1 - masa por nodo| = 1.3e-15
 P3.4  dirichlet p=[0.5 0.3 0.2], sigma=0.3:  m = [0.5 0.3 0.2]   Banerjee N(exp mean log x) = [0.524 0.295 0.181]   límite N(exp psi(alpha)) = [0.524 0.295 0.181]
 P5.1  max d_H^2/KL = 0.921   max sqrt(KL)/(osc/(2 sqrt2)) = 0.999998  (ambos <= 1)
 P5.2  max [cost(r∘s) - cost(r) - cost'(s)] = -3.0e-03 (<= 0)   min = -0.18   min [cost(r∘s) - cost(r)] = 3.2e-04 (>= 0)
 P5.3  |Fisher(u,u) - 4 |w'|^2| = 0.0e+00
 P5.4  identidad: 1.1e-16   homomorfismo f(flatten M) = xi_e(D f (M)): 4.2e-17
 P5.5  max F_modelo(Kv,Kv) / F_mu(v,v) = 0.999  (<= 1)
+P3.6  a= 0.75: escort rec-aplanada 8.3e-17   escort rec-scan carta 1.1e-16   pot rec-aplanada 2.5e-04   pot rec-forma u 5.6e-17
+P3.6  a=-0.25: escort rec-aplanada 1.1e-16   escort rec-scan carta 1.4e-16   pot rec-aplanada 5.1e-04   pot rec-forma u 8.3e-17
 ```
 
 **Qué muestra cada línea.**
@@ -1214,6 +1308,7 @@ P5.5  max F_modelo(Kv,Kv) / F_mu(v,v) = 0.999  (<= 1)
 | P5.3 | Fisher del símplex en $p=w^2$ igual a 4 veces la métrica redonda |
 | P5.4 | la identidad softmax = $\xi_e$ de los expertos y la ley de homomorfismo desde $\mathcal D(\Theta)$ sobre una mezcla anidada |
 | P5.5 | 5000 mezclas de expertos al azar: el cociente entre la Fisher del modelo y la de los pesos nunca pasa de 1 |
+| P3.6 | recurrencia de 40 pasos con $\gamma_t$ al azar: escort coincide con la fórmula aplanada y con el scan lineal en la carta; `centroid_power` no coincide con la aplanada pero sí con la forma $u$ con ganancia escalar |
 
 ---
 
@@ -1278,3 +1373,13 @@ La v1 pasó por tres revisores independientes: matemática adversarial, coherenc
 - La síntesis de `REGISTRO.md`, desactualizada respecto de H6.6.
 
 **v2.1 (7-dic-2026).** Se agregó la §10, Direcciones futuras, con P5.1–P5.6 y los chequeos de P5.1–P5.5 en el Apéndice A. Las referencias pasaron a la §11.
+
+**v2.2 (8-dic-2026).** Incorpora la evaluación de una propuesta de descubrimiento automatizado de arquitecturas (`research/eval_propuesta/`):
+
+- P3.1: antecedente de Kolmogorov–Nagumo, Stone y Świrszcz; lo propio es la instancia escort y la parte negativa.
+- P3.6 nuevo: agregadores coherentes como recurrencias. `centroid_power` es lineal salvo una ganancia escalar y se puede paralelizar; la ley de álgebra decide el aplanado, no la paralelización; la clase coherente no hace *state tracking*.
+- P2.5 y P5.2: P5.2 es elemental; representabilidad contra aprendibilidad; el costo anclado es el método de Puzzle, LANA, DNA, DONNA y PostNAS; cota telescópica y término de interacción; predicción Hellinger contra KL.
+- §10.1, dirección 3: chequeo sintético de la bandera cúbica.
+- §10.2–10.3: arte previo de fusión de neuronas y de P5.6; la simetría como sesgo de búsqueda.
+- §10.5 nuevo y §9: lugar del marco en un sistema de descubrimiento; antecedentes que reducen la novedad.
+- Apéndice A: P3.6, y salida corrida con NumPy 2.5.5 por el bug de NumPy 1.26.4 con Python 3.14.

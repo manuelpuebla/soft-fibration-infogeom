@@ -282,3 +282,20 @@ for _ in range(5000):
     m5 = rng.dirichlet(np.ones(k5)); v5 = rng.normal(size=k5); v5 -= v5.mean()
     worst5 = max(worst5, np.sum((Kx @ v5) ** 2 / (Kx @ m5)) / np.sum(v5 ** 2 / m5))
 print(f"P5.5  max F_modelo(Kv,Kv) / F_mu(v,v) = {worst5:.3f}  (<= 1)")
+
+# ---------- P3.6  agregadores coherentes como recurrencias: escort = scan lineal en la carta; centroid_power = lineal con ganancia escalar ----------
+d6, T6 = 6, 40
+xs6 = [N(rng.random(d6) + 0.05) for _ in range(T6)]
+g6 = rng.uniform(0.05, 0.6, T6); g6[0] = 1.0
+wflat = np.array([g6[s] * np.prod(1 - g6[s + 1:]) for s in range(T6)])          # pesos aplanados
+for a6 in [0.75, -0.25]:
+    he, hp = xs6[0], xs6[0]
+    for t in range(1, T6):
+        he = escort([he, xs6[t]], np.array([1 - g6[t], g6[t]]), a6)
+        hp = pmean([hp, xs6[t]], np.array([1 - g6[t], g6[t]]), a6)
+    s6 = N(xs6[0] ** a6)                                                          # (i) scan lineal en la carta eps_a
+    for t in range(1, T6): s6 = (1 - g6[t]) * s6 + g6[t] * N(xs6[t] ** a6)
+    u6 = xs6[0] ** a6                                                             # (ii) forma u con ganancia = norma
+    for t in range(1, T6): u6 = (1 - g6[t]) * u6 + g6[t] * ((u6 ** (1 / a6)).sum() ** a6) * xs6[t] ** a6
+    print(f"P3.6  a={a6:5}: escort rec-aplanada {np.abs(he - escort(xs6, wflat, a6)).max():.1e}   escort rec-scan carta {np.abs(he - N(s6 ** (1 / a6))).max():.1e}"
+          f"   pot rec-aplanada {np.abs(hp - pmean(xs6, wflat, a6)).max():.1e}   pot rec-forma u {np.abs(hp - N(u6 ** (1 / a6))).max():.1e}")
