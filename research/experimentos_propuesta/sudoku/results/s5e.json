@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 4,
+  "n_unforced": 2956,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 0.75,
+    "min_conf": 0.9817096709106368,
+    "dd_status": "contradiction",
+    "dd_rounds": 25,
+    "wrong_final": null
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 0.75,
+    "min_conf": 0.9686549924932245,
+    "dd_status": "contradiction",
+    "dd_rounds": 24,
+    "wrong_final": null
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.65,
+    "min_conf": 0.9508693291967588,
+    "dd_status": "contradiction",
+    "dd_rounds": 8,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.715,
+    "min_conf": 0.866921237750915,
+    "dd_status": "contradiction",
+    "dd_rounds": 2,
+    "wrong_final": null
+   }
+  }
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 16,
+  "n_unforced": 2804,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 1.0,
+    "min_conf": 0.9999998538961279,
+    "dd_status": "complete_proper",
+    "dd_rounds": 406,
+    "wrong_final": 0
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 0.9,
+    "min_conf": 0.9999758944405878,
+    "dd_status": "contradiction",
+    "dd_rounds": 10,
+    "wrong_final": null
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.775,
+    "min_conf": 0.9998575552522259,
+    "dd_status": "contradiction",
+    "dd_rounds": 9,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.595,
+    "min_conf": 0.9944299393861202,
+    "dd_status": "contradiction",
+    "dd_rounds": 0,
+    "wrong_final": null
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 4,
+  "n_unforced": 2887,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 0.75,
+    "min_conf": 0.9855208654740678,
+    "dd_status": "contradiction",
+    "dd_rounds": 272,
+    "wrong_final": null
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 0.75,
+    "min_conf": 0.9696801745182443,
+    "dd_status": "contradiction",
+    "dd_rounds": 54,
+    "wrong_final": null
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.725,
+    "min_conf": 0.9500125775926457,
+    "dd_status": "contradiction",
+    "dd_rounds": 15,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.695,
+    "min_conf": 0.8782812318463029,
+    "dd_status": "contradiction",
+    "dd_rounds": 2,
+    "wrong_final": null
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 16,
+  "n_unforced": 2746,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 1.0,
+    "min_conf": 0.9999986862094127,
+    "dd_status": "complete_proper",
+    "dd_rounds": 390,
+    "wrong_final": 0
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 0.85,
+    "min_conf": 0.999968439306394,
+    "dd_status": "contradiction",
+    "dd_rounds": 22,
+    "wrong_final": null
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.8,
+    "min_conf": 0.9998697296576153,
+    "dd_status": "contradiction",
+    "dd_rounds": 15,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.76,
+    "min_conf": 0.9913769951746617,
+    "dd_status": "contradiction",
+    "dd_rounds": 2,
+    "wrong_final": null
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 4,
+  "n_unforced": 2957,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 1.0,
+    "min_conf": 0.9845412136957802,
+    "dd_status": "complete_proper",
+    "dd_rounds": 434,
+    "wrong_final": 0
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 0.95,
+    "min_conf": 0.9694388516115582,
+    "dd_status": "contradiction",
+    "dd_rounds": 342,
+    "wrong_final": null
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.85,
+    "min_conf": 0.9558170122898929,
+    "dd_status": "contradiction",
+    "dd_rounds": 4,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.82,
+    "min_conf": 0.8852065447133837,
+    "dd_status": "contradiction",
+    "dd_rounds": 2,
+    "wrong_final": null
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 16,
+  "n_unforced": 2773,
+  "top": {
+   "0.001": {
+    "k": 4,
+    "acc": 1.0,
+    "min_conf": 0.9999999999661389,
+    "dd_status": "complete_proper",
+    "dd_rounds": 434,
+    "wrong_final": 0
+   },
+   "0.005": {
+    "k": 20,
+    "acc": 1.0,
+    "min_conf": 0.9999843201320865,
+    "dd_status": "complete_proper",
+    "dd_rounds": 429,
+    "wrong_final": 0
+   },
+   "0.01": {
+    "k": 40,
+    "acc": 0.95,
+    "min_conf": 0.9999443304645821,
+    "dd_status": "contradiction",
+    "dd_rounds": 58,
+    "wrong_final": null
+   },
+   "0.05": {
+    "k": 200,
+    "acc": 0.745,
+    "min_conf": 0.9966931567841298,
+    "dd_status": "contradiction",
+    "dd_rounds": 0,
+    "wrong_final": null
+   }
+  }
+ }
+]

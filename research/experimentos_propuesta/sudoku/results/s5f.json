@@ -1,0 +1,200 @@
+[
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 4,
+  "k": 4,
+  "mean_t_over_T_confident": 0.2794840294840295,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 396,
+  "T_reveal_random_mean": 379.4,
+  "T_reveal_latest": 407
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 4,
+  "k": 20,
+  "mean_t_over_T_confident": 0.3732186732186732,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 376,
+  "T_reveal_random_mean": 326.0,
+  "T_reveal_latest": 308
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 4,
+  "k": 40,
+  "mean_t_over_T_confident": 0.385995085995086,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 310,
+  "T_reveal_random_mean": 272.0,
+  "T_reveal_latest": 298
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 16,
+  "k": 4,
+  "mean_t_over_T_confident": 0.40601965601965606,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 406,
+  "T_reveal_random_mean": 381.8,
+  "T_reveal_latest": 407
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 16,
+  "k": 20,
+  "mean_t_over_T_confident": 0.3249385749385749,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 346,
+  "T_reveal_random_mean": 336.2,
+  "T_reveal_latest": 308
+ },
+ {
+  "seed": 0,
+  "T": 407,
+  "r": 16,
+  "k": 40,
+  "mean_t_over_T_confident": 0.3254299754299754,
+  "mean_t_over_T_hidden": 0.5316080112090992,
+  "T_reveal_confident_true": 342,
+  "T_reveal_random_mean": 243.8,
+  "T_reveal_latest": 298
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 4,
+  "k": 4,
+  "mean_t_over_T_confident": 0.5423076923076924,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 373,
+  "T_reveal_random_mean": 377.2,
+  "T_reveal_latest": 382
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 4,
+  "k": 20,
+  "mean_t_over_T_confident": 0.28371794871794875,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 330,
+  "T_reveal_random_mean": 281.2,
+  "T_reveal_latest": 333
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 4,
+  "k": 40,
+  "mean_t_over_T_confident": 0.3180128205128205,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 314,
+  "T_reveal_random_mean": 230.4,
+  "T_reveal_latest": 250
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 16,
+  "k": 4,
+  "mean_t_over_T_confident": 0.21923076923076923,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 390,
+  "T_reveal_random_mean": 361.8,
+  "T_reveal_latest": 382
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 16,
+  "k": 20,
+  "mean_t_over_T_confident": 0.18935897435897436,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 351,
+  "T_reveal_random_mean": 323.8,
+  "T_reveal_latest": 333
+ },
+ {
+  "seed": 1,
+  "T": 390,
+  "r": 16,
+  "k": 40,
+  "mean_t_over_T_confident": 0.2967948717948718,
+  "mean_t_over_T_hidden": 0.5455565978736711,
+  "T_reveal_confident_true": 268,
+  "T_reveal_random_mean": 237.2,
+  "T_reveal_latest": 250
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 4,
+  "k": 4,
+  "mean_t_over_T_confident": 0.33986175115207373,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 434,
+  "T_reveal_random_mean": 427.6,
+  "T_reveal_latest": 414
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 4,
+  "k": 20,
+  "mean_t_over_T_confident": 0.3702764976958526,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 393,
+  "T_reveal_random_mean": 342.6,
+  "T_reveal_latest": 378
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 4,
+  "k": 40,
+  "mean_t_over_T_confident": 0.34026497695852537,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 357,
+  "T_reveal_random_mean": 279.8,
+  "T_reveal_latest": 364
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 16,
+  "k": 4,
+  "mean_t_over_T_confident": 0.40034562211981567,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 434,
+  "T_reveal_random_mean": 417.8,
+  "T_reveal_latest": 414
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 16,
+  "k": 20,
+  "mean_t_over_T_confident": 0.3193548387096775,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 429,
+  "T_reveal_random_mean": 339.0,
+  "T_reveal_latest": 378
+ },
+ {
+  "seed": 2,
+  "T": 434,
+  "r": 16,
+  "k": 40,
+  "mean_t_over_T_confident": 0.3061635944700461,
+  "mean_t_over_T_hidden": 0.5357525953003193,
+  "T_reveal_confident_true": 353,
+  "T_reveal_random_mean": 307.4,
+  "T_reveal_latest": 364
+ }
+]
