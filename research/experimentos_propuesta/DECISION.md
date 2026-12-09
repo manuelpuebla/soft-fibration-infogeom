@@ -120,3 +120,16 @@ Pero:
 | Fin del mes | **Compuerta**: qué etapas quedan en el embudo | **Compuerta**: sigue o se cierra | Se cierra o queda como estimador de interacciones para conversión |
 
 Cómputo del mes: ~1,7–3,2·10³ H100-h, casi todo del embudo; compilador ≤ 20 y marco ~10.
+
+## 7. Pendiente de decisión (8-dic, tarde)
+
+Dos estudios posteriores, con propuestas y revisiones adversariales. Proponen cambios que **no** se aplicaron a este documento:
+
+- `originalidad/`: el protocolo para que agentes propongan leyes verificables. `RESPUESTA_CORREGIDA.md` es la versión corregida; al lado están las tres críticas.
+- `monoides/`: monoides de CDL, fibraciones de Velarde y autómatas. `CONCLUSIONES.md` §4 propone:
+  - tres chequeos más en 0c (invariancia al tamaño de chunk, auditoría "sin inversos", condicionamiento del producto prefijo);
+  - un ítem 0f para PD-SSM por chunks, condicionado a la métrica y posterior a 0b;
+  - una hipótesis (c) de Hankel en el marco;
+  - 0e sólo dentro de lo afín, con una compuerta temprana.
+
+  El orden de este documento no cambia.

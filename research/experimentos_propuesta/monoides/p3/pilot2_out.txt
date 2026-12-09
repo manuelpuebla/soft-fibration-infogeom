@@ -1,0 +1,24 @@
+== DFAs aleatorios (n en [2,30], |A| en [1,3]) ==
+  moore==hopcroft: 2000/2000
+  (a) BC(G^op, salida) == Moore: 2000/2000
+  (b) BC(G^op, grado) tiene 1 clase: 2000/2000
+  (c) BC(G, salida) == Moore: 869/2000
+  base de BC(G^op) es determinista: 2000/2000
+  tiene inalcanzables: 1595/2000
+  base > DFA minimo: 1551/2000
+  trials: 2000
+  ejemplo (c): n=4 k=1 delta=[[2], [0], [2], [2]] F=[0, 2, 3] BC(G)=[0, 1, 2, 3] Moore=[0, 1, 0, 0]
+== Monoides (n<=7, |A|=2) ==
+  trials: 300
+  |M(min DFA)| == |Synt(L)|: 300/300
+  |M(base)| > |Synt(L)|: 104/300
+  |M(A)| > |Synt(L)|: 181/300
+  |M(A)| maximo visto: 73808
+  ejemplo: n=6 delta=[[5, 0], [1, 5], [5, 2], [0, 5], [2, 5], [5, 4]] F={1, 4} |M(base)|=24 |Synt|=13 estados(minDFA)=3 estados(base)=5
+== NFAs aleatorios (n<=7, |A|=2, p(arco)=0.3) ==
+  pares: 4868
+  BC iguala y lenguaje distinto (debe ser 0): 0
+  BC separa pero lenguaje igual: 500
+  bisim booleana separa pero lenguaje igual: 422
+  BC separa pero bisim booleana iguala: 78
+  lenguaje igual: 543

@@ -1,5 +1,6 @@
-"""H7.8 aplicado: head-pruning vía FIBRAS. Si las cabezas redundantes forman fibras
-(Velarde Thm 3: misma fibra -> sincronizadas), conservar UNA por fibra debería preservar la
+"""H7.8 aplicado: head-pruning vía FIBRAS. Si las cabezas redundantes forman clusters
+de perfiles ("fibras suaves" en sentido operativo; no fibraciones de grafo: el Thm 3 de Velarde
+va de fibra a sincronía, no al revés), conservar UNA por cluster debería preservar la
 salida mejor que podar al azar la misma cantidad. Métrica: KL(MLM_full || MLM_podado) en
 la posición [MASK]; menor = mejor preservado.
 

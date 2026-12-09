@@ -2,7 +2,7 @@
 title: "Puente gdl_info ↔ CDL: la geometría de la información como cociente graduado"
 subtitle: "Contexto, evidencia, puentes con Categorical Deep Learning y HilbNets, teoremas candidatos y usos (incluido entrenamiento de LLMs)"
 author: "Manuel Puebla"
-date: "8 de diciembre de 2026 (v2.3)"
+date: "8 de diciembre de 2026 (v2.4)"
 lang: es
 geometry: margin=2.5cm
 fontsize: 11pt
@@ -94,6 +94,8 @@ Un morfismo de grafos $\varphi:G\to B$ es una **fibración** (Boldi–Vigna 2002
 
 Las simetrías involucradas forman un **grupoide** (no un grupo), y el morfismo $\varphi$ **no es invertible**. Esto encaja con lo que CDL señala como límite de GDL: no todas las operaciones a las que se quiere alinear una red son invertibles [CDL §1.1], y GDL está atada a los axiomas de grupo [CDL §2.2]. CDL no menciona grupoides ni fibraciones: la identificación es nuestra.
 
+**Fibraciones y autómatas** [Boldi–Vigna 2002; re-verificado el 8-dic, §10.7]. Un DFA es un morfismo de su grafo de transiciones al bouquet de $|A|$ lazos con levantamiento único de los arcos **salientes**: una opfibración. La base mínima, con el coloreo inicial dado por la salida, es el DFA mínimo (Myhill–Nerode). Con la convención de Velarde (in-vecinos) se obtiene sobre el grafo invertido. El monoide de transiciones de esa base, sin estados inalcanzables, es el monoide sintáctico. Éste es el puente directo entre las fibraciones y los monoides de CDL (Obs. 2.7), y es conocido. La versión lineal (bisimulación lineal; dimensión mínima = rango de Hankel) es estrictamente más fuerte que las particiones.
+
 ## 1.3 CDL en cinco piezas
 
 1. **Mónada, álgebra, homomorfismo** [CDL Def. 2.1, 2.3, 2.5]. Una mónada $(M,\eta,\mu)$; un álgebra $(A,\xi:MA\to A)$; un homomorfismo $f$ con $f\circ\xi=\xi'\circ Mf$. La equivarianza es el caso $M=\Gamma\times-$ [Ej. 2.6].
@@ -102,7 +104,7 @@ Las simetrías involucradas forman un **grupoide** (no un grupo), y el morfismo 
    - 1-morfismos $X\to Y$: pares $(P,f)$ con $f:P\lhd X\to Y$.
    - 2-morfismos $(P,f)\Rightarrow(P',f')$: **reparametrizaciones** $r:P'\to P$ con $f\circ(r\lhd X)=f'$.
    - Atar pesos es precomponer con la copia $\Delta_P:P\to P\otimes P$.
-4. **Cuadrados laxos** [CDL §3.2]. En una 2-categoría un cuadrado puede conmutar, conmutar salvo isomorfismo, o conmutar laxamente (hay una 2-celda en un sentido o en el otro). Según CDL §3.2, las RNN y redes recursivas son álgebras laxas de mónadas paramétricas libres; la equivalencia formal entre álgebras laxas de $\mathbf{Para}(F)$ y de la mónada libre queda como **Conjetura G.12**. El **Teorema G.10** dice que el objeto de parámetros de un álgebra laxa es un **comonoide**, con counidad $!_P:P\to I$ y comultiplicación $\Delta_P$ que salen de las celdas laxas: copiar y borrar entradas, "la esencia de atar pesos".
+4. **Cuadrados laxos** [CDL §3.2]. En una 2-categoría un cuadrado puede conmutar, conmutar salvo isomorfismo, o conmutar laxamente (hay una 2-celda en un sentido o en el otro). Según CDL §3.2, las RNN y redes recursivas son álgebras laxas de mónadas paramétricas libres; la equivalencia formal entre álgebras laxas de $\mathbf{Para}(F)$ y de la mónada libre queda como **Conjetura G.12**. El **Teorema G.10** dice que el objeto de parámetros de un álgebra laxa es un **comonoide**, con counidad $!_P:P\to I$ y comultiplicación $\Delta_P$ que salen de las celdas laxas: copiar y borrar entradas, "la esencia de atar pesos". En una categoría monoidal cartesiana, como la de los ejemplos de CDL, ese comonoide es único: copiar y borrar. G.10 no dice qué pesos atar ni cuánto cuesta; ese contenido lo ponen P2.3 (Fisher) y P5.6 [revisión del 8-dic, §10.7].
 5. **"Elegir la categoría correcta"** [CDL §4]. Los resultados de CDL dependen de elegir la categoría, como los de GDL dependen de elegir el grupo. Las restricciones de equivarianza pueden ser paramétricas y laxas.
 
 **Lo que CDL no tiene** [nuestro]: una noción **cuantitativa** de laxitud. En $\mathbf{Para}$, dadas dos 1-celdas, un mapa $r$ es o no es una 2-celda: cumple o no $f\circ(r\lhd X)=f'$. CDL no usa ninguna noción de costo ni de aproximación. No hay "conmuta salvo $\varepsilon$" ni "atar estos pesos cuesta tanto".
@@ -131,7 +133,7 @@ El **App. B** propone tres líneas que tocan a `gdl_info`:
 
 - *eigenmaps* y clustering espectral sobre haces;
 - leer self-attention como un paso de difusión bajo un Laplaciano de haz aprendido; ahí las fibras son las representaciones del *residual stream* en cada posición, la base la dan las codificaciones posicionales, y la atención es el transporte dependiente de los datos;
-- medir la **holonomía** de las cabezas.
+- medir la **holonomía** de las cabezas. *(8-dic: ya se midió en un LLM de 3B, fijando el gauge con un árbol generador; arXiv:2603.00824. En una cabeza causal el grafo de atención es acíclico, así que hay que decir sobre qué ciclos se mide. Las clases de transporte de la App. E.2 corresponden a familias de transición de RNN lineales sólo al nivel del grupo generado: identidad ↔ atención lineal, circulante ↔ diagonal unitaria abeliana, Householder ↔ DeltaNet con β = 2.)*
 
 ## 1.5 El problema: la reducción exacta es todo o nada
 
@@ -142,6 +144,8 @@ El **App. B** propone tres líneas que tocan a `gdl_info`:
 | **[gdl_info: H7.6]** | En redes regulatorias reales (E. coli, levadura, B. subtilis), entre 74 % y 96 % de los nodos están en fibras. Hay mucha estructura para comprimir, si se tolera el ruido. |
 
 **Tesis de la nota** [nuestro]: la geometría de la información convierte el cociente exacto (binario, sin métrica) en una **proyección con presupuesto de error**. La reducción pasa a ser una elección sobre una curva. Esto da una noción cuantitativa de "laxo" que CDL no tiene.
+
+*Alcance (8-dic, §10.7).* La tesis vale para **recuperar** una partición, que es lo que mide el repo (ARI). Como **compresión** a igual dimensión, las particiones son un caso particular de las proyecciones lineales y la truncación espectral les gana (Eckart–Young). En un piloto sintético con ruido, por 2–9× contra la mejor partición. La descomposición del costo de Bregman de una partición es de Banerjee et al. (2005); lo nuestro es leerla como laxitud cuantitativa.
 
 ---
 
@@ -419,7 +423,7 @@ Para $1\le K\le n$, sea $D^*(K):=\min_{|c|=K}\mathrm{within}(x,c)$. Es no crecie
 
 ## 3.5 Usos
 
-- **Contabilidad del piso de pérdida de cualquier compresión de estado** (P1.1b). Sea un mecanismo que hace que la predicción dependa sólo de una clase de contextos: fusión o descarte en la caché KV, *token merging* (Bolya et al. 2023), estados cuantizados o recurrentes. Ese mecanismo agrega a la entropía cruzada **al menos** $W\cdot I(V;Y\mid C)$, con igualdad si la predicción por clase es la óptima. Con un modelo maestro, $x_v$ se estima por sus distribuciones predictivas, y la cifra pasa a ser una estimación. **Criterio de diseño:** fusionar lo que minimiza el within-KL del maestro, que es *clustering* de Bregman (Banerjee) sobre distribuciones predictivas con pesos de frecuencia.
+- **Contabilidad del piso de pérdida de cualquier compresión de estado** (P1.1b). Sea un mecanismo que hace que la predicción dependa sólo de una clase de contextos: fusión o descarte en la caché KV, *token merging* (Bolya et al. 2023) o estados cuantizados. Ese mecanismo agrega a la entropía cruzada **al menos** $W\cdot I(V;Y\mid C)$, con igualdad si la predicción por clase es la óptima. Con un modelo maestro, $x_v$ se estima por sus distribuciones predictivas, y la cifra pasa a ser una estimación. **Criterio de diseño:** fusionar lo que minimiza el within-KL del maestro, que es *clustering* de Bregman (Banerjee) sobre distribuciones predictivas con pesos de frecuencia. *(8-dic: se sacaron los estados recurrentes de la lista. Un estado continuo induce una partición casi trivial de los contextos, y a igual dimensión la compresión lineal le gana a las particiones. Para recurrencias lineales la herramienta es el espectro de Hankel; ver §10.7.)*
 - **Destilación hacia un cociente** (P1.1a, c). Si el alumno comparte predicciones entre contextos fusionados, el blanco óptimo depende de la pérdida:
   - KL directa / entropía cruzada → **promedio de las distribuciones del maestro** ($\xi_m$);
   - KL inversa → **media geométrica**, o sea **promedio de logits** ($\xi_e$).
@@ -1187,6 +1191,21 @@ Después de la evaluación de §10.5 pilotamos tres caminos para avanzar con la 
   - **GO** a un solo experimento de conversión tipo Puzzle, de unas 2 semanas y ~10 H100-h. Hipótesis pre-registradas: (a) el término cruzado de Fisher, estimado con las corridas aisladas, predice la interacción después de destilar localmente cada bloque; (b) con guardas, le gana a Puzzle y a la re-puntuación iterativa de SLEB.
   - Si (a) falla o (b) no le gana a SLEB, se cierra.
 
+## 10.7 Monoides, CDL y fibraciones (8-dic, tarde)
+
+La pregunta: ¿el uso de monoides en CDL, combinado con las fibraciones de Velarde, guía el diseño de token mixers de LLMs? Hubo tres propuestas y tres revisiones adversariales (matemática, arte previo y viabilidad), en `research/experimentos_propuesta/monoides/`; `CONCLUSIONES.md` es la síntesis. Lo que toca a esta nota:
+
+- **CDL y monoides.** CDL menciona los monoides (Ej. 1.3, Obs. 2.7; ejemplos D.8, E.7, F.4–F.5), pero la vía que desarrolla es endofuntores → mónadas libres → Para con álgebras laxas. No hay ejemplo de capa para un monoide no invertible.
+  - Para secuencias, la equivarianza desde el $A^*$-conjunto libre no restringe nada: toda recurrencia es el morfismo único desde el libre (Rem. 2.13).
+  - Entre representaciones genéricas sólo conmutan los escalares (Burnside y Schur).
+  - La receta de GDL no se traslada: lo que se diseña es el monoide de transiciones y su representación, y eso es teoría de autómatas y álgebra lineal numérica. Valor como guía de diseño: bajo.
+- **Velarde y monoides** (§1.2): la base mínima de opfibración es el DFA mínimo, y su monoide es el sintáctico. Las particiones son estrictamente más débiles que lo lineal: $[\#a \bmod 4\in\{0,1\}]$ tiene rango de Hankel 3 y DFA mínimo de 4.
+- **Una cota de optimalidad correcta.** Con una capa, lectura lineal, aritmética exacta y $f=\varphi\circ\pi$ ($\varphi$ inyectiva con valores en $K$), la dimensión del estado cumple $d\ge\operatorname{rank}H_f\ge d^K_{\min}(G)$, y se alcanza. Sin esas hipótesis es falsa: el icosaédrico binario sigue $A_5$ en dimensión 2 sobre $\mathbb C$; $S_5$ se sigue con capas de dimensión 3 y 1; nueve capas de dimensión 1 siguen un grupo extraespecial cuya representación fiel mínima es de dimensión 16. Probablemente es folklore.
+- **Fibración suave como compresión de estados: NO-GO** (ver el alcance en §1.5). No afecta P1.1–P1.2 ni los resultados del repo, que miden recuperación.
+- **Numérica de los algoritmos por chunks.** Restar log-productos acumulados (el scan en log-espacio de arXiv:2311.06281, que usa minGRU) pierde por cancelación y da NaN con compuertas exactamente 0. El `segsum` de Mamba-2 es robusto. Explica el NaN de la revisión del compilador y pasa a la suite adversa.
+- **Arte previo nuevo** (§11): una forma eficiente de PD-SSM, la truncación balanceada del estado de Mamba-2 con rango asignado por el espectro de Hankel, SSM de grupos de Lie (Heisenberg, $S_5$, $2I$), holonomía medida en un LLM de 3B, y la atención como endofuntor paramétrico en $\mathbf{Para}(\mathbf{Vect})$.
+- **Decisión.** Nada cambia el orden de DECISION.md. Quedan propuestas sin aplicar: tres chequeos en 0c, un ítem 0f para PD-SSM condicionado a la métrica, una hipótesis (c) de Hankel en el marco, y 0e sólo dentro de lo afín. Buscar "fuera de lo afín" con agentes queda en NO-GO.
+
 ---
 
 # 11. Referencias
@@ -1283,6 +1302,17 @@ Después de la evaluación de §10.5 pilotamos tres caminos para avanzar con la 
 - Arora, S. et al. Zoology: measuring and improving recall in efficient language models. arXiv:2312.04927, 2023.
 - FlexLinearAttention: compiling a unified abstraction into scalable kernels for linear attention. ICLR 2026.
 - Checkpoints públicos con datos comunes: `fla-hub/*-{1.3B,2.7B}-100B` (SlimPajama) y `state-spaces/mamba{,2}-*` (Pile).
+
+**Monoides y fibraciones (§10.7).** Verificados en el abstract, salvo los marcados.
+
+- Flash PD-SSM: memory-optimized structured sparse state-space models. arXiv:2605.19150, 2026. Structured sparse transition matrices to enable state tracking in state-space models (PD-SSM). NeurIPS 2025, arXiv:2509.22284.
+- Balanced state subspaces with spectral rank allocation for Mamba-2 state compression. arXiv:2610.36617, 2026.
+- Non-commutative Lie-algebraic state-space models: finite-division variety laws, semidirect cascades, and gradient saddle escape. arXiv:2610.00329, 2026.
+- A gauge theory of superposition: toward a sheaf-theoretic atlas of neural representations. arXiv:2603.00824, 2026. Attention as lattice gauge theory: relations interact only through Wilson loops. arXiv:2610.37656, 2026.
+- Self-attention as a parametric endofunctor: a categorical framework for transformer architectures. arXiv:2501.02931, 2025.
+- Length-independent state tracking under a parallel scan. arXiv:2609.32447, 2026. Why are linear RNNs more parallelizable? ICML 2026, arXiv:2603.03612. The expressive limits of diagonal SSMs for state-tracking. ICLR 2026, arXiv:2603.01959.
+- Efficient parallelization of a ubiquitous sequential computation. arXiv:2311.06281, 2023 (la resta de log-productos está en el cuerpo, según la revisión; el abstract no la menciona).
+- Boreale, M. Weighted bisimulation in linear algebraic form. CONCUR 2009 [sin verificar].
 
 ---
 
@@ -1438,3 +1468,12 @@ La v1 pasó por tres revisores independientes: matemática adversarial, coherenc
 - P5.2: la cota telescópica es la desigualdad triangular y no sirve para elegir; la predicción Hellinger contra KL queda refutada como efecto geométrico (es un exponente).
 - P3.4: primer test real de la predicción de Aitchison con ruido logit, negativo.
 - §7, §9 y §10.5 actualizados; §10.6 nuevo, con los resultados y la decisión.
+
+**v2.4 (8-dic-2026, tarde).** Incorpora el estudio de monoides, CDL y fibraciones (`research/experimentos_propuesta/monoides/`):
+
+- §1.2: fibraciones y autómatas (Boldi–Vigna); la base mínima de opfibración es el DFA mínimo y su monoide es el sintáctico.
+- §1.3: el comonoide de G.10 es único en el caso cartesiano.
+- §1.4: la holonomía de cabezas ya se midió; correspondencia de las clases de transporte con familias de RNN.
+- §1.5: alcance de la tesis (recuperación sí; como compresión, acotada a particiones); la descomposición de Bregman es de Banerjee.
+- §3.5, P1.1b: sin estados recurrentes.
+- §10.7 nuevo y referencias.

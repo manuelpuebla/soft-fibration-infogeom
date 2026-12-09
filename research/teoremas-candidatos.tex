@@ -574,12 +574,21 @@ singletons bajo cualquier ruido) --- el premisa de T1.
 
 Del lado de las fibraciones propiamente dichas, \textbf{Velarde et
 al.~(2024) ya tiene una noción ``suave''}, pero es \textbf{puramente
-heurística} (su §4.7): dos nodos están ``sincronizados'' si
-\(\xi_{i,i'}=\frac1{|S|}|\sum_x (h_i^l-h_{i'}^l)|<\epsilon_l\), una
-\textbf{distancia \(\ell_1\) de activaciones medias a una tolerancia
-\(\epsilon\) fija} (\(\epsilon_l=0.1\)), sin modelo de ruido, sin
-divergencia y \textbf{sin garantía de recuperación}. Es exactamente el
-objeto que nuestro programa formaliza.
+heurística} (su §4.7). En la misma página (p.~21) define dos medidas:
+\(\xi_{i,i'}=\frac1{|S|}|\sum_x (h_i^l-h_{i'}^l)|<\epsilon_l\), con
+\(\epsilon_l=0.1\), y \(\Lambda\), la media de \(|h_i^l-h_{i'}^l|\). Lo
+que su código ejecuta es \(\Lambda\) (una distancia \(\ell_1\)
+promediada) con \emph{average linkage} y umbral \(0.3\)
+(\texttt{external/FibrationSymm-GDL/src/plots/plot\_mlp\_fibrations\_gral.py},
+líneas 37 y 55--59). Es \textbf{el mismo procedimiento que nuestro
+\texttt{run\_kepsilon.py}}: \emph{average linkage} cortado a una
+distancia. No tiene modelo de ruido ni garantía de recuperación.
+\emph{Corrección del 8-dic-2026:} frente a Velarde, lo nuestro no es el
+procedimiento sino \textbf{la divergencia}, y el modelo de ruido que la
+elige. Hay más arte previo de cocientes aproximados: particiones
+\(\varepsilon\)-equitativas, \emph{lumping} aproximado de cadenas de
+Markov y métricas de bisimulación (ver
+\texttt{experimentos\_propuesta/monoides/crit\_arte/INFORME.md}).
 
 Por lo tanto T2 es \texttt{{[}REFINAR{]}}: el aparato (concentración +
 margen + linkage, o concentración + Davis--Kahan) está \textbf{dado}, y
@@ -1113,7 +1122,8 @@ está acotada por el test de fibración, con orden
 \(EF_{\text{fib}}\le EF_{\text{cov}}\le EF_{\text{iso}}\)). Pero su test
 es de \textbf{isomorfismo exacto de árboles}; su única noción suave
 (§4.7) es la \(\varepsilon\)-sincronicidad heurística (distancia
-\(\ell_1\) de activaciones), \textbf{no ubicada en ninguna jerarquía}.
+\(\ell_1\) de activaciones; en su código, \emph{average linkage} con
+umbral, ver T2), \textbf{no ubicada en ninguna jerarquía}.
 
 Del lado transformer, \textbf{Müller--Morris (ICML 2024)} dan la
 maquinaria moderna y precisa: tokenización + positional encodings

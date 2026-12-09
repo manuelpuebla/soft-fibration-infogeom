@@ -1,0 +1,11 @@
+PD-SSM columna-monomial (funciones no inyectivas, a in [-1,1]); fp64; L=512, d=dv=32, C=64
+  sub-chunk c= 4: err salida=2.7e-16, err estado=1.5e-16, finito=True | ops GEMM=10112/token, otras=1385/token, fraccion no-GEMM=0.120 | secuencial=6144/token
+  sub-chunk c= 8: err salida=2.7e-16, err estado=1.5e-16, finito=True | ops GEMM=9984/token, otras=1301/token, fraccion no-GEMM=0.115 | secuencial=6144/token
+  sub-chunk c=16: err salida=2.7e-16, err estado=1.5e-16, finito=True | ops GEMM=9728/token, otras=1667/token, fraccion no-GEMM=0.146 | secuencial=6144/token
+  sub-chunk c=32: err salida=2.7e-16, err estado=1.5e-16, finito=True | ops GEMM=9216/token, otras=2624/token, fraccion no-GEMM=0.222 | secuencial=6144/token
+  con 30% de compuertas exactamente 0 (c=8): err salida=4.7e-16, finito=True  (no hay log ni division: no hay NaN)
+  barrido C (d=dv=64, c=sqrt(C) aprox.):
+    C= 32, c= 4: err=4.0e-16, fraccion no-GEMM=0.094, ops/token GEMM+otras=24596 vs secuencial 24576
+    C= 64, c= 8: err=4.0e-16, fraccion no-GEMM=0.086, ops/token GEMM+otras=30826 vs secuencial 24576
+    C=128, c= 8: err=4.0e-16, fraccion no-GEMM=0.073, ops/token GEMM+otras=43625 vs secuencial 24576
+    C=128, c=16: err=4.0e-16, fraccion no-GEMM=0.083, ops/token GEMM+otras=43541 vs secuencial 24576

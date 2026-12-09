@@ -1,0 +1,83 @@
+
+=== zero-gate fraction 0.0
+    mu    C     Lmax | frac-lin           log-sub            seg-lin            seg-log            | rec32
+ 0.003   16   0.0827 | 2.9e-06            1.8e-06            2.4e-06            1.8e-06            | 3.4e-06
+ 0.003   64    0.238 | 2.7e-06            1.9e-06            2.7e-06            2.0e-06            | 3.4e-06
+ 0.003  256    0.815 | 4.2e-06            3.1e-06            2.8e-06            3.5e-06            | 3.4e-06
+  0.01   16    0.277 | 3.0e-06            2.5e-06            3.0e-06            2.5e-06            | 3.0e-06
+  0.01   64    0.815 | 2.3e-06            1.8e-06            1.8e-06            1.8e-06            | 3.0e-06
+  0.01  256     2.66 | 2.6e-06            4.8e-06            2.5e-06            3.1e-06            | 3.0e-06
+  0.03   16    0.875 | 1.2e-06            1.1e-06            1.3e-06            1.1e-06            | 1.2e-06
+  0.03   64     2.51 | 1.7e-06            1.5e-06            1.6e-06            1.4e-06            | 1.2e-06
+  0.03  256     8.33 | 1.5e-06            5.6e-06            1.6e-06            1.4e-06            | 1.2e-06
+   0.1   16     2.52 | 1.3e-06            1.4e-06            8.8e-07            1.1e-06            | 8.0e-07
+   0.1   64     7.58 | 1.3e-06            2.7e-06            1.0e-06            1.0e-06            | 8.0e-07
+   0.1  256     26.6 | 1.4e-06            1.0e-05            1.0e-06            1.0e-06            | 8.0e-07
+   0.3   16     8.32 | 1.1e-06            1.6e-06            1.1e-06            1.1e-06            | 1.0e-06
+   0.3   64     23.6 | 1.1e-06            5.9e-06            1.2e-06            1.2e-06            | 1.0e-06
+   0.3  256     84.4 | 1.2e-06            2.4e-05            1.1e-06            1.1e-06            | 1.0e-06
+     1   16     27.3 | 1.2e-06            3.4e-06            1.3e-06            1.3e-06            | 1.2e-06
+     1   64     77.4 | 1.2e-06            1.7e-05            1.5e-06            1.5e-06            | 1.2e-06
+     1  256      268 | inf/nf0.91         3.8e-05            1.5e-06            1.5e-06            | 1.2e-06
+     3   16     81.8 | 1.3e-06            8.2e-06            1.7e-06            1.7e-06            | 1.3e-06
+     3   64      233 | inf/nf0.97         3.1e-05            1.7e-06            1.7e-06            | 1.3e-06
+     3  256      821 | inf/nf0.97         1.4e-04            1.7e-06            1.7e-06            | 1.3e-06
+    10   16      298 | inf/nf0.99         2.6e-05            1.4e-06            1.4e-06            | 1.6e-06
+    10   64      821 | inf/nf0.99         1.4e-04            1.4e-06            1.4e-06            | 1.6e-06
+    10  256 2.79e+03 | inf/nf0.99         2.9e-04            1.4e-06            1.4e-06            | 1.6e-06
+    30   16      799 | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.2e-06
+    30   64 2.42e+03 | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.2e-06
+    30  256 8.17e+03 | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.2e-06
+
+=== zero-gate fraction 0.01
+    mu    C     Lmax | frac-lin           log-sub            seg-lin            seg-log            | rec32
+ 0.003   16      inf | inf/nf0.84         inf/nf0.84         2.5e-06            2.1e-06            | 4.3e-06
+ 0.003   64      inf | inf/nf0.84         inf/nf0.84         2.4e-06            2.3e-06            | 4.3e-06
+ 0.003  256      inf | inf/nf0.84         inf/nf0.84         3.3e-06            3.3e-06            | 4.3e-06
+  0.01   16      inf | inf/nf0.93         inf/nf0.93         1.7e-06            1.3e-06            | 2.1e-06
+  0.01   64      inf | inf/nf0.93         inf/nf0.93         1.8e-06            1.5e-06            | 2.1e-06
+  0.01  256      inf | inf/nf0.93         inf/nf0.93         1.9e-06            2.1e-06            | 2.1e-06
+  0.03   16      inf | inf/nf0.79         inf/nf0.79         1.4e-06            1.2e-06            | 1.4e-06
+  0.03   64      inf | inf/nf0.79         inf/nf0.79         1.2e-06            1.4e-06            | 1.4e-06
+  0.03  256      inf | inf/nf0.79         inf/nf0.79         1.3e-06            1.4e-06            | 1.4e-06
+   0.1   16      inf | inf/nf0.95         inf/nf0.95         1.3e-06            1.1e-06            | 1.0e-06
+   0.1   64      inf | inf/nf0.95         inf/nf0.95         1.1e-06            1.1e-06            | 1.0e-06
+   0.1  256      inf | inf/nf0.95         inf/nf0.95         1.2e-06            1.1e-06            | 1.0e-06
+   0.3   16      inf | inf/nf0.88         inf/nf0.88         1.3e-06            1.3e-06            | 9.3e-07
+   0.3   64      inf | inf/nf0.88         inf/nf0.88         1.2e-06            1.2e-06            | 9.3e-07
+   0.3  256      inf | inf/nf0.88         inf/nf0.88         1.2e-06            1.3e-06            | 9.3e-07
+     1   16      inf | inf/nf0.94         inf/nf0.94         1.2e-06            1.2e-06            | 1.1e-06
+     1   64      inf | inf/nf0.94         inf/nf0.94         8.7e-07            8.7e-07            | 1.1e-06
+     1  256      inf | inf/nf0.94         inf/nf0.94         8.7e-07            8.7e-07            | 1.1e-06
+     3   16      inf | inf/nf0.97         inf/nf0.97         1.2e-06            1.2e-06            | 1.1e-06
+     3   64      inf | inf/nf0.98         inf/nf0.97         1.2e-06            1.2e-06            | 1.1e-06
+     3  256      inf | inf/nf0.98         inf/nf0.97         1.2e-06            1.2e-06            | 1.1e-06
+    10   16      inf | inf/nf0.99         inf/nf0.90         1.8e-06            1.8e-06            | 1.1e-06
+    10   64      inf | inf/nf0.99         inf/nf0.90         1.8e-06            1.8e-06            | 1.1e-06
+    10  256      inf | inf/nf0.99         inf/nf0.90         1.8e-06            1.8e-06            | 1.1e-06
+    30   16      inf | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.0e-06
+    30   64      inf | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.0e-06
+    30  256      inf | inf/nf1.00         inf/nf0.98         1.5e-06            1.5e-06            | 1.0e-06
+
+=== P2: frac-lin failure vs Lmax > 88.72 (zero=0)
+pred-fail&fail 36  pred-fail&ok 0  pred-ok&fail 0  pred-ok&ok 72
+max Lmax among OK runs: 87.65 ; min Lmax among failed runs: 224.14
+
+=== P3: log-sub err vs Lmax (zero=0), and seg-log for comparison
+Lmax in [0,1): n=24 log-sub median 1.6e-06 max 3.1e-06 | seg-log median 1.5e-06 max 3.5e-06
+Lmax in [1,10): n=24 log-sub median 1.8e-06 max 5.6e-06 | seg-log median 1.1e-06 max 3.1e-06
+Lmax in [10,100): n=24 log-sub median 7.6e-06 max 2.4e-05 | seg-log median 1.0e-06 max 1.7e-06
+Lmax in [100,1000): n=24 log-sub median 4.8e-05 max inf | seg-log median 1.2e-06 max 1.7e-06
+Lmax in [1000,10000): n=12 log-sub median inf max inf | seg-log median 1.3e-06 max 1.5e-06
+log-log slope log-sub err vs Lmax (Lmax>1): nan
+log-log slope seg-log err vs Lmax (Lmax>1): 0.02
+
+=== Homomorphism check: max deviation across C in {16,64,256}
+0.0 frac-lin  0.003:4.2e-06 0.01:3.3e-06 0.03:2.5e-06 0.1:1.6e-06 0.3:1.5e-06 1:inf 3:inf 10:inf 30:inf
+0.0 log-sub   0.003:2.9e-06 0.01:4.4e-06 0.03:5.7e-06 0.1:1.0e-05 0.3:2.7e-05 1:4.0e-05 3:1.4e-04 10:4.2e-04 30:inf
+0.0 seg-lin   0.003:3.1e-06 0.01:3.9e-06 0.03:1.6e-06 0.1:1.2e-06 0.3:1.2e-06 1:8.0e-07 3:8.7e-07 10:4.8e-07 30:4.8e-07
+0.0 seg-log   0.003:2.8e-06 0.01:2.8e-06 0.03:1.8e-06 0.1:1.2e-06 0.3:1.2e-06 1:8.0e-07 3:8.7e-07 10:4.8e-07 30:4.8e-07
+0.01 frac-lin  0.003:inf 0.01:inf 0.03:inf 0.1:inf 0.3:inf 1:inf 3:inf 10:inf 30:inf
+0.01 log-sub   0.003:inf 0.01:inf 0.03:inf 0.1:inf 0.3:inf 1:inf 3:inf 10:inf 30:inf
+0.01 seg-lin   0.003:3.9e-06 0.01:2.3e-06 0.03:1.5e-06 0.1:1.2e-06 0.3:1.2e-06 1:8.9e-07 3:8.9e-07 10:4.8e-07 30:4.7e-07
+0.01 seg-log   0.003:3.2e-06 0.01:2.3e-06 0.03:2.0e-06 0.1:9.8e-07 0.3:1.2e-06 1:9.7e-07 3:8.9e-07 10:4.8e-07 30:4.7e-07

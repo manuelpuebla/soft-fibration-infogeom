@@ -1,0 +1,10 @@
+d= 32 C= 64 c= 4 err=3e-16 | GEMM total 0.880 | GEMM con min(m,k,n)>=16: 0.713 | kappa*(no-TC)/TC: k=1 0.40, k=4 1.61, k=15 6.05 | ops/token 11497 vs secuencial 6144
+d= 32 C= 64 c= 8 err=3e-16 | GEMM total 0.885 | GEMM con min(m,k,n)>=16: 0.726 | kappa*(no-TC)/TC: k=1 0.38, k=4 1.51, k=15 5.66 | ops/token 11285 vs secuencial 6144
+d= 32 C= 64 c=16 err=3e-16 | GEMM total 0.854 | GEMM con min(m,k,n)>=16: 0.854 | kappa*(no-TC)/TC: k=1 0.17, k=4 0.69, k=15 2.57 | ops/token 11395 vs secuencial 6144
+d= 32 C= 64 c=32 err=3e-16 | GEMM total 0.778 | GEMM con min(m,k,n)>=16: 0.778 | kappa*(no-TC)/TC: k=1 0.28, k=4 1.14, k=15 4.27 | ops/token 11840 vs secuencial 6144
+d= 64 C= 32 c= 4 err=4e-16 | GEMM total 0.906 | GEMM con min(m,k,n)>=16: 0.833 | kappa*(no-TC)/TC: k=1 0.20, k=4 0.80, k=15 3.01 | ops/token 24596 vs secuencial 24576
+d= 64 C= 64 c= 8 err=4e-16 | GEMM total 0.914 | GEMM con min(m,k,n)>=16: 0.797 | kappa*(no-TC)/TC: k=1 0.25, k=4 1.02, k=15 3.81 | ops/token 30826 vs secuencial 24576
+d= 64 C=128 c= 8 err=4e-16 | GEMM total 0.927 | GEMM con min(m,k,n)>=16: 0.751 | kappa*(no-TC)/TC: k=1 0.33, k=4 1.33, k=15 4.97 | ops/token 43625 vs secuencial 24576
+d= 64 C=128 c=16 err=4e-16 | GEMM total 0.917 | GEMM con min(m,k,n)>=16: 0.917 | kappa*(no-TC)/TC: k=1 0.09, k=4 0.36, k=15 1.35 | ops/token 43541 vs secuencial 24576
+d=128 C=128 c=16 err=3e-16 | GEMM total 0.939 | GEMM con min(m,k,n)>=16: 0.939 | kappa*(no-TC)/TC: k=1 0.07, k=4 0.26, k=15 0.98 | ops/token 119978 vs secuencial 98304
+d=128 C=128 c=32 err=3e-16 | GEMM total 0.910 | GEMM con min(m,k,n)>=16: 0.910 | kappa*(no-TC)/TC: k=1 0.10, k=4 0.39, k=15 1.48 | ops/token 121478 vs secuencial 98304

@@ -222,3 +222,13 @@ Resultados:
 **Corregido en:** `resultados-fase7-real.md`, `consolidado-investigacion.{md,tex,pdf}`, `interpretaciones.md`, `REGISTRO.md`, `teoremas-candidatos.{md,tex,pdf}` (nota de L4), `auditoria-externa-2026-06-09.md` (su re-run usó el mismo venv y reprodujo el error), `README.md` y `puente_gdl_cdl.md`.
 
 **Pendiente para el entorno:** subir NumPy a ≥ 2.3 en el `.venv`, o fijar Python ≤ 3.13. Los paquetes de oráculos `geomstats` y `pyBregMan` fijan NumPy < 2, así que hay que separarlos.
+
+## 2026-12-08 (tarde) — Monoides, CDL y fibraciones; correcciones de texto
+
+Dos estudios con propuestas y revisores adversariales, en `research/experimentos_propuesta/originalidad/` y `research/experimentos_propuesta/monoides/` (síntesis en `monoides/CONCLUSIONES.md`). Sin cambios de cifras del repo. Correcciones de texto que salieron de ahí:
+
+- **H7.8c:** "las cabezas forman fibras" pasa a "los perfiles de las cabezas forman clusters estables". Son "fibras suaves" sólo en el sentido operativo del programa; inferir una fibración a partir de la similitud es la recíproca del Teo. 3 de Velarde, que es falsa. Corregido en `consolidado-investigacion.{md,tex,pdf}`, `resultados-fase7-real.md` y la docstring de `src/run_attn_prune.py`. Esta bitácora y `plan-fase8.md` conservan el texto original.
+- **T2/T5 en `teoremas-candidatos.{md,tex,pdf}`:** lo operativo de Velarde es *average linkage* con umbral 0.3 sobre una distancia ℓ1 promediada (su código), el mismo procedimiento que `run_kepsilon.py`. Lo nuestro, frente a Velarde, es la divergencia.
+- **`puente_gdl_cdl.md` v2.4:** fibraciones y autómatas (§1.2), el comonoide de G.10 (§1.3), holonomía de cabezas (§1.4), alcance de la tesis (§1.5), P1.1b sin estados recurrentes (§3.5) y §10.7 nuevo.
+- **`experimentos_propuesta/compilador/INFORME.md`:** a las monomiales les falta la forma por chunks de un nivel, no cualquier forma.
+- Regenerados `consolidado-investigacion.{tex,pdf}` y `teoremas-candidatos.{tex,pdf}` con `pandoc -s` (pdflatex y xelatex).

@@ -1,0 +1,40 @@
+max |k| entry: 0.974 -> predicted onset Lambda* = 88.72 - ln(max|k|) = 88.75
+Lambda 84.0  frac-lin err 9.9e-07 nf 0.000 | log-sub 1.5e-06 | seg-lin 1.5e-06 | seg-log 1.5e-06
+Lambda 84.5  frac-lin err 1.1e-06 nf 0.000 | log-sub 1.1e-06 | seg-lin 1.1e-06 | seg-log 1.1e-06
+Lambda 85.0  frac-lin err 1.3e-06 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 85.5  frac-lin err 1.3e-06 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 86.0  frac-lin err 1.3e-06 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 86.5  frac-lin err 1.5e-06 nf 0.000 | log-sub 1.1e-06 | seg-lin 1.1e-06 | seg-log 1.1e-06
+Lambda 87.0  frac-lin err 1.3e-06 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 87.5  frac-lin err 9.4e-07 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 88.0  frac-lin err 1.1e-06 nf 0.000 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 88.5  frac-lin err inf nf 0.016 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 89.0  frac-lin err inf nf 0.258 | log-sub 1.2e-06 | seg-lin 1.2e-06 | seg-log 1.2e-06
+Lambda 89.5  frac-lin err inf nf 0.767 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 90.0  frac-lin err inf nf 0.877 | log-sub 9.1e-07 | seg-lin 9.1e-07 | seg-log 9.1e-07
+Lambda 90.5  frac-lin err inf nf 0.877 | log-sub 1.2e-06 | seg-lin 1.2e-06 | seg-log 1.2e-06
+Lambda 91.0  frac-lin err inf nf 0.879 | log-sub 1.4e-06 | seg-lin 1.4e-06 | seg-log 1.4e-06
+Lambda 91.5  frac-lin err inf nf 0.879 | log-sub 1.4e-06 | seg-lin 1.1e-06 | seg-log 1.4e-06
+Lambda 92.0  frac-lin err inf nf 0.879 | log-sub 1.0e-06 | seg-lin 1.0e-06 | seg-log 1.0e-06
+Lambda 92.5  frac-lin err inf nf 0.879 | log-sub 8.9e-07 | seg-lin 8.9e-07 | seg-log 8.9e-07
+Lambda 93.0  frac-lin err inf nf 0.881 | log-sub 1.0e-06 | seg-lin 1.0e-06 | seg-log 1.0e-06
+Lambda 93.5  frac-lin err inf nf 0.881 | log-sub 1.1e-06 | seg-lin 1.1e-06 | seg-log 1.1e-06
+Lambda 94.0  frac-lin err inf nf 0.883 | log-sub 1.3e-06 | seg-lin 1.3e-06 | seg-log 1.3e-06
+Lambda 94.5  frac-lin err inf nf 0.883 | log-sub 1.0e-06 | seg-lin 1.0e-06 | seg-log 1.0e-06
+Lambda 95.0  frac-lin err inf nf 0.883 | log-sub 1.4e-06 | seg-lin 1.4e-06 | seg-log 1.4e-06
+Lambda 95.5  frac-lin err inf nf 0.885 | log-sub 1.2e-06 | seg-lin 1.2e-06 | seg-log 1.2e-06
+Lambda 96.0  frac-lin err inf nf 0.885 | log-sub 9.8e-07 | seg-lin 9.8e-07 | seg-log 9.8e-07
+mu=3: fraction of gates that are exactly 0 in fp32 = 0.0000 (theory exp(-103.28/mu) = 0.0000)
+mu=10: fraction of gates that are exactly 0 in fp32 = 0.0000 (theory exp(-103.28/mu) = 0.0000)
+mu=30: fraction of gates that are exactly 0 in fp32 = 0.0311 (theory exp(-103.28/mu) = 0.0320)
+log-sub vs seg-log error, constant gates, C=256:
+  Lambda      1  log-sub 3.4e-06  seg-log 5.1e-06  (eps32*Lambda = 6.0e-08)
+  Lambda      3  log-sub 3.5e-06  seg-log 6.4e-06  (eps32*Lambda = 1.8e-07)
+  Lambda     10  log-sub 2.4e-06  seg-log 1.3e-06  (eps32*Lambda = 6.0e-07)
+  Lambda     30  log-sub 2.7e-06  seg-log 8.6e-07  (eps32*Lambda = 1.8e-06)
+  Lambda    100  log-sub 7.0e-06  seg-log 8.8e-07  (eps32*Lambda = 6.0e-06)
+  Lambda    300  log-sub 1.0e-06  seg-log 1.0e-06  (eps32*Lambda = 1.8e-05)
+  Lambda   1000  log-sub 1.3e-06  seg-log 1.3e-06  (eps32*Lambda = 6.0e-05)
+  Lambda   3000  log-sub 1.3e-06  seg-log 1.3e-06  (eps32*Lambda = 1.8e-04)
+  Lambda  10000  log-sub 1.1e-06  seg-log 1.1e-06  (eps32*Lambda = 6.0e-04)
+log-log slope (log-sub, Lambda>=30): -0.23

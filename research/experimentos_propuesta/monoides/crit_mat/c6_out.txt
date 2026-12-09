@@ -1,0 +1,10 @@
+sigma=0.0 semilla=0: | K=2: mejor particion 4.16e-04, suave(p3) 1.12e-03, espectral r=2 4.33e-04 (0s) | K=3: mejor particion 1.10e-17, suave(p3) 1.10e-17, espectral r=3 1.10e-17 (12s)
+sigma=0.0 semilla=1: | K=2: mejor particion 1.59e-03, suave(p3) 4.98e-03, espectral r=2 1.73e-03 (0s) | K=3: mejor particion 3.12e-17, suave(p3) 4.12e-17, espectral r=3 3.91e-17 (12s)
+sigma=0.0 semilla=2: | K=2: mejor particion 9.46e-04, suave(p3) 9.46e-04, espectral r=2 1.06e-03 (0s) | K=3: mejor particion 1.17e-17, suave(p3) 5.25e-17, espectral r=3 6.07e-17 (12s)
+sigma=0.1 semilla=0: | K=2: mejor particion 3.59e-04, suave(p3) 3.59e-04, espectral r=2 3.29e-04 (0s) | K=3: mejor particion 2.00e-05, suave(p3) 2.00e-05, espectral r=3 2.20e-06 (13s)
+sigma=0.1 semilla=1: | K=2: mejor particion 1.81e-03, suave(p3) 6.52e-03, espectral r=2 1.63e-03 (0s) | K=3: mejor particion 4.74e-06, suave(p3) 4.74e-06, espectral r=3 2.34e-06 (12s)
+sigma=0.1 semilla=2: | K=2: mejor particion 9.94e-04, suave(p3) 1.02e-03, espectral r=2 3.32e-04 (0s) | K=3: mejor particion 4.25e-06, suave(p3) 4.25e-06, espectral r=3 5.30e-07 (12s)
+sigma=0.3 semilla=0: | K=2: mejor particion 6.09e-04, suave(p3) 6.15e-04, espectral r=2 4.06e-04 (0s) | K=3: mejor particion 1.31e-04, suave(p3) 1.74e-04, espectral r=3 1.71e-05 (13s)
+sigma=0.3 semilla=1: | K=2: mejor particion 2.04e-03, suave(p3) 7.62e-03, espectral r=2 1.96e-03 (0s) | K=3: mejor particion 5.05e-05, suave(p3) 5.05e-05, espectral r=3 2.75e-05 (13s)
+sigma=0.3 semilla=2: | K=2: mejor particion 9.05e-04, suave(p3) 1.32e-03, espectral r=2 5.24e-04 (0s) | K=3: mejor particion 6.56e-05, suave(p3) 6.56e-05, espectral r=3 9.57e-06 (14s)
+chequeo evaluador: p3.evaluate=1.995389e-05 vectorizado=1.995389e-05

@@ -1,0 +1,16 @@
+(a) esquema de dos niveles de p1, recontado con la regla de A3 (GEMM con alguna dim < 16 -> W_o)
+  d=32 C=64 c= 4: err=2.7e-16 | fraccion no-GEMM segun p1=0.120 | con regla m0=16: W_o/(W_g+W_o)=0.287, 15*W_o/W_g=6.05
+  d=32 C=64 c= 8: err=2.7e-16 | fraccion no-GEMM segun p1=0.115 | con regla m0=16: W_o/(W_g+W_o)=0.274, 15*W_o/W_g=5.66
+  d=32 C=64 c=16: err=2.7e-16 | fraccion no-GEMM segun p1=0.146 | con regla m0=16: W_o/(W_g+W_o)=0.146, 15*W_o/W_g=2.57
+  d=32 C=64 c=32: err=2.7e-16 | fraccion no-GEMM segun p1=0.222 | con regla m0=16: W_o/(W_g+W_o)=0.222, 15*W_o/W_g=4.27
+  d=64 C=128 c=16: err=4.0e-16 | fraccion no-GEMM segun p1=0.083 | con regla m0=16: W_o/(W_g+W_o)=0.083, 15*W_o/W_g=1.35
+
+(b) esquema jerarquico (hojas de tamano leaf por pares; GEMMs de bloques hermanos), d=dv
+    secuencial = 6 d dv por token
+  d=32 C=  64 hoja=32: err salida=2.7e-16 estado=1.5e-16 | W_g=9216/tok W_o=2401/tok | W_o/(W_g+W_o)=0.207 | 15*W_o/W_g=3.91 | total/secuencial=1.9
+  d=64 C= 128 hoja=32: err salida=3.9e-16 estado=1.3e-16 | W_g=38912/tok W_o=4931/tok | W_o/(W_g+W_o)=0.112 | 15*W_o/W_g=1.90 | total/secuencial=1.8
+  d=64 C= 256 hoja=32: err salida=3.9e-16 estado=1.3e-16 | W_g=63488/tok W_o=5028/tok | W_o/(W_g+W_o)=0.073 | 15*W_o/W_g=1.19 | total/secuencial=2.8
+  d=64 C= 512 hoja=32: err salida=3.7e-16 estado=1.7e-16 | W_g=112640/tok W_o=5140/tok | W_o/(W_g+W_o)=0.044 | 15*W_o/W_g=0.68 | total/secuencial=4.8
+  d=64 C= 512 hoja=16: err salida=3.7e-16 estado=1.7e-16 | W_g=113664/tok W_o=3224/tok | W_o/(W_g+W_o)=0.028 | 15*W_o/W_g=0.43 | total/secuencial=4.8
+  d=64 C=1024 hoja=32: err salida=3.3e-16 estado=1.2e-16 | W_g=210944/tok W_o=5260/tok | W_o/(W_g+W_o)=0.024 | 15*W_o/W_g=0.37 | total/secuencial=8.8
+  con 30% de compuertas en 0 (d=32, C=128): err=4.7e-16

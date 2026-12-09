@@ -12,7 +12,7 @@
 - **H7.6b ✅** la **dualidad geometría↔ruido transfiere** a topología GRN real (additive→L2, logit/dirichlet→KL).
 - **H7.6d ⚠️** exacto quebradizo / suave inmune (como H7.1) **pero el cruce es más tardío** en GRN reales (fibras grandes → exacto más robusto).
 - **H7.8b ✅✅ (clave)** el **ruido de atención es multiplicativo** (β=0.77 vs umbral 0.55, muy por encima del null euclídeo real ≈0.00 y del ancla proyectada 0.21) en las 6 capas → KL/Fisher es la geometría apareada para atención. *Caveat:* β=0.77 es sub-lognormal → "e-flat puro" queda por afinar.
-- **H7.8c ⚠️** las cabezas **forman fibras suaves estables** (ARI 0.93) pero **L2 agrupa mejor los perfiles agregados** (la agregación vuelve el ruido additive — dualidad).
+- **H7.8c ⚠️** los perfiles de las cabezas **forman clusters estables** ("fibras suaves" en sentido operativo, no fibraciones de grafo; corr. 8-dic-2026) (ARI 0.93) pero **L2 agrupa mejor los perfiles agregados** (la agregación vuelve el ruido additive — dualidad).
 - **H7.8d ✅** **over-smoothing real**: el coseno inter-token sube 0.08→0.59 con la profundidad (F5-c en transformers).
 
 ---
@@ -68,7 +68,7 @@ Cada cabeza → perfil de atención por offset relativo (distribución, soporte 
 |---|---|---|---|---|
 | estabilidad | **0.932** | 0.797 | 0.763 | 0.756 |
 
-**⚠️ las cabezas SÍ forman fibras suaves estables** (ARI 0.93 — agrupamiento robusto), **pero L2 es la mejor geometría** para los perfiles **agregados**. Consistente con la dualidad: al **promediar** atención sobre muchas posiciones/inputs, el ruido de muestreo se vuelve **additive** (CLT) → L2 apareado. (β de H7.8b era del ruido de la fila *cruda*, multiplicativo → rama de solapamiento Bhattacharyya/Hellinger; KL patológico ahí.) La geometría apareada **depende del objeto y su agregación.**
+**⚠️ los perfiles de las cabezas SÍ forman clusters estables** (ARI 0.93 — agrupamiento robusto; son "fibras suaves" sólo en el sentido operativo del programa, no fibraciones de grafo: corr. 8-dic-2026), **pero L2 es la mejor geometría** para los perfiles **agregados**. Consistente con la dualidad: al **promediar** atención sobre muchas posiciones/inputs, el ruido de muestreo se vuelve **additive** (CLT) → L2 apareado. (β de H7.8b era del ruido de la fila *cruda*, multiplicativo → rama de solapamiento Bhattacharyya/Hellinger; KL patológico ahí.) La geometría apareada **depende del objeto y su agregación.**
 
 ### H7.8d — over-smoothing real (`run_attn2.py`)
 Coseno medio inter-token por capa: 0→**0.08**, 1→0.31, 3→0.45, 5→**0.59**, 6→0.49. **✅ representation collapse con la profundidad** (sube ~7×; el dip final es la capa de salida) — **F5-c en transformers reales**. *Matiz:* es la **anisotropía/representation collapse conocida** (Ethayarajh 2019; *rank collapse*, Dong et al. 2021), **reencuadrada** como colapso hacia una fibra gruesa — no evidencia nueva de estructura de fibración.

@@ -154,7 +154,7 @@ Cada bloque abre con la pregunta que lo motivó, y mapea a la tesis: la estructu
 
   Fibración **pervasiva y no-trivial** (no pendant-twins): colapsa la red 3--9$\times$. Coincide con Morone--Makse (PNAS 2020).
 - **H7.6c:** el **signo** (activación/represión) *afina* la partición: *E. coli* $307\to405$; *B. subtilis* $209\to299$.
-- **H7.8c:** en un transformer, las **cabezas forman fibras estables** (ARI $0.93$).
+- **H7.8c:** en un transformer, los perfiles de atención de las cabezas forman **clusters estables** (ARI $0.93$). Son "fibras suaves" en el sentido operativo del programa, no fibraciones de grafo: inferir una fibración a partir de la similitud sería la recíproca del Teorema 3 de Velarde, que es falsa *(corr. 8-dic-2026)*.
 
 ---
 

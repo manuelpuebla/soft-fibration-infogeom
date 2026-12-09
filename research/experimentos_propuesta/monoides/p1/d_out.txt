@@ -1,0 +1,12 @@
+(a) tiempo mediano [ms] y throughput efectivo (2n^3 'ops'/t) 
+  cpu n=128: GEMM fp32   0.006 ms ( 694.3 GF/s) | (max,+)    0.469 ms (   8.9 G/s) | cociente   77.7x
+  cpu n=256: GEMM fp32   0.032 ms (1045.8 GF/s) | (max,+)    2.701 ms (  12.4 G/s) | cociente   84.2x
+  cpu n=512: GEMM fp32   0.201 ms (1336.9 GF/s) | (max,+)   51.269 ms (   5.2 G/s) | cociente  255.3x
+  mps n=128: GEMM fp32   0.241 ms (  17.4 GF/s) | (max,+)    2.279 ms (   1.8 G/s) | cociente    9.5x | GEMM fp16 0.235 ms
+  mps n=256: GEMM fp32   0.295 ms ( 113.7 GF/s) | (max,+)   10.052 ms (   3.3 G/s) | cociente   34.1x | GEMM fp16 0.301 ms
+  mps n=512: GEMM fp32   0.435 ms ( 616.7 GF/s) | (max,+)   76.197 ms (   3.5 G/s) | cociente  175.0x | GEMM fp16 0.454 ms
+
+(b) (max,+) via LSE_beta con GEMM fp32 (CPU), n=64, entradas ~ U(0, R)
+  R=1: beta=1: err=3.68e+00 no-finitos=0 | beta=10: err=2.20e-01 no-finitos=0 | beta=100: err=1.05e-02 no-finitos=0 | beta=1000: err=6.73e-04 no-finitos=2274  (cota log(n)/beta con beta=10: 0.416)
+  R=10: beta=1: err=2.01e+00 no-finitos=0 | beta=10: err=1.15e-01 no-finitos=0 | beta=100: err=6.58e-03 no-finitos=2283 | beta=1000: err=1.87e-04 no-finitos=3884  (cota log(n)/beta con beta=10: 0.416)
+  R=100: beta=1: err=1.30e+00 no-finitos=0 | beta=10: err=6.67e-02 no-finitos=2258 | beta=100: err=5.71e-03 no-finitos=3951 | beta=1000: err=0.00e+00 no-finitos=4024  (cota log(n)/beta con beta=10: 0.416)

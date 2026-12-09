@@ -1,0 +1,14 @@
+E5 - instrumento Lean (lean_run_code, imports puntuales, 8-dic-2026). No se crearon archivos .lean.
+
+1) Control negativo: `import Mathlib.Data.Matrix.Mul` + `theorem control_negativo : (1 : ℕ) = 2 := by decide`
+   -> success=false, "Tactic `decide` proved that the proposition 1 = 2 is false".   (OK: el instrumento rechaza)
+
+2) Enunciado congelado + prueba (regla de cierre columna-monomial, sin invertibilidad):
+   imports: Mathlib.Data.Matrix.Mul, Mathlib.Algebra.BigOperators.Ring.Finset
+   def colMon (f : n → n) (a : n → R) : Matrix n n R := fun i j => if i = f j then a j else 0
+   theorem colMon_mul : colMon f₁ a₁ * colMon f₂ a₂ = colMon (f₁ ∘ f₂) (fun j => a₁ (f₂ j) * a₂ j)
+     := by ext i j; simp only [colMon, mul_apply, Function.comp]; simp [ite_mul, mul_ite, Finset.sum_ite_eq', Finset.mem_univ]
+   -> success=true; "#print axioms colMon_mul": [propext, Classical.choice, Quot.sound]; example de no vacuidad compila.
+
+3) Mutante (f₂ ∘ f₁ en lugar de f₁ ∘ f₂), misma prueba
+   -> success=false, unsolved goals (if i = f₁ (f₂ j) ...) = (if i = f₂ (f₁ j) ...).   (OK: el mutante muere)

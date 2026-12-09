@@ -1,0 +1,43 @@
+== Casos base (muestras aleatorias de los generadores) ==
+- DeltaNet d=6, beta in (0,1): n=6, m=40 muestras | dim conmutante=1 | brecha SV=2.17e+15 | 4 SV menores=[2.25e-16 4.88e-01 5.94e-01 6.46e-01]
+    -> INDESCOMPONIBLE (conmutante = escalares) 
+- DeltaNet d=6, beta in (0,2): n=6, m=40 muestras | dim conmutante=1 | brecha SV=2.12e+15 | 4 SV menores=[5.09e-16 1.08e+00 1.10e+00 1.14e+00]
+    -> INDESCOMPONIBLE (conmutante = escalares) 
+- PD-SSM d=5 (columna one-hot x diag): n=5, m=40 muestras | dim conmutante=1 | brecha SV=4.27e+15 | 4 SV menores=[8.11e-16 3.46e+00 3.54e+00 3.62e+00]
+    -> INDESCOMPONIBLE (conmutante = escalares) 
+  (Q aleatoria no ortogonal, cond(Q)=1.9)
+- Q diag(DeltaNet, PD-SSM) Q^-1, mismo token conduce ambos bloques: n=11, m=40 muestras | dim conmutante=2 | brecha SV=4.11e+14 | 4 SV menores=[1.02e-15 1.25e-15 5.16e-01 5.71e-01]
+    -> DESCOMPONIBLE (idempotente no trivial) {'n_clusters': 2, 'min_gap_autoval': 0.4333021149847822, 'rank_E': 5.0, '||E^2-E||': 8.138166040404551e-16, 'max||[A,E]||/||A||': 1.3216501547677292e-15, 'imag_resid': 2.615476907610706e-16, 'cond(V)': 12.290576181122725}
+- Mamba-2/SSD escalar a*I, d=6: n=6, m=40 muestras | dim conmutante=36 | brecha SV=inf | 4 SV menores=[0. 0. 0. 0.]
+    -> DESCOMPONIBLE (idempotente no trivial) {'n_clusters': 4, 'min_gap_autoval': 0.23036641180171136, 'rank_E': 2.0, '||E^2-E||': 1.750008439445226e-16, 'max||[A,E]||/||A||': 0.0, 'imag_resid': 7.599571820562421e-17, 'cond(V)': 2.841496294476092}
+- Afin diagonal en coord. homogeneas, d=5 (+1): n=6, m=40 muestras | dim conmutante=1 | brecha SV=1.57e+15 | 4 SV menores=[7.65e-16 1.20e+00 1.39e+00 1.41e+00]
+    -> INDESCOMPONIBLE (conmutante = escalares) 
+== Cuerpo: rotacion 2x2 (una frecuencia) sobre R y sobre C ==
+- rotacion 2x2, campo R: n=2, m=40 muestras | dim conmutante=2 | brecha SV=3.46e+15 | 4 SV menores=[1.29e-15 1.77e-15 6.11e+00 6.11e+00]
+    -> INDESCOMPONIBLE (conmutante local: un solo autovalor / orbita conjugada) {'n_clusters': 1}
+- rotacion 2x2, campo C: n=2, m=40 muestras | dim conmutante=2 | brecha SV=3.46e+15 | 4 SV menores=[1.29e-15 1.77e-15 6.11e+00 6.11e+00]
+    -> DESCOMPONIBLE (idempotente no trivial) {'n_clusters': 2, 'min_gap_autoval': 1.3856115440535324, 'rank_E': 1.0, '||E^2-E||': 8.24247203130987e-34, 'max||[A,E]||/||A||': 3.2082930996246724e-16, 'imag_resid': 0.0, 'cond(V)': 1.0000000000000002}
+- 3 bloques de rotacion con frecuencias 1,2,3, campo R: n=6, m=40 muestras | dim conmutante=6 | brecha SV=3.78e+15 | 4 SV menores=[1.83e-16 3.36e-16 3.44e-16 4.26e-16]
+    -> DESCOMPONIBLE (idempotente no trivial) {'n_clusters': 3, 'min_gap_autoval': 0.2986793930432309, 'rank_E': 2.0, '||E^2-E||': 1.2106603658810978e-32, 'max||[A,E]||/||A||': 2.4889926148278222e-15, 'imag_resid': 2.3615800235104444e-17, 'cond(V)': 1.0000000000000007}
+== Falso positivo por pocas muestras (DeltaNet d=6): dim conmutante vs m ==
+  m= 1: dim conmutante=26 (prediccion 1+(d-m)^2 para m<d: 26) brecha=3.4e+15
+  m= 2: dim conmutante=17 (prediccion 1+(d-m)^2 para m<d: 17) brecha=3.0e+14
+  m= 3: dim conmutante=10 (prediccion 1+(d-m)^2 para m<d: 10) brecha=1.1e+14
+  m= 4: dim conmutante= 5 (prediccion 1+(d-m)^2 para m<d: 5) brecha=2.1e+14
+  m= 5: dim conmutante= 2 (prediccion 1+(d-m)^2 para m<d: 2) brecha=6.0e+12
+  m= 6: dim conmutante= 1 (prediccion 1+(d-m)^2 para m<d: 1) brecha=7.1e+14
+  m= 7: dim conmutante= 1 (prediccion 1+(d-m)^2 para m<d: 1) brecha=3.8e+14
+  m=10: dim conmutante= 1 (prediccion 1+(d-m)^2 para m<d: 1) brecha=7.3e+14
+== Sensibilidad a la tolerancia: acople epsilon entre bloques ==
+  eps=0e+00: tol=1e-13: dim=2; tol=1e-10: dim=2; tol=1e-07: dim=2 | 3 SV menores=[9.6e-16 1.3e-15 4.7e-01]
+  eps=1e-12: tol=1e-13: dim=1; tol=1e-10: dim=2; tol=1e-07: dim=2 | 3 SV menores=[9.8e-16 3.1e-12 4.6e-01]
+  eps=1e-09: tol=1e-13: dim=1; tol=1e-10: dim=1; tol=1e-07: dim=2 | 3 SV menores=[9.2e-16 3.4e-09 5.1e-01]
+  eps=1e-06: tol=1e-13: dim=1; tol=1e-10: dim=1; tol=1e-07: dim=1 | 3 SV menores=[1.1e-15 3.3e-06 4.2e-01]
+  eps=1e-03: tol=1e-13: dim=1; tol=1e-10: dim=1; tol=1e-07: dim=1 | 3 SV menores=[1.0e-15 3.2e-03 3.8e-01]
+== Algebra generada y radical de Jacobson (Dickson: rad = nucleo de la forma traza, car. 0) ==
+   Burnside (sobre C): irreducible <=> dim Alg = n^2.  dim Alg - dim rad = suma de dim(factor)^2 si los factores son no isomorfos.
+  DeltaNet d=6: n=6, dim Alg=36 (n^2=36), dim rad=0, dim semisimple=36 | SV forma traza: menor no nulo=1.0e+00, brecha=nan
+  PD-SSM d=5: n=5, dim Alg=25 (n^2=25), dim rad=0, dim semisimple=25 | SV forma traza: menor no nulo=1.0e+00, brecha=nan
+  Q diag(DN6,PD5) Q^-1: n=11, dim Alg=61 (n^2=121), dim rad=0, dim semisimple=61 | SV forma traza: menor no nulo=7.3e-01, brecha=nan
+  Q [[DN6, 1e-3 C],[0, PD5]] Q^-1 (indescomponible pero con los mismos factores): n=11, dim Alg=91 (n^2=121), dim rad=30, dim semisimple=61 | SV forma traza: menor no nulo=1.0e+00, brecha=1.1e+09
+  afin homogenea d=5+1: n=6, dim Alg=11 (n^2=36), dim rad=5, dim semisimple=6 | SV forma traza: menor no nulo=1.0e+00, brecha=4.8e+15

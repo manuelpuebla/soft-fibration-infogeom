@@ -23,7 +23,7 @@ Fecha: 8-dic-2026. Máquina: Apple M1, CPU con 2 hilos y MPS, sin CUDA ni Triton
 - Un canonicalizador con 6 reglas de cierre (R1–R5 y R9) y **una sola plantilla por chunks** cubren 9 de las 13 leyes probadas. Cada ley se escribe en 1 a 3 líneas.
 - Las 9 incluyen Mamba-2/SSD, GLA, DeltaNet, Gated DeltaNet, KDA, DeltaProduct, RWKV-7 y una combinación nueva que no está en FLA.
 - Dos leyes más necesitaron una regla nueva de unas 20 líneas, pero no una plantilla nueva: la exponencial de rango 1 (tipo EFLA) y la rotación (tipo Mamba-3).
-- La ley monomial (PD-SSM) necesitó otra regla de cierre y otro *lowering*: un scan compacto, sin forma matricial por chunks.
+- La ley monomial (PD-SSM) necesitó otra regla de cierre y otro *lowering*: un scan compacto, sin forma matricial por chunks de un nivel. *(Corrección del 8-dic, tarde: tiene formas exactas de dos niveles y jerárquicas con GEMM, y ya existe Flash PD-SSM, arXiv:2605.19150; ver `../monoides/CONCLUSIONES.md` §2.)*
 - La rotación × Householder no quedó cubierta.
 
 **Numérica** [M].
@@ -135,7 +135,7 @@ Los casos particulares **no son código aparte**: son ramas simbólicas de esta 
 | **Gated DeltaProduct diag (combinación nueva)** | no | chunk DLR | R2, R3, R4, R5, L-lift (R9 con expand) | 2/2 | **no: salió sin código nuevo** |
 | exp rango 1 (tipo EFLA; nuestra lectura, no verificada contra el paper) | — | chunk DLR | **R8**, R3, L-lift, R9 | 1/1 | **regla nueva de átomo** (normalización), no plantilla nueva |
 | rotación+escalar (tipo Mamba-3) | — | chunk DLR sobre ℂ | **R6**, R1, R2, R4 | 0/1 | **regla nueva** (cambio de anillo); la misma plantilla corre en complejos |
-| monomial (PD-SSM) | no | **scan compacto** | **R7** | — | **regla de cierre nueva + lowering nuevo**. No encontramos forma por chunks con matmul: los productos por pares de permutaciones distintas no se factorizan. |
+| monomial (PD-SSM) | no | **scan compacto** | **R7** | — | **regla de cierre nueva + lowering nuevo**. No encontramos forma por chunks **de un nivel** con matmul: los productos por pares de permutaciones distintas no se factorizan. *(8-dic: hay formas exactas de dos niveles y jerárquicas; ver `../monoides/`.)* |
 | rotación × Householder (no ℂ-lineal) | — | **NO CUBIERTA** | — | — | haría falta generalizar la ranura D de "diagonal" a "bloques 2×2" (un álgebra cerrada); no implementado |
 
 **Conteo.** 9 de 13 leyes con las reglas base, 2 con una regla de átomo nueva, 1 con un lowering nuevo y 1 sin cubrir.
@@ -260,7 +260,7 @@ Compilaron sin errores ni `sorry`, con Lean 4 + Mathlib vía `lean_run_code`. La
    - Ninguna de las tres se decide en aritmética exacta. Son decisiones de costo y de rango, y hay que medirlas.
 3. **Fuera de DLR, cada clase nueva pide un "eureka".**
    - Fue el caso de R6 (cambio de anillo), R7 (cierre monomial) y la generalización de D a bloques, que no está hecha.
-   - En el caso monomial, además, no hay forma por chunks con matmul.
+   - En el caso monomial, además, no hay forma por chunks de un nivel con matmul (sí de dos niveles o jerárquica: corrección del 8-dic en `../monoides/CONCLUSIONES.md`).
    - Esto confirma el límite 1 de r1 §5.3 [R]: los e-graphs recombinan, no inventan representaciones.
 
 ---
@@ -319,7 +319,7 @@ Criterios de éxito y de parada **fijados de antemano**. "Sin GPU" quiere decir 
    - La bajada correcta depende de Λ_max y de la escala de las claves, no de la ley: hubo 3 fallos de predicción en el margen.
    - Lean no lo cubre. Hacen falta tests ocultos con decaimientos fuertes y una regla de selección por rango.
 3. **Fuera de DLR, cada clase nueva es un "eureka".**
-   - Hicieron falta R6, R7 y una plantilla de bloques, que no se implementó. En el caso monomial, ni siquiera hay forma con matmul.
+   - Hicieron falta R6, R7 y una plantilla de bloques, que no se implementó. En el caso monomial no hay forma de un nivel con matmul; las de dos niveles o jerárquicas existen, pero falta medir si son rápidas (`../monoides/`).
    - Una prueba "a ciegas" puede salir positiva sólo porque la ley cae dentro de la clase: de ahí el pre-registro de E.
 
 ---

@@ -1,0 +1,24 @@
+d=6. g_dim(k) = dimension del conjunto de productos de k tokens (cota n^2=36).
+ley                             k=1     k=2     k=3     k=4     k=6     k=8       (brecha SV en k=8)
+Mamba-2/SSD (escalar)           1       1       1       1       1       1         1.4e+16
+GLA (diagonal)                  6       6       6       6       6       6         2.6e+16
+DeltaNet b in (0,1)             6       12      18      24      36      36        inf
+DeltaNet b in (0,2)             6       12      18      24      36      36        inf
+Gated DeltaNet                  7       13      19      25      36      36        inf
+DeltaProduct n_h=2              12      24      36      36      36      36        inf
+PD-SSM (sigma fija por token)   6       6       6       6       6       6         4.3e+13
+
+g_wy(k) = rango(P_k - c_k I)  (r del forma WY/DLR; 'escalar' y 'diagonal' tienen r=0 respecto de su propia D)
+  DeltaNet              : k=1:1, k=2:2, k=3:3, k=4:4, k=6:6, k=8:6
+  Gated DeltaNet        : k=1:1, k=2:2, k=3:3, k=4:4, k=6:6, k=8:6
+  DeltaProduct n_h=2    : k=1:2, k=2:4, k=3:6, k=4:6, k=6:6, k=8:6
+  PD-SSM (vs I)         : k=1:6, k=2:6, k=3:6, k=4:6, k=6:6, k=8:6
+
+g_grow(k): log2(#productos distintos de long. <= k) con alfabeto de 3 transiciones fijas
+  diagonal (3 diag. al azar)            : 2.0 3.3 4.3 5.1 5.8 6.4 6.9 7.4
+  PD-SSM: S5 via perms + diag=1         : 1.6 2.6 3.5 4.2 5.0 5.5 6.0 6.5
+  DeltaNet b in (0,1) al azar           : 2.0 3.7 5.3 6.9 8.5 10.1 11.7 13.3
+  DeltaNet b=2 (reflexiones), 3 al azar : 2.0 3.3 4.5 5.5 6.6 7.6 8.6 9.6
+  (extension a K=16 para los dos casos no libres)
+  diagonal (3 diag. al azar)            : K=8:7.37 K=12:8.83 K=16:9.92  (#=969; |S5|=120, multiconjuntos C(19,3)=969)
+  PD-SSM: S5 via perms + diag=1         : K=8:6.46 K=12:6.91 K=16:6.91  (#=120; |S5|=120, multiconjuntos C(19,3)=969)

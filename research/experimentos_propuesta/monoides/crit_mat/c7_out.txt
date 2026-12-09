@@ -1,0 +1,17 @@
+B=  0.5 C=    3: KL/cota = 1.6055
+B=  0.5 C=   20: KL/cota = 1.0667
+B=  0.5 C= 1000: KL/cota = 1.0016
+B=  2.0 C=    3: KL/cota = 2.2101
+B=  2.0 C=   20: KL/cota = 1.1063
+B=  2.0 C= 1000: KL/cota = 1.0023
+B=  5.0 C=    3: KL/cota = 2.2506
+B=  5.0 C=   20: KL/cota = 1.1084
+B=  5.0 C= 1000: KL/cota = 1.0108
+B= 10.0 C=    3: KL/cota = 1.6431
+B= 10.0 C=   20: KL/cota = 2.0028
+B= 10.0 C= 1000: KL/cota = 152.7170
+con KL estable: KL = log1p(p1*expm1(eps)) - p1*eps (zh = z + eps e_1)
+B=5.0 C=20: KL/cota = 1.1084
+B=5.0 C=1000: KL/cota = 1.0023
+B=10.0 C=20: KL/cota = 1.1084
+B=10.0 C=1000: KL/cota = 1.0023

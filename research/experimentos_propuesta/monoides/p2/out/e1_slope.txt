@@ -1,0 +1,5 @@
+log-sub random gates, finite runs, Lmax>10: n=48 slope 0.83
+ratio err/(eps32*Lmax): median 1.99, max 6.25
+seg-lin max err over all regimes (incl. zero gates): 3.3e-06
+seg-log max err over all regimes (incl. zero gates): 3.5e-06
+rec32 max err over all regimes (incl. zero gates): 4.3e-06

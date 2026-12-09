@@ -1,0 +1,14 @@
+(i) primer Lambda (paso 0.25) donde frac-lin da no finito o err>1e-2, C=64:
+   escala de K y V = 0.001: umbral = 96.25  (prediccion ~ 88.7 - 2 ln s = 102.5)
+   escala de K y V = 0.1: umbral = 91.75  (prediccion ~ 88.7 - 2 ln s = 93.3)
+   escala de K y V = 1: umbral = 88.5  (prediccion ~ 88.7 - 2 ln s = 88.7)
+   escala de K y V = 10: umbral = 84.0  (prediccion ~ 88.7 - 2 ln s = 84.1)
+   escala de K y V = 1000: umbral = 74.75  (prediccion ~ 88.7 - 2 ln s = 74.9)
+
+(ii)/(iii) mu=30, T=1024, d=16, 4 semillas: log-sub de p2 (log de a en fp32) vs log-sub con log-compuertas directas
+   ceros=0.0, C= 16: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=5.1e-05, no-finito max=0.00 | seg-log err max=1.5e-06, no-finito max=0.00
+   ceros=0.0, C= 64: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=1.1e-04, no-finito max=0.00 | seg-log err max=1.5e-06, no-finito max=0.00
+   ceros=0.0, C=256: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=9.4e-04, no-finito max=0.00 | seg-log err max=1.5e-06, no-finito max=0.00
+   ceros=0.01, C= 16: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=inf, no-finito max=0.99 | seg-log err max=1.5e-06, no-finito max=0.00
+   ceros=0.01, C= 64: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=inf, no-finito max=0.99 | seg-log err max=1.5e-06, no-finito max=0.00
+   ceros=0.01, C=256: log-sub(p2) err max=inf, no-finito max=1.00 | log-sub directo err max=inf, no-finito max=0.99 | seg-log err max=1.5e-06, no-finito max=0.00

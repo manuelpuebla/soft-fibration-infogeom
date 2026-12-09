@@ -1,0 +1,11 @@
+E1a tuplas conjugadas: True | dim nucleo=1 (Schur: 1 si Alg=M_d) | X recuperado prop. a X0: True
+E1b misma familia DeltaNet, muestras sin correspondencia: False (dim nucleo=0) -> el test de tuplas NO decide igualdad de familias
+     invariante rango(A-I): DeltaNet [1] | X DeltaNet X^-1 [1] | GLA diag [6] -> separa DN de GLA, no distingue DN de su conjugada (correcto)
+
+E3a test de Kronecker en base fija (d=6=2x3): sv de R(M)
+   M = A(x)B          : sv = [1.43e+00 6.70e-17 1.29e-17 1.78e-34]
+   X0 (A(x)B) X0^-1  : sv = [10.69  7.59  7.12  5.33] -> rango > 1: el test en base fija no ve la estructura conjugada
+
+E3b dim del algebra de Lie generada por log(muestras) (invariante por conjugacion)
+   DeltaNet d=6: 36 | DN2 (x) DN3: 12 | conjugada: 12 | cota GL_2(x)GL_3: 12 | gl_6: 36
+   -> DeltaNet: dim 36 > 12 => no conjugable a un producto tensorial (prueba sana). El producto da 12 = 4+9-1.

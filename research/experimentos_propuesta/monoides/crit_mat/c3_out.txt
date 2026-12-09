@@ -1,0 +1,6 @@
+diag(A_i, A_i), DeltaNet d=4 duplicada: dim conmutante=[4] (esperado 4 = dim M_2(R)) | veredictos sobre 2000: {'INDESCOMPONIBLE': 578, 'DESCOMPONIBLE': 1422} | fraccion 'INDESCOMPONIBLE' (falso) = 0.289
+Q diag(A_i, A_i) Q^-1: dim conmutante=[4] (esperado 4 = dim M_2(R)) | veredictos sobre 2000: {'INDESCOMPONIBLE': 555, 'DESCOMPONIBLE': 1445} | fraccion 'INDESCOMPONIBLE' (falso) = 0.278
+P(autovalores complejos) en 2x2 gaussiana (MC) = 0.294; 1 - 1/sqrt(2) = 0.293
+Arreglo: sobre R, declarar 'indescomponible' solo si C/rad(C) es un cuerpo (R, C o H): p.ej. chequear que
+todo elemento no nilpotente de C sea invertible en varias muestras, o calcular dim C - dim rad C en {1,2,4}
+y que C/rad C sea de division (el minimo polinomio de un elemento generico es irreducible de grado <= 2).

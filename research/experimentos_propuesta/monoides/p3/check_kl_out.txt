@@ -1,0 +1,1 @@
+min KL/cota sobre 200000 casos (debe ser >= 1): 1.017206499382065
