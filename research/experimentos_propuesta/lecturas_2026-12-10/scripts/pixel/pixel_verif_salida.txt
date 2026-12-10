@@ -1,0 +1,47 @@
+== 1. codec
+  ''               bytes= 0 pixels=0 roundtrip_con_longitud=OK sin_longitud='' trim=''
+  'a'              bytes= 1 pixels=1 roundtrip_con_longitud=OK sin_longitud='a\x00\x00' trim='a'
+  'ab'             bytes= 2 pixels=1 roundtrip_con_longitud=OK sin_longitud='ab\x00' trim='ab'
+  'abc'            bytes= 3 pixels=1 roundtrip_con_longitud=OK sin_longitud='abc' trim='abc'
+  'A\x00'          bytes= 2 pixels=1 roundtrip_con_longitud=OK sin_longitud='A\x00\x00' trim='A'
+  'ñandú'          bytes= 7 pixels=3 roundtrip_con_longitud=OK sin_longitud='ñandú\x00\x00' trim='ñandú'
+  '€'              bytes= 3 pixels=1 roundtrip_con_longitud=OK sin_longitud='€' trim='€'
+  '🙂x'             bytes= 5 pixels=2 roundtrip_con_longitud=OK sin_longitud='🙂x\x00' trim='🙂x'
+  'the blue wolf'  bytes=13 pixels=5 roundtrip_con_longitud=OK sin_longitud='the blue wolf\x00\x00' trim='the blue wolf'
+  'A' y 'A\0' -> mismos píxeles: True
+
+== 2. corpus: train 448 test 64
+  pares ca del test vistos en train: 64/64
+  pares ai del test vistos en train: 64/64
+  pares ci del test vistos en train: 64/64
+
+== 3. pisos de Bayes (modelo que generaliza = uniforme sobre las 512)
+  cadena (byte, BPE o RGB condicional exacto): 9.000 bits/oración = 0.2000 bits/byte
+  RGB con tres cabezas independientes:       17.406 bits/oración = 0.3868 bits/byte
+  penalidad = correlación total: 8.406 bits/oración = 0.1868 bits/byte
+  por píxel (píxel 1-indexado, H conjunta, suma H marginales, TC):
+    (2, 3.0, 5.5, 2.5)
+    (4, 3.0, 7.406, 4.406)
+    (7, 2.25, 2.25, 0.0)
+    (8, 0.75, 2.25, 1.5)
+  realizados en el test: cadena 0.2000 bpb, cabezas independientes 0.3789 bpb
+
+== 4. línea de base por posición: 1.1537 bpb (heldout_metrics.json: 1.1537)
+
+== 5. alineación (oración: the teal bear saw a coin. the bear hid the coin. )
+  animal 1ª: bytes 10-13 -> [(4, 'R'), (4, 'G'), (4, 'B'), (5, 'R')]
+  animal 2ª: bytes 31-34 -> [(11, 'R'), (11, 'G'), (11, 'B'), (12, 'R')]  desplazamiento 21 (mod 3 = 0)
+  objeto 1ª: bytes 21-24 -> [(7, 'B'), (8, 'R'), (8, 'G'), (8, 'B')]
+  objeto 2ª: bytes 44-47 -> [(15, 'G'), (15, 'B'), (16, 'R'), (16, 'G')]  desplazamiento 23 (mod 3 = 2)
+
+== 6. piezas del pre-tokenizador BPE: 23 -> ['the', ' ', 'teal', ' ', 'bear', ' ', 'saw', ' ', 'a', ' ', 'coin', '.', ' ', 'the', ' ', 'bear', ' ', 'hid', ' ', 'the', ' ', 'coin', '.']
+
+== 7. parámetros (h=64, 2 capas)
+  10/12 (SDPA sin sesgo): RGB 150528 Byte 150644 BPE 150515 | README: 150528 150644 150515
+  08/12 (MHA con sesgo):  RGB 118272 Byte 118132 BPE 118261 | paper: 118272 118132 118261
+  MACs de forward por oración (aprox.): {'RGB': '1.87M', 'Byte': '6.52M', 'BPE': '2.95M'}  Byte/RGB = 3.5×, BPE/RGB = 1.6×
+  pases secuenciales del transformer para generar los 45 bytes puntuados: RGB 15, Byte 45, BPE 22; para el sufijo de 6 bytes: RGB 2, Byte 6, BPE 3
+
+== 8. JSON del repo
+  conditional_rgb_comparison.json {'RGB': (0.4115, '41.1%', [3, 36, 40]), 'Byte': (0.2196, '100.0%', [64, 64, 64]), 'BPE': (0.2114, '100.0%', [64, 64, 64])}
+  training_comparison.json {'RGB': (0.7519, '21.4%', [15, 19, 7]), 'Byte': (0.2218, '100.0%', [64, 64, 64]), 'BPE': (0.21, '100.0%', [64, 64, 64])}

@@ -413,6 +413,8 @@ Prueba, en esquema:
 
 Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo refuta. S0–S5 ya bajan el costo de E0 (el generador existe) y dan líneas de base para E1 y E2.
 
+Los agregados marcados **[10/12]** salen de leer un paper (FormalGen, arXiv:2611.41809) y dos repositorios (`lxe/inference-optimization` y `Summer110622/Pixel`). Ninguno de los tres trata la profundidad del razonamiento, pero aportan métodos. Los informes están en `lecturas_2026-12-10/`.
+
 ### E0. Reglas más fuertes y proposer ruidoso (CPU, ~1 semana; menos con S0)
 
 **(a) Profundidad según la regla.**
@@ -428,6 +430,22 @@ Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo ref
 - **Cómo.** Medir la profundidad neta: rondas hasta completar, o hasta detectar el error y volver a DD.
 - **Decide** la precisión mínima e*(ε) con la que un proposer reduce la profundidad neta.
 - **S5e ya muestra** que el adivino local queda muy por debajo: con k = 40, entre el 65 y el 95 % de aciertos, y basta un error. A veces el error se detecta recién después de cientos de rondas.
+- **[10/12] Predecir la precisión mínima antes de medirla.** Viene de la decodificación especulativa de los LLM: un borrador propone varios tokens y el modelo exacto los verifica en paralelo. Si cada token se acepta con probabilidad α, una ronda avanza en promedio (1−α^{γ+1})/(1−α) tokens, con γ tokens de borrador (Leviathan et al. 2023). Llevado a nuestro caso, con un modelo nuestro todavía sin medir:
+  - k colores propuestos, cada uno correcto con probabilidad a, en forma independiente;
+  - si todos son correctos, T baja ΔT = T₀ − T_k; si alguno falla, se pierden D rondas hasta la contradicción y se vuelve a DD;
+  - proponer conviene sólo si a^k > D/(D+ΔT), es decir, si a ≥ a* = (D/(D+ΔT))^{1/k}.
+  - Con k = 40, si D está entre ΔT y 3ΔT, hace falta a* = 0,983–0,993. El adivino local de S5e da 0,65–0,95.
+  - **Cómo:** medir la distribución de D (no sólo la media) y de ΔT(k), calcular a* y contrastarlo con el barrido. Si la simulación lo contradice, la hipótesis de errores independientes es la que falla.
+- **[10/12] Proponer trazas en lugar de colores.** En un LLM la verificación es por prefijo: el error se localiza en el primer token que falla. Acá un color mal propuesto se descubre tarde porque lo que depende de él es un cono. La variante es proponer ternas (v, color, ronda), un tramo de certificado S5d, y verificar cada una con los vecinos. Se mide cuántas rondas se aceptan por verificación y el trabajo. **Decide** si la detección tardía de S5e es del problema o del formato de la propuesta.
+- **[10/12] Verificador incompleto.** Aceptar una propuesta si r rondas de DD no dan contradicción, y medir la profundidad neta en función de r. FormalGen muestra el riesgo: Lean aceptó un diseño que después falló la simulación por 53,8 %. **Decide** cuánto verificador hace falta. Si con r chico ya se filtran casi todos los errores, el cuello de botella es la precisión. Si hace falta r del orden de T, verificar cuesta tanto como resolver.
+
+**(c) [10/12] El cono de premisas (CPU, horas, sin proposer).**
+- **Qué.** Para cada deducción v, contar las afirmaciones m_j(v) de su cono hacia atrás dentro de j rondas, en función de j y ρ.
+- **Cómo.** Sobre las instancias que ya genera S0, recorriendo hacia atrás qué vecinos conocidos forzaron cada deducción.
+- **Decide** si adivinar y verificar puede funcionar en la fase profunda. Con un proposer de error ε, el horizonte útil j*(ε) cumple (1−ε)^{m_j} = ½.
+- **Confirma** que es viable si m_j crece como j o como una potencia de j, que es lo que sugieren las cadenas unarias de S4. Es el régimen de los LLM.
+- **Refuta** si m_j crece como (d−1)^j: entonces j* = O(log 1/ε), y ninguna precisión razonable gana más que unas pocas rondas por verificación.
+- Conviene correrlo antes que E0(b) y E2, porque decide si vale la pena hacerlos.
 
 ### E1. ¿Un modelo entrenado supera la profundidad de su presupuesto? (50–150 GPU-h)
 
@@ -444,6 +462,8 @@ Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo ref
 - **Lo que ya fija la teoría.** Para las variantes anónimas, el escalón en t_v = K es un teorema (S5a) en cuanto a inferencia sólida. E1 mide si la adivinanza estadística supera eso.
 - **Confirma** un atajo sólo si en t_v > 2K la precisión supera por ≥ 5 puntos a DD_K, al sondeo con la misma profundidad y al adivino local, y si se sostiene al crecer N.
 - **Refuta** si la precisión en t_v > K cae al nivel del adivino local.
+- **[10/12] Control de parámetros.** En el catálogo de inferencia, la mejora de un modelo con bucle venía de los parámetros nuevos (un LoRA), no de la profundidad. Para separarlos: los mismos parámetros en una sola pasada contra el bucle, con una barra fijada de antemano y su intervalo de confianza.
+- **[10/12] Piso de Bayes de la arquitectura.** Antes de entrenar, calcular la mejor precisión posible para cada clase de modelo y representación; para las MPNN anónimas, el adivino local de S5c es una primera aproximación. Separa lo que limita la arquitectura de lo que falta de aprendizaje. En Pixel, el piso de su modelo paralelo era 0,387 bits por byte y el modelo llegó a 0,752: casi todo el déficit era de aprendizaje.
 
 ### E2. Proposer aprendido (~50 GPU-h, sólo si E1 confirma)
 
@@ -461,6 +481,12 @@ Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo ref
 - **Confirma** si el V aproximado ordena los lemas mejor que la línea de base trivial (contar cuántas veces se usa cada lema), con Spearman ≥ 0,4 contra el cambio en tasa de éxito.
 - **Refuta** si ese Spearman es < 0,2, o si contar usos ordena igual o mejor.
 - No depende del Sudoku. Es la parte del segundo mensaje que tiene más chances de dar algo.
+- **[10/12] Una base de comparación más exigente.** Además de contar usos, comparar contra usos × dificultad de re-derivar el lema (por ejemplo, el pass@32 del prover cuando el lema es la meta). Si V no le gana a esa base, no aporta.
+- **[10/12] ¿V es submodular?** Quitar pares de lemas y comparar V({ℓ₁, ℓ₂}) con V(ℓ₁) + V(ℓ₂).
+  - Si quitar los dos juntos cuesta menos que la suma, los lemas son sustitutos: V es submodular, y elegir una biblioteca en forma voraz tiene garantía 1 − 1/e.
+  - Si cuesta más, son complementos y esa garantía no vale. En el registro de FormalGen, las leyes son complementos.
+- **[10/12] Nulo combinatorio obligatorio.** Toda afirmación de "crecimiento acumulativo" se compara con lo que da la combinatoria sola, con medias y no medianas. FormalGen reporta que, de 8 a 32 mecanismos, las cadenas certificadas crecen ×27 y las leyes ×4. Pero los pares crecen como n², y un nulo con pares al azar da entre ×21 y ×29 con medianas.
+- **[10/12] Lo que no se puede hacer:** un piloto de E3 sobre el banco de FormalGen. Su repo publica 2 de los 32 mecanismos y no trae las pruebas.
 
 ### E4. Cambiar la regla o la representación: los "magos" (CPU primero)
 
@@ -469,8 +495,22 @@ Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo ref
 - **Decide** si "la representación cambia la profundidad" tiene apoyo cuantitativo.
 - **Confirma** si ρc se corre más que la incertidumbre de tamaño finito (en (4,7), más de ~0,02) con trabajo por ronda acotado, y el exponente de la fase profunda cambia.
 - **Refuta** si ρc no se mueve, o si se mueve sólo con reglas cuyo trabajo por ronda crece con N.
+- **[10/12] Un ejemplo chico de representación, fuera del Sudoku (menos de 1 h de CPU, con PyTorch).** La tarea de Pixel es copiar una palabra del prefijo. Empaquetada en tripletas de 3 bytes, la copia evaluada está desalineada con los cortes: arranca en el desplazamiento 23, que no es múltiplo de 3. La propuesta es repetirla con desplazamiento 0, 1 y 2 respecto de los cortes.
+  - **Confirma** el problema (d) si el modelo RGB falla sólo con 1 y 2: con la información fija, el costo depende de la representación.
+  - **Refuta** si falla igual con 0.
+  - Es la misma lección que BPE: un cambio de representación ayuda cuando está alineado con las dependencias, como al fusionar las cadenas unarias de S4.
 
-**Orden sugerido.** E0 → E1 → E2 para la línea del Sudoku. E3 corre en paralelo e independiente. E4 después de E0(a).
+### [10/12] Protocolo para las formalizaciones en Lean (S5d y lo que salga de E0–E4)
+
+FormalGen tiene buenas prácticas de proceso aunque sus teoremas sean pobres: el 71 % de los 246 del ejemplo no tiene contenido. Vale copiar:
+- enunciados congelados por hash antes de pedir las pruebas;
+- un agente que sólo repara pruebas, con una lista de tokens prohibidos (`sorry`, `axiom`, `native_decide`);
+- `#print axioms` sobre cada teorema entregado;
+- mutar la especificación como control de no vacuidad: cambiar una constante o invertir una desigualdad del enunciado y comprobar que la prueba deja de compilar.
+
+La lección de su caso: Lean certifica lo que se le da como hipótesis. La desigualdad clave entró como hipótesis, y un diseño pasó Lean y falló la simulación.
+
+**Orden sugerido.** E0(c) primero: son horas de CPU y decide si vale la pena E0(b) y E2. Después E0(a), y E0 → E1 → E2 para la línea del Sudoku. E3 corre en paralelo e independiente. E4 después de E0(a).
 
 ## 7. Cómo reformularle los pedidos al jefe
 
@@ -491,6 +531,8 @@ Cada uno con qué es, cómo se hace, qué decide, cuándo confirma y cuándo ref
 - `s5_localidad.py`, `s5e_calibracion.py` y `s5f_confiados.py`
 
 Las tablas salen de `tablas.py`, `tablas_s1f.py` y `tablas_s1g.py`. Los resultados quedan en `sudoku/results/`. Los logs quedan en `sudoku/logs/`, sólo en la copia local: el `.gitignore` del repo excluye `*.log`. La biblioteca `libsudoku.dylib` se compila sola la primera vez que se importa `core.py`.
+
+**Lecturas del 10/12.** Los cuatro informes sobre FormalGen, `inference-optimization` y Pixel, y nuestros scripts de verificación, están en `lecturas_2026-12-10/` (ver su `README.md`).
 
 **Límites.**
 - El ensamble de coloración fall es plantado, no el de los autores. Coincide en la Tabla II, pero no lo comparamos en otras observables.
@@ -530,4 +572,7 @@ Encontró seis puntos de cifras o redacción, ya corregidos en este documento:
 - Kasif, S. (1990), "On the parallel complexity of discrete relaxation in constraint satisfaction networks", *Artificial Intelligence* 45:275–286 ([registro](https://portal.mardi4nfdi.de/wiki/Publication:2638780); [revisión que lo cita](https://arxiv.org/pdf/1803.10981)).
 - Spira (1971) y Brent (1974): rebalanceo de fórmulas. Ladner (1975): P-completitud del valor de circuitos. Ladner y Fischer (1980): prefijos en paralelo.
 - Xu et al. (2019), "How powerful are graph neural networks?", y Morris et al. (2019): cota 1-WL. Xu et al. (2020): V-information.
+- Leviathan, Kalman y Matias (2023), "Fast inference from transformers via speculative decoding", ICML ([arXiv:2211.17192](https://arxiv.org/abs/2211.17192)).
+- Marom y Buehler (2026), "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design" ([arXiv:2611.41809v1](https://arxiv.org/abs/2611.41809v1)); código en github.com/lamm-mit/FormalGen (commit 84c9d2a).
+- github.com/lxe/inference-optimization (commit 65bb109) y github.com/Summer110622/Pixel (commit 9c9b829).
 - Internos: `DECISION.md`, `monoides/CONCLUSIONES.md`, `../puente_gdl_cdl.md`.
